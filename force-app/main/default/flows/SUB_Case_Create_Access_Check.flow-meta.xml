@@ -120,6 +120,13 @@
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_CanCreateAccountCase</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
     </assignments>
     <assignments>
         <name>Set_Result</name>
@@ -138,6 +145,13 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>forB_CanLinkAccount</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_CanCreateAccountCase</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_CanCreateAccountCase</elementReference>
             </value>
         </assignmentItems>
     </assignments>
@@ -167,13 +181,19 @@
             <label>Permission Sets Found</label>
         </rules>
     </decisions>
-    <description>SCGOE-95 CASE-1 S33. Read-only access check for the Case flows, which run in system mode with sharing and so do not apply the user&apos;s object and field permissions themselves. Reads the running user&apos;s active permission set assignments (profile, permission sets and permission set groups) and returns varB_CanCreateCase = Case Create, Contact Read and Edit on Case Subject, Description, Origin, Priority and ContactId; and varB_CanLinkAccount = Account Read and Edit on Case.AccountId. Any fault returns false for both (fails closed). Update message v1: initial version. v2 (S39): denies when the user has no permission set Ids, because an empty In filter would read every row.</description>
+    <description>SCGOE-95 CASE-1 S33. Read-only access check for the Case flows, which run in system mode with sharing and so do not apply the user&apos;s object and field permissions themselves. Reads the running user&apos;s active permission set assignments (profile, permission sets and permission set groups) and returns varB_CanCreateCase = Case Create, Contact Read and Edit on Case Subject, Description, Origin, Priority and ContactId; and varB_CanLinkAccount = Account Read and Edit on Case.AccountId. Any fault returns false for both (fails closed). Update message v1: initial version. v2 (S39): denies when the user has no permission set Ids, because an empty In filter would read every row. v3 (S43): also returns varB_CanCreateAccountCase = Case Create, Account Read and Edit on Case Subject, Description, Origin, Priority and AccountId, for a Case on an Account without a Contact.</description>
     <environments>Default</environments>
     <formulas>
         <description>Case Create, Contact Read and Edit on the five Case fields every agent Case sets</description>
         <name>forB_CanCreateCase</name>
         <dataType>Boolean</dataType>
         <expression>AND(NOT(ISBLANK({!Get_Case_Create.Id})), NOT(ISBLANK({!Get_Contact_Read.Id})), CONTAINS({!varT_EditableFields}, &quot;|Case.Subject|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Description|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Origin|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Priority|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.ContactId|&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>S43: Account-based Case without a Contact: Case Create, Account Read and Edit on Case Subject, Description, Origin, Priority and AccountId</description>
+        <name>forB_CanCreateAccountCase</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK({!Get_Case_Create.Id})), NOT(ISBLANK({!Get_Account_Read.Id})), CONTAINS({!varT_EditableFields}, &quot;|Case.Subject|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Description|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Origin|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.Priority|&quot;), CONTAINS({!varT_EditableFields}, &quot;|Case.AccountId|&quot;))</expression>
     </formulas>
     <formulas>
         <description>Account Read and Edit on Case.AccountId, needed when the Contact has an Account</description>
@@ -425,6 +445,16 @@
     <status>Active</status>
     <variables>
         <name>varB_CanCreateCase</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>varB_CanCreateAccountCase</name>
         <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

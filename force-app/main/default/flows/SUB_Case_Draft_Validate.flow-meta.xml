@@ -2,6 +2,9 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments><name>Set_Account_Not_Found</name><label>Set Account Not Found</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>varB_IsValid</assignToReference><operator>Assign</operator><value><booleanValue>false</booleanValue></value></assignmentItems><assignmentItems><assignToReference>varT_OutcomeCode</assignToReference><operator>Assign</operator><value><stringValue>ACCOUNT_NOT_FOUND</stringValue></value></assignmentItems><assignmentItems><assignToReference>varT_Message</assignToReference><operator>Assign</operator><value><stringValue>I couldn&apos;t find that Account among the Accounts you can access, so I can&apos;t create a Case for it. Tell me the Account&apos;s name or Account record Id and I&apos;ll look again.</stringValue></value></assignmentItems></assignments>
+    <assignments><name>Set_Mismatch</name><label>Set Mismatch</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>varB_IsValid</assignToReference><operator>Assign</operator><value><booleanValue>false</booleanValue></value></assignmentItems><assignmentItems><assignToReference>varT_OutcomeCode</assignToReference><operator>Assign</operator><value><stringValue>CONTACT_ACCOUNT_MISMATCH</stringValue></value></assignmentItems><assignmentItems><assignToReference>varT_Message</assignToReference><operator>Assign</operator><value><stringValue>That Contact isn&apos;t linked to the Account you chose, so I haven&apos;t drafted the Case. I can create it for the Contact (with the Contact&apos;s own Account), or for the Account without a Contact.</stringValue></value></assignmentItems></assignments>
+    <assignments><name>Set_Draft_Account</name><label>Set Draft Account</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>varB_IsValid</assignToReference><operator>Assign</operator><value><booleanValue>true</booleanValue></value></assignmentItems><assignmentItems><assignToReference>varT_OutcomeCode</assignToReference><operator>Assign</operator><value><stringValue>DRAFT_READY</stringValue></value></assignmentItems><assignmentItems><assignToReference>varT_Message</assignToReference><operator>Assign</operator><value><elementReference>textT_DraftSummaryAccount</elementReference></value></assignmentItems><assignmentItems><assignToReference>varT_ContactIdOut</assignToReference><operator>Assign</operator><value><stringValue></stringValue></value></assignmentItems><assignmentItems><assignToReference>varT_ContactNameDisplay</assignToReference><operator>Assign</operator><value><stringValue>None</stringValue></value></assignmentItems><assignmentItems><assignToReference>varT_AccountNameDisplay</assignToReference><operator>Assign</operator><value><elementReference>forT_TargetAccountNameDisplay</elementReference></value></assignmentItems><assignmentItems><assignToReference>varT_OriginOut</assignToReference><operator>Assign</operator><value><elementReference>forT_Origin</elementReference></value></assignmentItems><assignmentItems><assignToReference>varT_PriorityOut</assignToReference><operator>Assign</operator><value><elementReference>forT_Priority</elementReference></value></assignmentItems><assignmentItems><assignToReference>varT_DraftToken</assignToReference><operator>Assign</operator><value><elementReference>forT_DraftToken</elementReference></value></assignmentItems></assignments>
     <assignments>
         <name>Set_Draft</name>
         <label>Set Draft</label>
@@ -179,6 +182,9 @@
             </value>
         </assignmentItems>
     </assignments>
+    <decisions><name>Route_Target</name><label>Route Target</label><locationX>0</locationX><locationY>0</locationY><defaultConnector><targetReference>Get_Contact</targetReference></defaultConnector><defaultConnectorLabel>Contact</defaultConnectorLabel><rules><name>Account_Only</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>forB_IsAccountOnly</leftValueReference><operator>EqualTo</operator><rightValue><booleanValue>true</booleanValue></rightValue></conditions><connector><targetReference>Get_Target_Account</targetReference></connector><label>Account only</label></rules></decisions>
+    <decisions><name>Check_Account_Match</name><label>Check Account Match</label><locationX>0</locationX><locationY>0</locationY><defaultConnector><targetReference>Has_Account</targetReference></defaultConnector><defaultConnectorLabel>Matches or no Account given</defaultConnectorLabel><rules><name>Account_Mismatch</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>forT_AccountIdIn</leftValueReference><operator>IsBlank</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions><conditions><leftValueReference>forB_AccountMatches</leftValueReference><operator>EqualTo</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions><connector><targetReference>Set_Mismatch</targetReference></connector><label>Contact not on that Account</label></rules></decisions>
+    <decisions><name>Target_Account_Found</name><label>Target Account Found</label><locationX>0</locationX><locationY>0</locationY><defaultConnector><targetReference>Set_Account_Not_Found</targetReference></defaultConnector><defaultConnectorLabel>Not found</defaultConnectorLabel><rules><name>Target_Account_Is_Found</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>Get_Target_Account</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions><connector><targetReference>Set_Draft_Account</targetReference></connector><label>Found</label></rules></decisions>
     <decisions>
         <name>Are_Fields_Valid</name>
         <label>Are Fields Valid?</label>
@@ -199,7 +205,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Contact</targetReference>
+                <targetReference>Route_Target</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -249,7 +255,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Has_Account</targetReference>
+                <targetReference>Check_Account_Match</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -317,7 +323,7 @@
             <name>Has_Object_And_Field_Access_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varB_CanCreateCase</leftValueReference>
+                <leftValueReference>forB_HasAccess</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -329,8 +335,13 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>SCGOE-95 CASE-1. Read-only: checks a Case draft for Contact_Read_Agent and returns the summary to show before the user confirms. Gate: CRA_Case_Create custom permission. Runs in system context with sharing, so a Contact or Account the user cannot see is not found. Validates Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low (default Medium). Markup characters in displayed values are replaced by look-alikes (L-1). No DML. Update message v1: initial version. Update message v2 (S33): also requires Case Create, Contact Read and Edit on the Case fields (and Account Read plus Case.AccountId Edit when the Contact has an Account), read through SUB_Case_Create_Access_Check.</description>
+    <description>SCGOE-95 CASE-1. Read-only: checks a Case draft for Contact_Read_Agent and returns the summary to show before the user confirms. Gate: CRA_Case_Create custom permission. Runs in system context with sharing, so a Contact or Account the user cannot see is not found. Validates Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low (default Medium). Markup characters in displayed values are replaced by look-alikes (L-1). No DML. Update message v1: initial version. Update message v2 (S33): also requires Case Create, Contact Read and Edit on the Case fields (and Account Read plus Case.AccountId Edit when the Contact has an Account), read through SUB_Case_Create_Access_Check. Update message v3 (S43): a Case can also be drafted for an Account without a Contact (varT_AccountId only): needs Case Create, Account Read and Edit on Case Subject, Description, Origin, Priority and AccountId, and the Account must be visible to the user (with sharing). When a Contact and an Account are both given, the Contact must belong to that Account (CONTACT_ACCOUNT_MISMATCH otherwise).</description>
     <environments>Default</environments>
+    <formulas><description>S43: Account Id given, without spaces</description><name>forT_AccountIdIn</name><dataType>String</dataType><expression>TRIM({!varT_AccountId})</expression></formulas>
+    <formulas><description>S43: a Case for an Account without a Contact</description><name>forB_IsAccountOnly</name><dataType>Boolean</dataType><expression>AND(ISBLANK(TRIM({!varT_ContactId})), NOT(ISBLANK({!forT_AccountIdIn})))</expression></formulas>
+    <formulas><description>S43: the access needed for this kind of Case (Account only, or Contact)</description><name>forB_HasAccess</name><dataType>Boolean</dataType><expression>IF({!forB_IsAccountOnly}, {!varB_CanCreateAccountCase}, {!varB_CanCreateCase})</expression></formulas>
+    <formulas><description>S43: the Contact&apos;s own Account is the Account given</description><name>forB_AccountMatches</name><dataType>Boolean</dataType><expression>LEFT({!Get_Contact.AccountId}, 15) = LEFT({!forT_AccountIdIn}, 15)</expression></formulas>
+    <formulas><description>S43: name of the Account the Case is for, with look-alikes (L-1)</description><name>forT_TargetAccountNameDisplay</name><dataType>String</dataType><expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!Get_Target_Account.Name}, &quot;\\&quot;, &quot;＼&quot;), &quot;&lt;&quot;, &quot;‹&quot;), &quot;&gt;&quot;, &quot;›&quot;), &quot;[&quot;, &quot;［&quot;), &quot;]&quot;, &quot;］&quot;), &quot;|&quot;, &quot;｜&quot;), &quot;*&quot;, &quot;∗&quot;), &quot;_&quot;, &quot;＿&quot;), &quot;`&quot;, &quot;ˋ&quot;), &quot;~&quot;, &quot;∼&quot;), &quot;#&quot;, &quot;＃&quot;), &quot;&amp;&quot;, &quot;＆&quot;)</expression></formulas>
     <formulas>
         <description>True only for users granted the CRA_Case_Create custom permission (permission set DATA_Case_Create)</description>
         <name>forB_HasCaseCreatePermission</name>
@@ -359,7 +370,7 @@
         <description>Token for this draft; Contact_Read_Agent uses it once</description>
         <name>forT_DraftToken</name>
         <dataType>String</dataType>
-        <expression>{!Get_Contact.Id} &amp; &quot;-&quot; &amp; TEXT({!$Flow.CurrentDateTime})</expression>
+        <expression>IF({!forB_IsAccountOnly}, {!Get_Target_Account.Id}, {!Get_Contact.Id}) &amp; &quot;-&quot; &amp; TEXT({!$Flow.CurrentDateTime})</expression>
     </formulas>
     <formulas>
         <description>Origin as an active picklist value, or blank when it is not Phone, Email or Web</description>
@@ -386,20 +397,21 @@
         <expression>TRIM({!varT_Subject})</expression>
     </formulas>
     <formulas>
-        <description>OK, or the first rule the draft breaks: Contact Id, Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low</description>
+        <description>OK, or the first rule the draft breaks: Contact Id (or, S43, the Account Id for a Case on an Account only), Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low</description>
         <name>forT_ValidationCode</name>
         <dataType>String</dataType>
-        <expression>IF(NOT(AND(OR(LEN(TRIM({!varT_ContactId})) = 15, LEN(TRIM({!varT_ContactId})) = 18), BEGINS(TRIM({!varT_ContactId}), &quot;003&quot;))), &quot;CONTACT_NOT_FOUND&quot;, IF(LEN({!forT_SubjectTrimmed}) = 0, &quot;SUBJECT_MISSING&quot;, IF(LEN({!forT_SubjectTrimmed}) &gt; 255, &quot;SUBJECT_TOO_LONG&quot;, IF(LEN(TRIM({!varT_Description})) = 0, &quot;DESCRIPTION_MISSING&quot;, IF(LEN({!varT_Description}) &gt; 32000, &quot;DESCRIPTION_TOO_LONG&quot;, IF(ISBLANK({!forT_Origin}), &quot;ORIGIN_INVALID&quot;, IF(ISBLANK({!forT_Priority}), &quot;PRIORITY_INVALID&quot;, &quot;OK&quot;)))))))</expression>
+        <expression>IF({!forB_IsAccountOnly}, IF(NOT(AND(OR(LEN({!forT_AccountIdIn}) = 15, LEN({!forT_AccountIdIn}) = 18), BEGINS({!forT_AccountIdIn}, &quot;001&quot;))), &quot;ACCOUNT_NOT_FOUND&quot;, IF(LEN({!forT_SubjectTrimmed}) = 0, &quot;SUBJECT_MISSING&quot;, IF(LEN({!forT_SubjectTrimmed}) &gt; 255, &quot;SUBJECT_TOO_LONG&quot;, IF(LEN(TRIM({!varT_Description})) = 0, &quot;DESCRIPTION_MISSING&quot;, IF(LEN({!varT_Description}) &gt; 32000, &quot;DESCRIPTION_TOO_LONG&quot;, IF(ISBLANK({!forT_Origin}), &quot;ORIGIN_INVALID&quot;, IF(ISBLANK({!forT_Priority}), &quot;PRIORITY_INVALID&quot;, &quot;OK&quot;))))))), IF(NOT(AND(OR(LEN(TRIM({!varT_ContactId})) = 15, LEN(TRIM({!varT_ContactId})) = 18), BEGINS(TRIM({!varT_ContactId}), &quot;003&quot;))), &quot;CONTACT_NOT_FOUND&quot;, IF(LEN({!forT_SubjectTrimmed}) = 0, &quot;SUBJECT_MISSING&quot;, IF(LEN({!forT_SubjectTrimmed}) &gt; 255, &quot;SUBJECT_TOO_LONG&quot;, IF(LEN(TRIM({!varT_Description})) = 0, &quot;DESCRIPTION_MISSING&quot;, IF(LEN({!varT_Description}) &gt; 32000, &quot;DESCRIPTION_TOO_LONG&quot;, IF(ISBLANK({!forT_Origin}), &quot;ORIGIN_INVALID&quot;, IF(ISBLANK({!forT_Priority}), &quot;PRIORITY_INVALID&quot;, &quot;OK&quot;))))))))</expression>
     </formulas>
     <formulas>
         <description>Fixed message for each validation code</description>
         <name>forT_ValidationMessage</name>
         <dataType>String</dataType>
-        <expression>CASE({!forT_ValidationCode}, &quot;CONTACT_NOT_FOUND&quot;, &quot;I couldn&apos;t find that Contact, so I can&apos;t create a Case for it. Search for the Contact first, then ask me to create the Case.&quot;, &quot;SUBJECT_MISSING&quot;, &quot;The Case needs a Subject. What should the Subject be?&quot;, &quot;SUBJECT_TOO_LONG&quot;, &quot;The Subject can be at most 255 characters. Please give a shorter Subject.&quot;, &quot;DESCRIPTION_MISSING&quot;, &quot;The Case needs a Description. What should it say?&quot;, &quot;DESCRIPTION_TOO_LONG&quot;, &quot;The Description can be at most 32,000 characters. Please shorten it.&quot;, &quot;ORIGIN_INVALID&quot;, &quot;The Case Origin must be Phone, Email or Web. Which one should I use?&quot;, &quot;PRIORITY_INVALID&quot;, &quot;The Priority must be High, Medium or Low. Which one should I use?&quot;, &quot;&quot;)</expression>
+        <expression>CASE({!forT_ValidationCode}, &quot;ACCOUNT_NOT_FOUND&quot;, &quot;I couldn&apos;t find that Account among the Accounts you can access, so I can&apos;t create a Case for it. Tell me the Account&apos;s name or Account record Id and I&apos;ll look again.&quot;, &quot;CONTACT_NOT_FOUND&quot;, &quot;I couldn&apos;t find that Contact, so I can&apos;t create a Case for it. Search for the Contact first, then ask me to create the Case.&quot;, &quot;SUBJECT_MISSING&quot;, &quot;The Case needs a Subject. What should the Subject be?&quot;, &quot;SUBJECT_TOO_LONG&quot;, &quot;The Subject can be at most 255 characters. Please give a shorter Subject.&quot;, &quot;DESCRIPTION_MISSING&quot;, &quot;The Case needs a Description. What should it say?&quot;, &quot;DESCRIPTION_TOO_LONG&quot;, &quot;The Description can be at most 32,000 characters. Please shorten it.&quot;, &quot;ORIGIN_INVALID&quot;, &quot;The Case Origin must be Phone, Email or Web. Which one should I use?&quot;, &quot;PRIORITY_INVALID&quot;, &quot;The Priority must be High, Medium or Low. Which one should I use?&quot;, &quot;&quot;)</expression>
     </formulas>
     <interviewLabel>SUB – Case Draft Validate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>SUB – Case Draft Validate</label>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups><name>Get_Target_Account</name><label>Get Target Account</label><locationX>0</locationX><locationY>0</locationY><assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound><connector><targetReference>Target_Account_Found</targetReference></connector><faultConnector><targetReference>Set_Failed</targetReference></faultConnector><filterLogic>and</filterLogic><filters><field>Id</field><operator>EqualTo</operator><value><elementReference>forT_AccountIdIn</elementReference></value></filters><getFirstRecordOnly>true</getFirstRecordOnly><object>Account</object><storeOutputAutomatically>true</storeOutputAutomatically><queriedFields>Id</queriedFields><queriedFields>Name</queriedFields></recordLookups>
     <recordLookups>
         <name>Get_Account</name>
         <label>Get Account</label>
@@ -479,7 +491,22 @@
             <assignToReference>varB_CanLinkAccount</assignToReference>
             <name>varB_CanLinkAccount</name>
         </outputAssignments>
+        <outputAssignments>
+            <assignToReference>varB_CanCreateAccountCase</assignToReference>
+            <name>varB_CanCreateAccountCase</name>
+        </outputAssignments>
     </subflows>
+    <textTemplates><name>textT_DraftSummaryAccount</name><isViewedAsPlainText>true</isViewedAsPlainText><text>Here is the Case I will create. Nothing is saved yet.
+
+- Contact: None (a Case for the Account only)
+- Account: {!forT_TargetAccountNameDisplay}
+- Subject: {!forT_SubjectDisplay}
+- Description: {!forT_DescriptionDisplay}
+- Origin: {!forT_Origin}
+- Priority: {!forT_Priority}
+- Status: New
+
+Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.</text></textTemplates>
     <textTemplates>
         <name>textT_DraftSummary</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -495,6 +522,8 @@
 
 Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.</text>
     </textTemplates>
+    <variables><name>varT_AccountId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+    <variables><name>varB_CanCreateAccountCase</name><dataType>Boolean</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><value><booleanValue>false</booleanValue></value></variables>
     <variables>
         <name>varB_CanCreateCase</name>
         <dataType>Boolean</dataType>
