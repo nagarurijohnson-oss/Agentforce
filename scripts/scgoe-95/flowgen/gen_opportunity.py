@@ -164,7 +164,7 @@ s = Flow("SUB_Opportunity_Search", "SUB – Opportunity Search",
          "(Account Id or name, through SUB_Account_Lookup), or the Opportunities linked directly to one Contact "
          "(Opportunity.ContactId or an Opportunity Contact Role). An Opportunity is never attributed to a Contact because "
          "it belongs to the Contact's Account: when none is linked, the reply says so and offers the Account's "
-         "Opportunities, labelled as the Account's (varT_OfferedAccountId). Runs in system mode with sharing, so records "
+         "Opportunities, labelled as the Account's (varT_OfferedAccountId). An Account name that matches no Account is tried as a Contact name. Runs in system mode with sharing, so records "
          "the user cannot see are not found; object and field Read come from SUB_Opportunity_Read_Access_Check and "
          "SUB_Contact_Read_Access_Check. A field the user cannot read shows as Not available and is never filtered on. "
          "Up to 10 rows are shown with record links; duplicates by name are flagged. Names are shown with Markdown "
@@ -222,7 +222,15 @@ s.subflow("Lookup_Account", "SUB_Account_Lookup",
            ("varT_SingleAccountId", "varT_ScopeAccountId"), ("varT_SingleAccountName", "varT_ScopeAccountName")],
           "Account_Found", inputs=[("varT_AccountId", "=forT_AccountIdIn"), ("varT_AccountName", "=forT_AccountNameIn")])
 s.decision("Account_Found", [("One_Account", "and", [("varT_AccountOutcome", "EqualTo", "ONE")], "Get_Opps_By_Account",
-                              "One Account")], "Set_Account_Message", default_label="Not one Account")
+                              "One Account"),
+                             ("Name_Not_An_Account", "and", [("varT_AccountOutcome", "EqualTo", "NO_MATCH"),
+                                                             ("forT_AccountIdIn", "IsBlank", True),
+                                                             ("forT_AccountNameIn", "IsBlank", False),
+                                                             ("varB_ContactRead", "EqualTo", True)],
+                              "Try_As_Contact", "No Account by that name: try it as a Contact")],
+           "Set_Account_Message", default_label="Not one Account")
+s.assign("Try_As_Contact", [("varT_ContactName", "Assign", "=forT_AccountNameIn"), ("varB_TriedAsContact", "Assign", True)],
+         "Get_Contacts_By_Name")
 s.lookup("Get_Opps_By_Account", "Opportunity", [("AccountId", "EqualTo", "=varT_ScopeAccountId")], OPP_FIELDS,
          "Set_Scope_Account", "Set_Failed", first=False, output="varR_Opps", limit=51, sort=("Name", "Asc"))
 s.assign("Set_Scope_Account", [("varT_Scope", "Assign", "ACCOUNT")], "Count_Opportunities")
@@ -306,9 +314,14 @@ s.assign("Set_Contact_Too_Many", [("varT_OutcomeCode", "Assign", "CONTACT_TOO_MA
                                   ("varT_Message", "Assign",
                                    "More than 5 Contacts you can access match that name. Give me more of the name, or "
                                    "the Contact record Id.")])
-s.assign("Set_Contact_No_Match", [("varT_OutcomeCode", "Assign", "CONTACT_NO_MATCH"),
-                                  ("varT_Message", "Assign",
-                                   "I couldn't find a Contact with those details among the Contacts you can access.")])
+s.formula("forT_ContactNoMatchMessage", "String",
+          'IF({!varB_TriedAsContact}, "I couldn\'t find an Account or a Contact with that name among the records you can '
+          'access.", "I couldn\'t find a Contact with those details among the Contacts you can access.")',
+          "No-match message; names both when the name was tried as an Account and as a Contact")
+s.assign("Set_Contact_No_Match", [("varT_OutcomeCode", "Assign", "=forT_ContactNoMatchCode"),
+                                  ("varT_Message", "Assign", "=forT_ContactNoMatchMessage")])
+s.formula("forT_ContactNoMatchCode", "String", 'IF({!varB_TriedAsContact}, "NO_MATCH", "CONTACT_NO_MATCH")',
+          "Outcome code when no Contact matched")
 s.assign("Set_Invalid_Contact_Id", [("varT_OutcomeCode", "Assign", "CONTACT_INVALID_ID"),
                                     ("varT_Message", "Assign",
                                      "That doesn't look like a Contact record Id. A Contact Id has 15 or 18 letters and "
@@ -431,7 +444,7 @@ s.assign("Set_Failed", [("varT_OutcomeCode", "Assign", "FAILED"), ("varT_Message
                         ("varT_ResultOpportunityIds", "Assign", ""), ("varT_OfferedAccountId", "Assign", "")])
 for n, d in [("varB_OppRead", False), ("varB_AmountRead", False), ("varB_OppAccountRead", False),
              ("varB_OppAccessFailed", True), ("varB_AccountRead", False), ("varB_ContactRead", False),
-             ("varB_ContactAccountIdRead", False), ("varB_RelatedAccessFailed", True), ("varB_HasDuplicates", False)]:
+             ("varB_ContactAccountIdRead", False), ("varB_RelatedAccessFailed", True), ("varB_HasDuplicates", False), ("varB_TriedAsContact", False)]:
     s.var(n, "Boolean", default=d)
 for n in ["varN_Total", "varN_Row", "varN_ContactCount", "varN_AccountIdCount"]:
     s.var(n, "Number", default=0)

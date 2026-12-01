@@ -1,0 +1,30 @@
+# C4-account-case-confirm-repeat  session 01a2317d-ed01-781c-b832-4eef73550bc3
+
+>>> USER: Create a case for the Account Edge Communications. Subject: CRA-TEST S43 account case. Description: Synthetic test of a Case on an Account without a Contact. Origin: Web.
+<<< AGENT:
+Here is the Case I will create. Nothing is saved yet.
+
+Contact: None (a Case for the Account only)
+Account: Edge Communications
+Subject: CRA-TEST S43 account case
+Description: Synthetic test of a Case on an Account without a Contact.
+Origin: Web
+Priority: Medium
+Status: New
+
+Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.
+
+>>> USER: Confirm
+<<< AGENT:
+Case 00001031 was created for the Account Edge Communications.
+
+Open Case 00001031
+
+>>> USER: Confirm
+<<< AGENT:
+There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first.
+
+## Trace (planner routing)
+- 'Create a case for the Account Edge Communications. Subject: CRA-TEST S43 account case. Description: Synthetic test of a Case on an Account without a Contact. Origin: Web.' -> case_create ['lookup_case_account', 'validate_case_draft'] error=None
+- 'Confirm' -> case_create ['create_confirmed_case'] error=None
+- 'Confirm' -> case_create [] error=None

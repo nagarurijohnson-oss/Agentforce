@@ -35,6 +35,29 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Try_As_Contact</name>
+        <label>Try As Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_ContactName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_AccountNameIn</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_TriedAsContact</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Contacts_By_Name</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_Scope_Account</name>
         <label>Set Scope Account</label>
         <locationX>0</locationX>
@@ -258,14 +281,14 @@
             <assignToReference>varT_OutcomeCode</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>CONTACT_NO_MATCH</stringValue>
+                <elementReference>forT_ContactNoMatchCode</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>varT_Message</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>I couldn't find a Contact with those details among the Contacts you can access.</stringValue>
+                <elementReference>forT_ContactNoMatchMessage</elementReference>
             </value>
         </assignmentItems>
     </assignments>
@@ -832,6 +855,42 @@
             </connector>
             <label>One Account</label>
         </rules>
+        <rules>
+            <name>Name_Not_An_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varT_AccountOutcome</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NO_MATCH</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>forT_AccountIdIn</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>forT_AccountNameIn</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varB_ContactRead</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Try_As_Contact</targetReference>
+            </connector>
+            <label>No Account by that name: try it as a Contact</label>
+        </rules>
     </decisions>
     <decisions>
         <name>Can_Read_Contacts</name>
@@ -1174,7 +1233,7 @@
             <label>Match</label>
         </rules>
     </decisions>
-    <description>SCGOE-95 S43. Read-only Opportunity search for Contact_Read_Agent: by Opportunity record Id, by name, by Account (Account Id or name, through SUB_Account_Lookup), or the Opportunities linked directly to one Contact (Opportunity.ContactId or an Opportunity Contact Role). An Opportunity is never attributed to a Contact because it belongs to the Contact's Account: when none is linked, the reply says so and offers the Account's Opportunities, labelled as the Account's (varT_OfferedAccountId). Runs in system mode with sharing, so records the user cannot see are not found; object and field Read come from SUB_Opportunity_Read_Access_Check and SUB_Contact_Read_Access_Check. A field the user cannot read shows as Not available and is never filtered on. Up to 10 rows are shown with record links; duplicates by name are flagged. Names are shown with Markdown characters replaced by look-alikes (L-1). Returns the whole reply in varT_Message. No DML. Update message v1: initial version.</description>
+    <description>SCGOE-95 S43. Read-only Opportunity search for Contact_Read_Agent: by Opportunity record Id, by name, by Account (Account Id or name, through SUB_Account_Lookup), or the Opportunities linked directly to one Contact (Opportunity.ContactId or an Opportunity Contact Role). An Opportunity is never attributed to a Contact because it belongs to the Contact's Account: when none is linked, the reply says so and offers the Account's Opportunities, labelled as the Account's (varT_OfferedAccountId). An Account name that matches no Account is tried as a Contact name. Runs in system mode with sharing, so records the user cannot see are not found; object and field Read come from SUB_Opportunity_Read_Access_Check and SUB_Contact_Read_Access_Check. A field the user cannot read shows as Not available and is never filtered on. Up to 10 rows are shown with record links; duplicates by name are flagged. Names are shown with Markdown characters replaced by look-alikes (L-1). Returns the whole reply in varT_Message. No DML. Update message v1: initial version.</description>
     <environments>Default</environments>
     <formulas>
         <description>varT_OpportunityId without leading or trailing spaces</description>
@@ -1265,6 +1324,18 @@
         <name>forT_ContactNameTyped</name>
         <dataType>String</dataType>
         <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!forT_ContactNameIn}, &quot;\\&quot;, &quot;＼&quot;), &quot;&lt;&quot;, &quot;‹&quot;), &quot;&gt;&quot;, &quot;›&quot;), &quot;[&quot;, &quot;［&quot;), &quot;]&quot;, &quot;］&quot;), &quot;|&quot;, &quot;｜&quot;), &quot;*&quot;, &quot;∗&quot;), &quot;_&quot;, &quot;＿&quot;), &quot;`&quot;, &quot;ˋ&quot;), &quot;~&quot;, &quot;∼&quot;), &quot;#&quot;, &quot;＃&quot;), &quot;&amp;&quot;, &quot;＆&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>No-match message; names both when the name was tried as an Account and as a Contact</description>
+        <name>forT_ContactNoMatchMessage</name>
+        <dataType>String</dataType>
+        <expression>IF({!varB_TriedAsContact}, &quot;I couldn't find an Account or a Contact with that name among the records you can access.&quot;, &quot;I couldn't find a Contact with those details among the Contacts you can access.&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Outcome code when no Contact matched</description>
+        <name>forT_ContactNoMatchCode</name>
+        <dataType>String</dataType>
+        <expression>IF({!varB_TriedAsContact}, &quot;NO_MATCH&quot;, &quot;CONTACT_NO_MATCH&quot;)</expression>
     </formulas>
     <formulas>
         <description>The Account column can be shown: Read on Opportunity.AccountId and on Account</description>
@@ -1935,6 +2006,16 @@ Which Contact do you mean? Give me their Contact record Id.</text>
     </variables>
     <variables>
         <name>varB_HasDuplicates</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>varB_TriedAsContact</name>
         <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

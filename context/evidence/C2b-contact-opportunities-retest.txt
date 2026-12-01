@@ -1,0 +1,41 @@
+# C2b-contact-opportunities-retest  session 01a23179-6965-786c-b4c7-8deaae4b36cd
+
+>>> USER: What opportunities does Sean Forbes have?
+<<< AGENT:
+No Opportunity is linked directly to the Contact Sean Forbes. Opportunities belong to Accounts, and this Contact's Account is Edge Communications.
+
+Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this Contact.
+
+>>> USER: yes
+<<< AGENT:
+Opportunities of the Account Edge Communications (4). They belong to the Account:
+
+# Opportunity Stage Amount Close Date Account
+1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications
+2 Edge Emergency Generator Id. Decision Makers 35,000.00 2026-09-09 Edge Communications
+3 Edge Installation Closed Won 50,000.00 2026-06-25 Edge Communications
+4 Edge SLA Closed Won 60,000.00 2026-05-21 Edge Communications
+
+Some of these Opportunities have the same name: use the Stage, Amount, Close Date or the record link to tell them apart, or give me the Opportunity record Id.
+
+>>> USER: Find Marco
+<<< AGENT:
+I found one matching Contact.
+
+Name: Marco Blankfield
+Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b›
+Title: Synthetic Auditor
+Email: Not available
+Phone: Not available
+Mobile: Not available
+Mailing address: Not available
+
+>>> USER: Show me the deals of CRA-TEST Mallory
+<<< AGENT:
+I couldn't find an Account with those details among the Accounts you can access.
+
+## Trace (planner routing)
+- 'What opportunities does Sean Forbes have?' -> opportunity_search ['search_opportunities'] error=None
+- 'yes' -> opportunity_search ['search_opportunities'] error=None
+- 'Find Marco' -> contact_search ['search_contacts', 'present_results'] error=None
+- 'Show me the deals of CRA-TEST Mallory' -> opportunity_search ['search_opportunities'] error=None

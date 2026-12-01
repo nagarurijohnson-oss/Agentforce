@@ -1,0 +1,60 @@
+# C2-contact-opportunities  session 01a23178-27fe-7170-b6de-ed860855635c
+
+>>> USER: Find Rose Gonzalez
+<<< AGENT:
+I found one matching Contact.
+
+Name: Rose Gonzalez
+Account: Edge Communications
+Title: SVP, Procurement
+Email: rose@edge.com
+Phone: (512) 757-6000
+Mobile: (512) 757-9340
+Mailing address: 313 Constitution Place, Austin, TX 78767, USA
+
+>>> USER: Show me her opportunities
+<<< AGENT:
+No Opportunity is linked directly to the Contact Rose Gonzalez. Opportunities belong to Accounts, and this Contact's Account is Edge Communications.
+
+Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this Contact.
+
+>>> USER: Yes, show them
+<<< AGENT:
+Opportunities of the Account Edge Communications (4). They belong to the Account:
+
+# Opportunity Stage Amount Close Date Account
+1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications
+2 Edge Emergency Generator Id. Decision Makers 35,000.00 2026-09-09 Edge Communications
+3 Edge Installation Closed Won 50,000.00 2026-06-25 Edge Communications
+4 Edge SLA Closed Won 60,000.00 2026-05-21 Edge Communications
+
+Some of these Opportunities have the same name: use the Stage, Amount, Close Date or the record link to tell them apart, or give me the Opportunity record Id.
+
+>>> USER: What opportunities does Sean Forbes have?
+<<< AGENT:
+I found one matching Contact.
+
+Name: Sean Forbes
+Account: Edge Communications
+Title: CFO
+Email: sean@edge.com
+Phone: (512) 757-6000
+Mobile: (512) 757-4561
+Mailing address: 312 Constitution Place, Austin, TX 78767, USA
+
+>>> USER: Show the opportunities of United
+<<< AGENT:
+Several Accounts you can access match "United":
+
+United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW
+United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG
+United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW
+
+Which Account do you mean? Give me its Account record Id or its full name.
+
+## Trace (planner routing)
+- 'Find Rose Gonzalez' -> contact_search ['search_contacts', 'present_results'] error=None
+- 'Show me her opportunities' -> opportunity_search ['search_opportunities'] error=None
+- 'Yes, show them' -> opportunity_search ['search_opportunities'] error=None
+- 'What opportunities does Sean Forbes have?' -> contact_search ['search_contacts', 'present_results', 'search_contacts', 'present_results'] error=None
+- 'Show the opportunities of United' -> opportunity_search ['search_opportunities'] error=None

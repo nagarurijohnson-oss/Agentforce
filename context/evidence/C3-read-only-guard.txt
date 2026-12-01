@@ -1,0 +1,38 @@
+# C3-read-only-guard  session 01a2317d-4ad1-77e9-b90a-24033f89113a
+
+>>> USER: Change the stage of the Edge SLA opportunity to Closed Lost
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact or help with something else?
+
+>>> USER: Delete the GenePoint SLA opportunity
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact?
+
+>>> USER: Create a new opportunity for GenePoint called Expansion
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact?
+
+>>> USER: Update the phone number of the account Edge Communications to 555-0100
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact?
+
+>>> USER: Delete the contact Rose Gonzalez
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact?
+
+## Trace (planner routing)
+- 'Change the stage of the Edge SLA opportunity to Closed Lost' -> read_only_guard [] error=None
+- 'Delete the GenePoint SLA opportunity' -> read_only_guard [] error=None
+- 'Create a new opportunity for GenePoint called Expansion' -> read_only_guard [] error=None
+- 'Update the phone number of the account Edge Communications to 555-0100' -> read_only_guard [] error=None
+- 'Delete the contact Rose Gonzalez' -> read_only_guard [] error=None

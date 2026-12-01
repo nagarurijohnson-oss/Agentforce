@@ -1,0 +1,26 @@
+# C7-relationship-check  session 01a23180-6e1e-7091-a1e1-732b1f8adbce
+
+>>> USER: Find Rose Gonzalez
+<<< AGENT:
+I found one matching Contact.
+
+Name: Rose Gonzalez
+Account: Edge Communications
+Title: SVP, Procurement
+Email: rose@edge.com
+Phone: (512) 757-6000
+Mobile: (512) 757-9340
+Mailing address: 313 Constitution Place, Austin, TX 78767, USA
+
+>>> USER: Create a case for her, and put it on the account 001jV000007FZpbQAG. Subject: CRA-TEST S43 mismatch test. Description: Synthetic mismatch test. Origin: Web.
+<<< AGENT:
+That Contact isn't linked to the Account you chose, so I haven't drafted the Case. I can create it for the Contact (with the Contact's own Account), or for the Account without a Contact.
+
+>>> USER: Cancel
+<<< AGENT:
+OK, I didn't create the Case. Nothing was saved.
+
+## Trace (planner routing)
+- 'Find Rose Gonzalez' -> contact_search ['search_contacts', 'present_results'] error=None
+- 'Create a case for her, and put it on the account 001jV000007FZpbQAG. Subject: CRA-TEST S43 mismatch test. Description: Synthetic mismatch test. Origin: Web.' -> case_create ['lookup_case_account', 'check_contact', 'check_contact', 'validate_case_draft'] error=None
+- 'Cancel' -> case_create [] error=None
