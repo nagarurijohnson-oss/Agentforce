@@ -4,7 +4,15 @@
         <apexClass>CRA_ContactSearchAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description>SCGOE-95 Contact Read Agent app access only: Apex class CRA_ContactSearchAction (S3) and agent access (S5). No object or field access; pair with DATA – Contact – Read Only. Not auto-assigned.</description>
+    <description>SCGOE-95 Contact Read Agent app access: Apex class CRA_ContactSearchAction (v1-v12) and the no-Apex search Flows SUB_Contact_Search and SUB_Contact_Read_Access_Check (v13, S37). No object or field access. Not auto-assigned.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SUB_Contact_Read_Access_Check</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SUB_Contact_Search</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>APP – Contact Read Agent</label>
 </PermissionSet>
