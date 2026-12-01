@@ -22,3 +22,6 @@
 - Opportunity Name, StageName, CloseDate and ContactId are not permissionable: no FieldPermissions rows exist, so treat them as readable with object Read.
 - A router rule "a question about a person is Contact search" wins over a later Opportunity rule; put the Opportunity rule first and exclude it from the person rule.
 - The preview API returns replies without Markdown pipes and links for every route; verify links from the Flow output or in the Lightning panel.
+
+- 2026-12-01 S44: run as a user with no Knowledge access, `Schema.getGlobalDescribe().get('Knowledge__kav')` returns null, not a describe with isAccessible() false. Null-check it.
+- 2026-12-01 S44: a check-only validation with RunSpecifiedTests runs new test classes in the org without saving them; good for one-off security proof with nothing left behind.

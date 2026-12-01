@@ -15,6 +15,10 @@ History
 -------
 VERSION  AUTHOR                  DATE         DETAIL    DESCRIPTION
 1.0      Revecast Orchestrate    27/11/2026   Created   SCGOE-95 S33
+1.1      Revecast Orchestrate    01/12/2026   Modified  SCGOE-95 S44: Account-based
+                                                        Cases (v16) and the
+                                                        CRA_Case_Create custom
+                                                        permission on its own
 *****************************************************************/
 @isTest
 private class CRA_CaseCreateFlowSecurityTest {
@@ -25,6 +29,15 @@ private class CRA_CaseCreateFlowSecurityTest {
     private static final String CASE_PERMSET = 'DATA_Case_Create';
     private static final String CONTACT_PERMSET = 'DATA_Contact_Read_Only';
     private static final String SUBJECT = 'CRA-TEST S33 flow security';
+    // S44: the exact permission sets of the UAT user CRA UAT Restricted (read
+    // from the org 2026-12-01). Minimum Access profile, no Case or Opportunity access.
+    private static final List<String> RESTRICTED_SETS = new List<String>{
+        'APP_Contact_Read_Agent', 'DATA_Contact_Read_Only', 'APP_Contact_Read_Agent_Panel_Access'
+    };
+    // The six Case fields the two Case flows set (the same list DATA_Case_Create grants).
+    private static final List<String> CASE_FIELDS = new List<String>{
+        'Case.Subject', 'Case.Description', 'Case.Origin', 'Case.Priority', 'Case.ContactId', 'Case.AccountId'
+    };
 
     /*************************************************************
     Purpose: Creates one synthetic Minimum Access user with the given
@@ -278,5 +291,142 @@ private class CRA_CaseCreateFlowSecurityTest {
         Test.stopTest();
         System.assertEquals('CREATED', createOutcome, 'A group granting DATA_Case_Create must allow the Case');
         System.assertEquals(1, caseCount(testContact.Id), 'Exactly one Case');
+    }
+
+    /*************************************************************
+    S44 (v16). Account-based Cases and the CRA_Case_Create custom
+    permission. DATA_Case_Create is the permission set; CRA_Case_Create
+    is the custom permission inside it that both Case flows check.
+    *************************************************************/
+
+    // Inputs for a Case on an Account only (no Contact), as v16 sends them.
+    private static Map<String, Object> accountInputs(Id accountId) {
+        return new Map<String, Object>{
+            'varT_AccountId' => String.valueOf(accountId), 'varT_ContactId' => '', 'varT_Subject' => SUBJECT,
+            'varT_Description' => 'Synthetic description for S44.', 'varT_Origin' => 'Web', 'varT_Priority' => 'Low'
+        };
+    }
+
+    // A test-only permission set with Case Read/Create and Edit on the six Case
+    // fields but WITHOUT the CRA_Case_Create custom permission.
+    private static PermissionSet createCaseAccessWithoutCustomPermission() {
+        PermissionSet testSet;
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            testSet = new PermissionSet(Name = 'CRA_S44_Test_' + String.valueOf(Crypto.getRandomInteger()).replace('-', ''),
+                                        Label = 'CRA S44 Test');
+            insert testSet;
+            insert new ObjectPermissions(ParentId = testSet.Id, SobjectType = 'Case',
+                                         PermissionsRead = true, PermissionsCreate = true);
+            List<FieldPermissions> fieldGrants = new List<FieldPermissions>();
+            for (String fieldName : CASE_FIELDS) {
+                fieldGrants.add(new FieldPermissions(ParentId = testSet.Id, SobjectType = 'Case', Field = fieldName,
+                                                     PermissionsRead = true, PermissionsEdit = true));
+            }
+            insert fieldGrants;
+        }
+        return testSet;
+    }
+
+    private static Account createAccount() {
+        Account testAccount = new Account(Name = 'CRA-TEST S44 Account');
+        insert testAccount;
+        return testAccount;
+    }
+
+    private static Integer accountCaseCount(Id accountId) {
+        return [SELECT COUNT() FROM Case WHERE AccountId = :accountId];
+    }
+
+    // Test 3: the restricted UAT user's exact permission sets. She can read the
+    // Account but has no Case access and no CRA_Case_Create: both flows refuse.
+    @isTest
+    static void accountCaseDeniedForRestrictedUser() {
+        Account testAccount = createAccount();
+        User testUser = createUser(RESTRICTED_SETS, new List<PermissionSet>());
+        Boolean canReadAccount;
+        Boolean hasCustomPermission;
+        String draftOutcome;
+        String createOutcome;
+        Test.startTest();
+        System.runAs(testUser) {
+            canReadAccount = Schema.sObjectType.Account.isAccessible();
+            hasCustomPermission = FeatureManagement.checkPermission(CUSTOM_PERMISSION);
+            draftOutcome = runFlow(DRAFT_FLOW, accountInputs(testAccount.Id));
+            createOutcome = runFlow(CREATE_FLOW, accountInputs(testAccount.Id));
+        }
+        Test.stopTest();
+        System.assertEquals(true, canReadAccount, 'Restricted user reads Accounts, so the refusal is about Cases');
+        System.assertEquals(false, hasCustomPermission, 'Restricted user has no CRA_Case_Create');
+        System.assertEquals('NO_PERMISSION', draftOutcome, 'Account Case draft must be refused');
+        System.assertEquals('NO_PERMISSION', createOutcome, 'Account Case create must be refused');
+        System.assertEquals(0, accountCaseCount(testAccount.Id), 'No Case may be created');
+    }
+
+    // CRA_Case_Create enforced on its own: full Case Create and field Edit, but no
+    // custom permission. The platform would allow the Case; both flows must refuse,
+    // for an Account-based and a Contact-based Case.
+    @isTest
+    static void caseAccessWithoutCustomPermissionIsDenied() {
+        Account testAccount = createAccount();
+        Contact testContact = createContact(true, null);
+        User testUser = createUser(RESTRICTED_SETS,
+                                   new List<PermissionSet>{ createCaseAccessWithoutCustomPermission() });
+        Boolean platformCreatable;
+        Boolean hasCustomPermission;
+        String accountDraft;
+        String accountCreate;
+        String contactDraft;
+        String contactCreate;
+        Test.startTest();
+        System.runAs(testUser) {
+            platformCreatable = Schema.sObjectType.Case.isCreateable()
+                && Schema.sObjectType.Case.fields.Priority.isCreateable();
+            hasCustomPermission = FeatureManagement.checkPermission(CUSTOM_PERMISSION);
+            accountDraft = runFlow(DRAFT_FLOW, accountInputs(testAccount.Id));
+            accountCreate = runFlow(CREATE_FLOW, accountInputs(testAccount.Id));
+            contactDraft = runFlow(DRAFT_FLOW, inputs(testContact.Id));
+            contactCreate = runFlow(CREATE_FLOW, inputs(testContact.Id));
+        }
+        Test.stopTest();
+        System.assertEquals(true, platformCreatable, 'The test user can create Cases at platform level');
+        System.assertEquals(false, hasCustomPermission, 'The test user has no CRA_Case_Create');
+        System.assertEquals('NO_PERMISSION', accountDraft, 'Account draft must need CRA_Case_Create');
+        System.assertEquals('NO_PERMISSION', accountCreate, 'Account create must need CRA_Case_Create');
+        System.assertEquals('NO_PERMISSION', contactDraft, 'Contact draft must need CRA_Case_Create');
+        System.assertEquals('NO_PERMISSION', contactCreate, 'Contact create must need CRA_Case_Create');
+        System.assertEquals(0, accountCaseCount(testAccount.Id), 'No Account Case');
+        System.assertEquals(0, caseCount(testContact.Id), 'No Contact Case');
+    }
+
+    // Control, so the denials above are not false negatives: the same restricted
+    // user plus DATA_Case_Create creates exactly one Account-only Case, the draft
+    // creates nothing, and a repeated confirm is refused.
+    @isTest
+    static void authorizedUserCreatesOneAccountCase() {
+        Account testAccount = createAccount();
+        List<String> sets = new List<String>(RESTRICTED_SETS);
+        sets.add(CASE_PERMSET);
+        User testUser = createUser(sets, new List<PermissionSet>());
+        String draftOutcome;
+        Integer afterDraft;
+        Flow.Interview created;
+        String repeatOutcome;
+        Test.startTest();
+        System.runAs(testUser) {
+            draftOutcome = runFlow(DRAFT_FLOW, accountInputs(testAccount.Id));
+            afterDraft = accountCaseCount(testAccount.Id);
+            created = Flow.Interview.createInterview(CREATE_FLOW, accountInputs(testAccount.Id));
+            created.start();
+            repeatOutcome = runFlow(CREATE_FLOW, accountInputs(testAccount.Id));
+        }
+        Test.stopTest();
+        System.assertEquals('DRAFT_READY', draftOutcome, 'Authorized user gets the Account draft');
+        System.assertEquals(0, afterDraft, 'The draft creates no Case');
+        System.assertEquals('CREATED', (String) created.getVariableValue('varT_OutcomeCode'), 'Confirm creates the Case');
+        Case createdCase = [SELECT Id, CaseNumber, ContactId, AccountId FROM Case WHERE AccountId = :testAccount.Id];
+        System.assertEquals(null, createdCase.ContactId, 'Account-based Case has no Contact');
+        System.assertEquals(createdCase.CaseNumber, (String) created.getVariableValue('varT_CaseNumber'), 'Real Case Number');
+        System.assertEquals('DUPLICATE', repeatOutcome, 'A repeated confirm is refused');
+        System.assertEquals(1, accountCaseCount(testAccount.Id), 'Exactly one Case after two confirms');
     }
 }
