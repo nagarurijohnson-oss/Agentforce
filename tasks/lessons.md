@@ -16,3 +16,9 @@
 - An integration-licence user accepted CustomizeApplication/ModifyMetadata/AssignPermissionSets; CustomizeApplication pulls in ManageCustomPermissions and ManageTranslation, ViewSetup pulls in ViewRoles.
 - A repo token without Actions-secrets scope cannot store secrets: have the person generate the key pair and send only the certificate. Never handle the private key.
 - workflow_dispatch and schedule only run from the default branch; use a push trigger on a non-default branch for pre-merge tests.
+
+## 2026-12-01 (S43)
+- Flow Get Records `limit` must be 2–20000; a Number variable needs `<scale>`; decision outcome names must be unique across the whole flow.
+- Opportunity Name, StageName, CloseDate and ContactId are not permissionable: no FieldPermissions rows exist, so treat them as readable with object Read.
+- A router rule "a question about a person is Contact search" wins over a later Opportunity rule; put the Opportunity rule first and exclude it from the person rule.
+- The preview API returns replies without Markdown pipes and links for every route; verify links from the Flow output or in the Lightning panel.

@@ -1,0 +1,38 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varT_Message" : {
+      "title" : "Var T Message",
+      "description" : "The reply to show the user, exactly as given",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_OfferedAccountId" : {
+      "title" : "Var T Offered Account Id",
+      "description" : "Account whose Opportunities the reply offers to list",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_OutcomeCode" : {
+      "title" : "Var T Outcome Code",
+      "description" : "Outcome code",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_ResultOpportunityIds" : {
+      "title" : "Var T Result Opportunity Ids",
+      "description" : "Comma-separated Ids of the Opportunities shown, in table order",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

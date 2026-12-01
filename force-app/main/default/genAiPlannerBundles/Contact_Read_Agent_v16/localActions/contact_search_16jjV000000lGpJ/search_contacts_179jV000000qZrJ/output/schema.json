@@ -1,0 +1,110 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varB_CanShowRemaining" : {
+      "title" : "Var B Can Show Remaining",
+      "description" : "The other Contacts may be shown",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "varB_RefinementRequired" : {
+      "title" : "Var B Refinement Required",
+      "description" : "More details are needed",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "varT_ContactsJson" : {
+      "title" : "Var T Contacts Json",
+      "description" : "Contact rows as JSON. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_CriteriaSummary" : {
+      "title" : "Var T Criteria Summary",
+      "description" : "Summary of the criteria used. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_DuplicateOn" : {
+      "title" : "Var T Duplicate On",
+      "description" : "Field the duplicates share. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_OutcomeCode" : {
+      "title" : "Var T Outcome Code",
+      "description" : "Outcome code",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "varT_RequestedFieldLabel" : {
+      "title" : "Var T Requested Field Label",
+      "description" : "Label of the requested field. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_ResultContactIds" : {
+      "title" : "Var T Result Contact Ids",
+      "description" : "Comma-separated Ids of the Contacts shown, in order",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "varT_SearchResultJson" : {
+      "title" : "Var T Search Result Json",
+      "description" : "Whole result for the presentation template",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_SingleContactId" : {
+      "title" : "Var T Single Contact Id",
+      "description" : "Id when exactly one Contact matched",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "varT_SuggestedFiltersText" : {
+      "title" : "Var T Suggested Filters Text",
+      "description" : "Suggested filters. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_TotalMatchesLabel" : {
+      "title" : "Var T Total Matches Label",
+      "description" : "Total matches, as text. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_UserMessage" : {
+      "title" : "Var T User Message",
+      "description" : "Fixed message for the outcome. Presentation only; read through the template.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

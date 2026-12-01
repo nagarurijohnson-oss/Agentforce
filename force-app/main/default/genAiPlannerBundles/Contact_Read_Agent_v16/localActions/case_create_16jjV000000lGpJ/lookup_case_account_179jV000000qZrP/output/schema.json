@@ -1,0 +1,30 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varT_Message" : {
+      "title" : "Var T Message",
+      "description" : "The fixed reply when the Account was not resolved to one",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_OutcomeCode" : {
+      "title" : "Var T Outcome Code",
+      "description" : "Outcome code: ONE, MANY, TOO_MANY, NO_MATCH, INVALID_ID, NO_INPUT, NO_ACCESS or FAILED",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "varT_SingleAccountId" : {
+      "title" : "Var T Single Account Id",
+      "description" : "Id of the one Account found",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
