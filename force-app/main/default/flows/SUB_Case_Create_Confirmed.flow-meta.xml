@@ -1,155 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
-    <assignments>
-        <name>Set_No_Permission</name>
-        <label>Set No Permission</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varB_Success</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_OutcomeCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>NO_PERMISSION</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_Message</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>You don't have permission to create Cases through this agent, so I didn't create one. If you need it, ask your Salesforce administrator.</stringValue>
-            </value>
-        </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>Set_Invalid</name>
-        <label>Set Invalid</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varB_Success</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_OutcomeCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>forT_ValidationCode</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_Message</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>forT_ValidationMessage</elementReference>
-            </value>
-        </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>Set_Not_Found</name>
-        <label>Set Not Found</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varB_Success</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_OutcomeCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>CONTACT_NOT_FOUND</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_Message</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>I couldn't find that Contact, so I can't create a Case for it. Search for the Contact first, then ask me to create the Case.</stringValue>
-            </value>
-        </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>Set_Failed</name>
-        <label>Set Failed</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varB_Success</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_OutcomeCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>FAILED</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_Message</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>I couldn't complete this, so no Case is reported as created. Please check the Contact's Cases in Salesforce before trying again. If it keeps happening, contact your Salesforce administrator.</stringValue>
-            </value>
-        </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>Set_Duplicate</name>
-        <label>Set Duplicate</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varB_Success</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_OutcomeCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>DUPLICATE</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_Message</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>textT_Duplicate</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_CaseId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Recent_Duplicate.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_CaseNumber</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Recent_Duplicate.CaseNumber</elementReference>
-            </value>
-        </assignmentItems>
-    </assignments>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Set_Created</name>
         <label>Set Created</label>
@@ -225,31 +77,155 @@
             </value>
         </assignmentItems>
     </assignments>
-    <decisions>
-        <name>Has_Case_Create_Permission</name>
-        <label>Has Case Create Permission?</label>
+    <assignments>
+        <name>Set_Duplicate</name>
+        <label>Set Duplicate</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Set_No_Permission</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No</defaultConnectorLabel>
-        <rules>
-            <name>Has_Case_Create_Permission_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>forB_HasCaseCreatePermission</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-        <connector>
-            <targetReference>Check_Case_Access</targetReference>
-        </connector>
-            <label>Yes</label>
-        </rules>
-    </decisions>
+        <assignmentItems>
+            <assignToReference>varB_Success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>DUPLICATE</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>textT_Duplicate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_CaseId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Recent_Duplicate.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_CaseNumber</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Recent_Duplicate.CaseNumber</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Failed</name>
+        <label>Set Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varB_Success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>FAILED</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>I couldn&apos;t complete this, so no Case is reported as created. Please check the Contact&apos;s Cases in Salesforce before trying again. If it keeps happening, contact your Salesforce administrator.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Invalid</name>
+        <label>Set Invalid</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varB_Success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_ValidationCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_ValidationMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_No_Permission</name>
+        <label>Set No Permission</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varB_Success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>NO_PERMISSION</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>You don&apos;t have permission to create Cases through this agent, so I didn&apos;t create one. If you need it, ask your Salesforce administrator.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Not_Found</name>
+        <label>Set Not Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varB_Success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>CONTACT_NOT_FOUND</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Message</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>I couldn&apos;t find that Contact, so I can&apos;t create a Case for it. Search for the Contact first, then ask me to create the Case.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
     <decisions>
         <name>Are_Fields_Valid</name>
         <label>Are Fields Valid?</label>
@@ -269,108 +245,8 @@
                     <stringValue>OK</stringValue>
                 </rightValue>
             </conditions>
-        <connector>
-            <targetReference>Get_Contact</targetReference>
-        </connector>
-            <label>Yes</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Contact_Found</name>
-        <label>Contact Found?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Set_Not_Found</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No</defaultConnectorLabel>
-        <rules>
-            <name>Contact_Found_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Contact</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-        <connector>
-            <targetReference>Can_Link_Account</targetReference>
-        </connector>
-            <label>Yes</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Is_Duplicate</name>
-        <label>Already Created In Last 10 Minutes?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Create_Case</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No duplicate</defaultConnectorLabel>
-        <rules>
-            <name>Is_Duplicate_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Recent_Duplicate</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-        <connector>
-            <targetReference>Set_Duplicate</targetReference>
-        </connector>
-            <label>Yes</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Created_Case_Found</name>
-        <label>Created Case Read?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Set_Created_No_Number</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No</defaultConnectorLabel>
-        <rules>
-            <name>Created_Case_Found_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Created_Case</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-        <connector>
-            <targetReference>Set_Created</targetReference>
-        </connector>
-            <label>Yes</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Has_Object_And_Field_Access</name>
-        <label>Has Case Object And Field Access?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Set_No_Permission</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No</defaultConnectorLabel>
-        <rules>
-            <name>Has_Object_And_Field_Access_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>varB_CanCreateCase</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
             <connector>
-                <targetReference>Are_Fields_Valid</targetReference>
+                <targetReference>Get_Contact</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -407,6 +283,131 @@
             <label>Yes</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Contact_Found</name>
+        <label>Contact Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Not_Found</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Contact_Found_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Can_Link_Account</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Created_Case_Found</name>
+        <label>Created Case Read?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Created_No_Number</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Created_Case_Found_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Created_Case</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Created</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Case_Create_Permission</name>
+        <label>Has Case Create Permission?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_No_Permission</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Has_Case_Create_Permission_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_HasCaseCreatePermission</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Case_Access</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Object_And_Field_Access</name>
+        <label>Has Case Object And Field Access?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_No_Permission</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Has_Object_And_Field_Access_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varB_CanCreateCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Are_Fields_Valid</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Duplicate</name>
+        <label>Already Created In Last 10 Minutes?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Create_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No duplicate</defaultConnectorLabel>
+        <rules>
+            <name>Is_Duplicate_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Recent_Duplicate</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Duplicate</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
     <description>SCGOE-95 CASE-1. The only write in Contact_Read_Agent: creates one Case after the user confirmed the draft. Gate: CRA_Case_Create custom permission. Runs in system context with sharing, so a Contact the user cannot see is not found. Re-checks the draft rules, then refuses a duplicate (same user, Contact and Subject in the last 10 minutes), then creates the Case (Status New, Account from the Contact) with a fault path, and returns the real Case Number and record link. Update message v1: initial version. Update message v2 (S33): also requires Case Create, Contact Read and Edit on the fields it sets (and Account Read plus Case.AccountId Edit when the Contact has an Account), read through SUB_Case_Create_Access_Check, because system mode does not apply them.</description>
     <environments>Default</environments>
     <formulas>
@@ -414,36 +415,6 @@
         <name>forB_HasCaseCreatePermission</name>
         <dataType>Boolean</dataType>
         <expression>{!$Permission.CRA_Case_Create}</expression>
-    </formulas>
-    <formulas>
-        <description>Subject without leading or trailing spaces</description>
-        <name>forT_SubjectTrimmed</name>
-        <dataType>String</dataType>
-        <expression>TRIM({!varT_Subject})</expression>
-    </formulas>
-    <formulas>
-        <description>Origin as an active picklist value, or blank when it is not Phone, Email or Web</description>
-        <name>forT_Origin</name>
-        <dataType>String</dataType>
-        <expression>CASE(LOWER(TRIM({!varT_Origin})), "phone", "Phone", "email", "Email", "web", "Web", "")</expression>
-    </formulas>
-    <formulas>
-        <description>Priority as an active picklist value; Medium when not given; blank when invalid</description>
-        <name>forT_Priority</name>
-        <dataType>String</dataType>
-        <expression>IF(ISBLANK(TRIM({!varT_Priority})), "Medium", CASE(LOWER(TRIM({!varT_Priority})), "high", "High", "medium", "Medium", "low", "Low", ""))</expression>
-    </formulas>
-    <formulas>
-        <description>OK, or the first rule the draft breaks: Contact Id, Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low</description>
-        <name>forT_ValidationCode</name>
-        <dataType>String</dataType>
-        <expression>IF(NOT(AND(OR(LEN(TRIM({!varT_ContactId})) = 15, LEN(TRIM({!varT_ContactId})) = 18), BEGINS(TRIM({!varT_ContactId}), "003"))), "CONTACT_NOT_FOUND", IF(LEN({!forT_SubjectTrimmed}) = 0, "SUBJECT_MISSING", IF(LEN({!forT_SubjectTrimmed}) &gt; 255, "SUBJECT_TOO_LONG", IF(LEN(TRIM({!varT_Description})) = 0, "DESCRIPTION_MISSING", IF(LEN({!varT_Description}) &gt; 32000, "DESCRIPTION_TOO_LONG", IF(ISBLANK({!forT_Origin}), "ORIGIN_INVALID", IF(ISBLANK({!forT_Priority}), "PRIORITY_INVALID", "OK")))))))</expression>
-    </formulas>
-    <formulas>
-        <description>Fixed message for each validation code</description>
-        <name>forT_ValidationMessage</name>
-        <dataType>String</dataType>
-        <expression>CASE({!forT_ValidationCode}, "CONTACT_NOT_FOUND", "I couldn't find that Contact, so I can't create a Case for it. Search for the Contact first, then ask me to create the Case.", "SUBJECT_MISSING", "The Case needs a Subject. What should the Subject be?", "SUBJECT_TOO_LONG", "The Subject can be at most 255 characters. Please give a shorter Subject.", "DESCRIPTION_MISSING", "The Case needs a Description. What should it say?", "DESCRIPTION_TOO_LONG", "The Description can be at most 32,000 characters. Please shorten it.", "ORIGIN_INVALID", "The Case Origin must be Phone, Email or Web. Which one should I use?", "PRIORITY_INVALID", "The Priority must be High, Medium or Low. Which one should I use?", "")</expression>
     </formulas>
     <formulas>
         <description>Start of the duplicate window: ten minutes ago</description>
@@ -455,7 +426,37 @@
         <description>Contact name with look-alikes (L-1)</description>
         <name>forT_ContactNameDisplay</name>
         <dataType>String</dataType>
-        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!Get_Contact.Name}, "\\", "＼"), "&lt;", "‹"), "&gt;", "›"), "[", "［"), "]", "］"), "|", "｜"), "*", "∗"), "_", "＿"), "`", "ˋ"), "~", "∼"), "#", "＃"), "&amp;", "＆")</expression>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!Get_Contact.Name}, &quot;\\&quot;, &quot;＼&quot;), &quot;&lt;&quot;, &quot;‹&quot;), &quot;&gt;&quot;, &quot;›&quot;), &quot;[&quot;, &quot;［&quot;), &quot;]&quot;, &quot;］&quot;), &quot;|&quot;, &quot;｜&quot;), &quot;*&quot;, &quot;∗&quot;), &quot;_&quot;, &quot;＿&quot;), &quot;`&quot;, &quot;ˋ&quot;), &quot;~&quot;, &quot;∼&quot;), &quot;#&quot;, &quot;＃&quot;), &quot;&amp;&quot;, &quot;＆&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Origin as an active picklist value, or blank when it is not Phone, Email or Web</description>
+        <name>forT_Origin</name>
+        <dataType>String</dataType>
+        <expression>CASE(LOWER(TRIM({!varT_Origin})), &quot;phone&quot;, &quot;Phone&quot;, &quot;email&quot;, &quot;Email&quot;, &quot;web&quot;, &quot;Web&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Priority as an active picklist value; Medium when not given; blank when invalid</description>
+        <name>forT_Priority</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TRIM({!varT_Priority})), &quot;Medium&quot;, CASE(LOWER(TRIM({!varT_Priority})), &quot;high&quot;, &quot;High&quot;, &quot;medium&quot;, &quot;Medium&quot;, &quot;low&quot;, &quot;Low&quot;, &quot;&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>Subject without leading or trailing spaces</description>
+        <name>forT_SubjectTrimmed</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!varT_Subject})</expression>
+    </formulas>
+    <formulas>
+        <description>OK, or the first rule the draft breaks: Contact Id, Subject 1-255, Description 1-32000, Origin Phone/Email/Web, Priority High/Medium/Low</description>
+        <name>forT_ValidationCode</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(AND(OR(LEN(TRIM({!varT_ContactId})) = 15, LEN(TRIM({!varT_ContactId})) = 18), BEGINS(TRIM({!varT_ContactId}), &quot;003&quot;))), &quot;CONTACT_NOT_FOUND&quot;, IF(LEN({!forT_SubjectTrimmed}) = 0, &quot;SUBJECT_MISSING&quot;, IF(LEN({!forT_SubjectTrimmed}) &gt; 255, &quot;SUBJECT_TOO_LONG&quot;, IF(LEN(TRIM({!varT_Description})) = 0, &quot;DESCRIPTION_MISSING&quot;, IF(LEN({!varT_Description}) &gt; 32000, &quot;DESCRIPTION_TOO_LONG&quot;, IF(ISBLANK({!forT_Origin}), &quot;ORIGIN_INVALID&quot;, IF(ISBLANK({!forT_Priority}), &quot;PRIORITY_INVALID&quot;, &quot;OK&quot;)))))))</expression>
+    </formulas>
+    <formulas>
+        <description>Fixed message for each validation code</description>
+        <name>forT_ValidationMessage</name>
+        <dataType>String</dataType>
+        <expression>CASE({!forT_ValidationCode}, &quot;CONTACT_NOT_FOUND&quot;, &quot;I couldn&apos;t find that Contact, so I can&apos;t create a Case for it. Search for the Contact first, then ask me to create the Case.&quot;, &quot;SUBJECT_MISSING&quot;, &quot;The Case needs a Subject. What should the Subject be?&quot;, &quot;SUBJECT_TOO_LONG&quot;, &quot;The Subject can be at most 255 characters. Please give a shorter Subject.&quot;, &quot;DESCRIPTION_MISSING&quot;, &quot;The Case needs a Description. What should it say?&quot;, &quot;DESCRIPTION_TOO_LONG&quot;, &quot;The Description can be at most 32,000 characters. Please shorten it.&quot;, &quot;ORIGIN_INVALID&quot;, &quot;The Case Origin must be Phone, Email or Web. Which one should I use?&quot;, &quot;PRIORITY_INVALID&quot;, &quot;The Priority must be High, Medium or Low. Which one should I use?&quot;, &quot;&quot;)</expression>
     </formulas>
     <interviewLabel>SUB – Case Create Confirmed {!$Flow.CurrentDateTime}</interviewLabel>
     <label>SUB – Case Create Confirmed</label>
@@ -651,67 +652,38 @@
 [Open Case {!Get_Created_Case.CaseNumber}](/lightning/r/Case/{!Create_Case}/view)</text>
     </textTemplates>
     <textTemplates>
-        <name>textT_Duplicate</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>I didn't create another Case: Case {!Get_Recent_Duplicate.CaseNumber} with the same Subject was already created by you for this Contact in the last 10 minutes.
-
-[Open Case {!Get_Recent_Duplicate.CaseNumber}](/lightning/r/Case/{!Get_Recent_Duplicate.Id}/view)</text>
-    </textTemplates>
-    <textTemplates>
         <name>textT_CreatedNoNumber</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>The Case was created, but I couldn't read its Case Number.
+        <text>The Case was created, but I couldn&apos;t read its Case Number.
 
 [Open the Case](/lightning/r/Case/{!Create_Case}/view)</text>
     </textTemplates>
+    <textTemplates>
+        <name>textT_Duplicate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>I didn&apos;t create another Case: Case {!Get_Recent_Duplicate.CaseNumber} with the same Subject was already created by you for this Contact in the last 10 minutes.
+
+[Open Case {!Get_Recent_Duplicate.CaseNumber}](/lightning/r/Case/{!Get_Recent_Duplicate.Id}/view)</text>
+    </textTemplates>
     <variables>
-        <name>varT_ContactId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varT_Subject</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varT_Description</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varT_Origin</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varT_Priority</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varT_OutcomeCode</name>
-        <dataType>String</dataType>
+        <name>varB_CanCreateCase</name>
+        <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
-        <isOutput>true</isOutput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
     <variables>
-        <name>varT_Message</name>
-        <dataType>String</dataType>
+        <name>varB_CanLinkAccount</name>
+        <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
-        <isOutput>true</isOutput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
     <variables>
         <name>varB_Success</name>
@@ -735,23 +707,52 @@
         <isOutput>true</isOutput>
     </variables>
     <variables>
-        <name>varB_CanCreateCase</name>
-        <dataType>Boolean</dataType>
+        <name>varT_ContactId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
-        <isInput>false</isInput>
+        <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <value>
-            <booleanValue>false</booleanValue>
-        </value>
     </variables>
     <variables>
-        <name>varB_CanLinkAccount</name>
-        <dataType>Boolean</dataType>
+        <name>varT_Description</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Message</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Origin</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <value>
-            <booleanValue>false</booleanValue>
-        </value>
+    </variables>
+    <variables>
+        <name>varT_OutcomeCode</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Priority</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Subject</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
