@@ -1,0 +1,24 @@
+== v16live_E (api ) session 01a236ea-2e42-7910-9128-55bb6f2c3b0f
+--- T1: Find Zyxwv Qqqtest
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_name=Zyxwv Qqqtest, in_mode=new
+  fn: search_contacts{"varT_Name": "Zyxwv Qqqtest", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: Account name, job title, email, phone, city, state or region, country.
+--- T2: Find Zzqxv
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_name=Zzqxv, in_mode=new
+  fn: search_contacts{"varT_Name": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: Account name, job title, email, phone, city, state or region, country.
+--- T3: opportunities for Nonexistent Widgets Corp
+  topic: opportunity_search | path: Agent Router->opportunity_search
+  sets: in_opp_account_name=Nonexistent Widgets Corp, opp_pending=True
+  fn: search_opportunities{"varT_AccountName": "Nonexistent Widgets Corp"}
+  reply: I couldn't find an Account or a Contact with that name among the records you can access.
+--- T4: find the account Edge Communications
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_account_name=Edge Communications, in_mode=new
+  fn: search_contacts{"varT_AccountName": "Edge Communications", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 2 matching Contacts.  | # | Name                        | Account              | Title            | Email            | Phone           | Mobile         | |---|-----------------------------|----------------------|------------------|------------------|--

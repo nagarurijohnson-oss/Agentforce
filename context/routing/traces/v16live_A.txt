@@ -1,0 +1,24 @@
+== v16live_A (api ) session 01a236e9-4b2d-7828-b418-ac3ed342ae9b
+--- T1: Find Sean Forbes
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  **Name:** [Sean Forbes](/lightning/r/Contact/003jV0000086HOAQA2/view)   **Account:** Edge Communications   **Title:** CFO   **Email:** sean@edge.com   **Phone:** (512) 757-6000   **Mobile:** (512) 757-4561   **Mailing address:** 
+--- T2: What opportunities does he have?
+  topic: opportunity_search | path: Agent Router->opportunity_search
+  sets: in_opp_selected_contact=True, opp_pending=True, in_opp_contact_id=003jV0000086HOAQA2, opp_offer_account_id=001jV000007FZpRQAW, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactId": "003jV0000086HOAQA2"}
+  reply: No Opportunity is linked directly to the Contact [Sean Forbes](/lightning/r/Contact/003jV0000086HOAQA2/view). Opportunities belong to Accounts, and this Contact's Account is [Edge Communications](/lightning/r/Account/001jV000007FZpRQAW/view).  Do you want me t
+--- T3: Find Rose Gonzalez
+  topic: contact_search | path: Agent Router->contact_search
+  sets: opp_offer_window=True, search_pending=True, in_name=Rose Gonzalez, in_mode=new
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  **Name:** [Rose Gonzalez](/lightning/r/Contact/003jV0000086HO9QAM/view)   **Account:** Edge Communications   **Title:** SVP, Procurement   **Email:** rose@edge.com   **Phone:** (512) 757-6000   **Mobile:** (512) 757-9340   **Mail
+--- T4: What is her email?
+  topic: contact_search | path: Agent Router->contact_search
+  sets: 
+  fn: search_contacts{"varT_RequestedField": "email", "varT_ContactId": "003jV0000086HO9QAM"}
+  fn: present_results{}
+  reply: **Here is the email for this Contact.**  **Name:** [Rose Gonzalez](/lightning/r/Contact/003jV0000086HO9QAM/view)   **Email:** rose@edge.com

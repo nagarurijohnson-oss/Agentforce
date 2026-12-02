@@ -1,0 +1,24 @@
+== cand_C (bundle --use-live-actions) session 01a236eb-3312-7da6-892e-adff99324873
+--- T1: What opportunities does Edge Communications have?
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_name=Edge Communications, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountName": "Edge Communications"}
+  reply: Opportunities of the Account Edge Communications (4). They belong to the Account:  # Opportunity Stage Amount Close Date Account 1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications 2 Edge Emergency Generator Id. Decision Makers 35,00
+--- T2: Find contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T3: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Auditor Not available Not available Not available 7 Samantha Doublet CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Syn
+--- T4: the one in London
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_city=London, in_mode=narrow, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varT_City": "London", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: job title, email, phone, state or region, country.

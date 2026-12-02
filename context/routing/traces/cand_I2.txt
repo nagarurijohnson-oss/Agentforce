@@ -1,0 +1,45 @@
+== cand_I2 (bundle --use-live-actions) session 01a236ef-b5a4-735f-b09d-e7eb18e18704
+--- T1: Find Sean Forbes
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Sean Forbes Account: Edge Communications Title: CFO Email: sean@edge.com Phone: (512) 757-6000 Mobile: (512) 757-4561 Mailing address: 312 Constitution Place, Austin, TX 78767, USA
+--- T2: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T3: Find Rose Gonzalez
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Rose Gonzalez, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Rose Gonzalez Account: Edge Communications Title: SVP, Procurement Email: rose@edge.com Phone: (512) 757-6000 Mobile: (512) 757-9340 Mailing address: 313 Constitution Place, Austin, TX 78767, USA
+--- T4: the one at Acme
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=Acme, in_mode=narrow, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varT_AccountName": "Acme", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: job title, email, phone, city, state or region, country.
+--- T5: deals for Edge Communications
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_name=Edge Communications, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountName": "Edge Communications"}
+  reply: Opportunities of the Account Edge Communications (4). They belong to the Account:  # Opportunity Stage Amount Close Date Account 1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications 2 Edge Emergency Generator Id. Decision Makers 35,00
+--- T6: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  reply: There are no more results to show for the last search. Add more details, such as an Account, job title or location, and I'll search again.
+--- T7: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unOJQAY, opp_pending=True, read_pending=True, active_sub=read
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unOJQAY"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 Edge Emergency Generator Id. Decision Makers 35,000.00 2026-09-09 Edge Communications

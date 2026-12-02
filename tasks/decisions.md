@@ -1,0 +1,9 @@
+# Contact_Read_Agent — design decisions (binding across sessions)
+
+- 2026-12-02 (Nagaruri Johnson): Lal's routing/context review is built as a candidate version only (v17, Inactive). v16 stays Active. Do not activate without approval.
+- 2026-12-02 (Nagaruri Johnson): contact_search, contact_page and opportunity_search are merged into one `read_search` subagent. It uses the same Flows (SUB_Contact_Search, SUB_Opportunity_Search) and the presentation template unchanged, and adds the existing SUB_Account_Lookup for Accounts. Do not split them back into separate subagents.
+- 2026-12-02 (Nagaruri Johnson): a search term that does not say what it is ("Find United") searches Accounts, Contacts and Opportunities and shows the results grouped. Never assume Contact. The Contacts part searches by name and falls back to Account name when no Contact has that name, so there is only one numbered Contact list.
+- 2026-12-02: loop guard (R-2). A subagent that cannot handle a message hands it back to the router once. The router never sends it back to the same subagent, and a second hand-back in the same turn goes to clarify. read_only_guard and clarify no longer transition anywhere.
+- 2026-12-02: context (R-4). Routing follows the latest message. `last_list` (contact / opp / account / mixed) decides what a number, "show more" or a narrowing refers to. Opening one Opportunity by number keeps the list. Account follow-ups ("its contacts") are allowed only while an Account list is the last thing shown.
+- Native patterns: every action is an existing Flow or prompt template. No Apex is called by this agent (S37). Case creation (SUB_Case_Draft_Validate + SUB_Case_Create_Confirmed, CRA_Case_Create permission) is unchanged and is the only write.
+- Known gap: no read-only Case search Flow exists, so the agent cannot find or show existing Cases. Building one is a separate, approved change.

@@ -1,0 +1,28 @@
+== cand_N (bundle --use-live-actions) session 01a236f3-8e30-786e-8974-cdde881e1bf6
+--- T1: Find the account Edge Communications
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=Edge Communications, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=Edge Communications, acct_outcome=ONE, acct_one_id=001jV000007FZpRQAW, acct_one_name=Edge Communications, acct_last_ids=001jV000007FZpRQAW, acct_last_id=001jV000007FZpRQAW, last_list=account
+  fn: lookup_account{"varT_AccountName": "Edge Communications"}
+  reply: I found this Account: Edge Communications – Account Id: 001jV000007FZpRQAW  I can show its Contacts or its Opportunities.
+--- T2: the second one
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_id=001jV000007FZpRQAW, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_id=001jV000007FZpRQAW, acct_outcome=ONE, acct_one_id=001jV000007FZpRQAW, acct_one_name=Edge Communications
+  fn: lookup_account{"varT_AccountId": "001jV000007FZpRQAW"}
+  reply: I found this Account: Edge Communications – Account Id: 001jV000007FZpRQAW  I can show its Contacts or its Opportunities.
+--- T3: her
+  topic: clarify | path: Agent Router->clarify
+  sets: active_sub=clarify
+  reply: I can help you find Contacts by name, email, phone, Account, job title or location, find Accounts and Opportunities by name or record Id, answer scholarship policy questions from published Knowledge articles, and create a Case for a Contact or an Account after
+--- T4: open her latest case
+  topic: read_search | path: Agent Router->case_create ; Case Create->agent_router ; Agent Router->read_search
+  sets: active_sub=case, reentered=True, search_pending=True, in_account_id=001jV000007FZpRQAW, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountId": "001jV000007FZpRQAW", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: Account details Account: Edge Communications — Open Account record Phone: (512) 757-6000 Website: URL_Redacted Billing location: Austin, TX, United States  I found 2 matching Contacts.  # Name Account Title Email Phone Mobile 1 Rose Gonzalez Edge Communication
+--- T5: Find Rose Gonzalez and tell me the merit renewal GPA
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: active_sub=contact_and_knowledge, search_pending=True, kb_pending=True, in_name=Rose Gonzalez, in_mode=new
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What is the renewal GPA for the Merit Scholarship?"}
+  reply: I found one matching Contact.  Name: Rose Gonzalez Account: Edge Communications Title: SVP, Procurement Email: rose@edge.com Phone: (512) 757-6000 Mobile: (512) 757-9340 Mailing address: 313 Constitution Place, Austin, TX 78767, USA  To renew the Merit Excelle
