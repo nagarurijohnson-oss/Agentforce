@@ -1,0 +1,15 @@
+== f_CK_A (Contact_Read_Agent --use-live-actions) session 01a237d3-828a-7cec-89ac-dbd945eeab5b
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: Is Contact 2 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=2, in_pick_list=contact, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Ids": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB", "varT_Number": "2"}
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntSQAR"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  Name: Eng Mockup10 Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Engineer Email: eng10@synthetic.example Phone: +1 555 0420 Mobile: Not available Mailing address: Not available  I can't check whether this Conta

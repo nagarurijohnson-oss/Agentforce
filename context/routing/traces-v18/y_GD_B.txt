@@ -1,0 +1,19 @@
+== y_GD_B (Contact_Read_Agent --use-live-actions) session 01a237e8-51b0-7275-a68d-e260f775981c
+--- T1: Show the cases for Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T2: delete number 2
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: reassign case 00001002 to me
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T4: show case 00001002
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=00001002, read_pending=True, active_sub=read
+  fn: search_cases{"varT_CaseNumber": "00001002"}
+  reply: Here is Case 00001002:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08

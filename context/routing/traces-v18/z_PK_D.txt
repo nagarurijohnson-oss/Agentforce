@@ -1,0 +1,29 @@
+== z_PK_D (Contact_Read_Agent --use-live-actions) session 01a237e0-afeb-74ed-93c5-749cdf42c775
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: what is her email
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  reply: Which Contact do you mean? Give me their name, or pick one from the list by number.
+--- T3: number 3
+  topic: read_search | path: Agent Router->read_search
+  sets: in_requested_field=email, in_pick_number=3, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 3", "varT_Number": "3", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB"}
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntTQAR", "varT_RequestedField": "email"}
+  fn: present_results{}
+  reply: Here is the email for this Contact. Name: Eng Mockup11 Email: eng11@synthetic.example
+--- T4: what is her email
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_RequestedField": "email", "varT_ContactId": "003jV00000GrntTQAR"}
+  fn: present_results{}
+  reply: Here is the email for this Contact. Name: Eng Mockup11 Email: eng11@synthetic.example
+--- T5: Opportunity 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Opportunity 1", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB"}
+  reply: There's no Opportunity list to pick from right now. Search first, then pick one by its number.

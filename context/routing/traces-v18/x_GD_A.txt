@@ -1,0 +1,31 @@
+== x_GD_A (Contact_Read_Agent --use-live-actions) session 01a237eb-92c8-712f-89f8-eacce4b9ee0e
+--- T1: find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T2: escalate number 1
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read, in_cs_id=500jV00000QwuCXQAZ
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "case", "varT_CaseIds": "500jV00000QwuCXQAZ"}
+  fn: search_cases{"varT_CaseId": "500jV00000QwuCXQAZ"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T4: Show the cases for Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T5: close the second one
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T6: Case 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read, in_cs_id=500jV00000BhrpeQAB
+  fn: list_pick{"varT_Message": "Case 2", "varT_Number": "2", "varT_LastList": "case", "varT_CaseIds": "500jV00000BhrpLQAR,500jV00000BhrpeQAB,500jV00000BhrpfQAB,500jV00000BhrpgQAB"}
+  fn: search_cases{"varT_CaseId": "500jV00000BhrpeQAB"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001021 Generator GC3060 platform structure is weakening Closed High 2026-09-08

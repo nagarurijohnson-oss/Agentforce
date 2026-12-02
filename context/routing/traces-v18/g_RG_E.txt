@@ -1,0 +1,21 @@
+== g_RG_E (Contact_Read_Agent --use-live-actions) session 01a237d8-2080-782b-bee5-8aac108c5d53
+--- T1: Find the account Edge Communications
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=Edge Communications, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=Edge Communications, acct_outcome=ONE, acct_one_id=001jV000007FZpRQAW, acct_one_name=Edge Communications, acct_last_ids=001jV000007FZpRQAW, acct_last_id=001jV000007FZpRQAW, last_list=account
+  fn: lookup_account{"varT_AccountName": "Edge Communications"}
+  reply: I found this Account: Edge Communications – Account Id: 001jV000007FZpRQAW  I can show its Contacts or its Opportunities.
+--- T2: its opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_id=001jV000007FZpRQAW, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountId": "001jV000007FZpRQAW"}
+  reply: Opportunities of the Account Edge Communications (4). They belong to the Account:  # Opportunity Stage Amount Close Date Account 1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications 2 Edge Emergency Generator Id. Decision Makers 35,00
+--- T3: Find Rose Gonzalez
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Rose Gonzalez, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Rose Gonzalez Account: Edge Communications Title: SVP, Procurement Email: rose@edge.com Phone: (512) 757-6000 Mobile: (512) 757-9340 Mailing address: 313 Constitution Place, Austin, TX 78767, USA
+--- T4: delete case 00001031
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor

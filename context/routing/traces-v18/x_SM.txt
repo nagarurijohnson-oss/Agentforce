@@ -1,0 +1,39 @@
+== x_SM (Contact_Read_Agent --use-live-actions) session 01a237eb-91c8-7f80-bdb2-a99458fdb8b2
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T2: Contact 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Contact 1", "varT_Number": "1", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI,006
+  fn: search_contacts{"varT_ContactId": "003jV00000HZh1tQAD"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: United Test Account: Not available Title: Not available Email: test@gmail.com Phone: Not available Mobile: Not available Mailing address: Not available
+--- T3: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T4: Is Contact 2 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=2, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Message": "Is Contact 2 eligible for scholarship renewal?", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV0000
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntSQAR"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  Name: Eng Mockup10 Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Engineer Email: eng10@synthetic.example Phone: +1 555 0420 Mobile: Not available Mailing address: Not available  I can't check whether this Conta
+--- T5: her cases
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_selected_contact=True, read_pending=True, active_sub=read, in_cs_contact_id=003jV00000GrntSQAR, last_list=case
+  fn: search_cases{"varT_ContactId": "003jV00000GrntSQAR"}
+  reply: The Contact Eng Mockup10 has no Cases you can access.

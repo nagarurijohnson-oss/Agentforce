@@ -1,0 +1,22 @@
+== f_CS_A (Contact_Read_Agent --use-live-actions) session 01a237d3-81dd-7280-aeae-981f74f0c25a
+--- T1: Find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T2: Show the cases for Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T3: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read, in_cs_id=500jV00000BhrpeQAB
+  fn: list_pick{"varT_Ids": "500jV00000BhrpLQAR,500jV00000BhrpeQAB,500jV00000BhrpfQAB,500jV00000BhrpgQAB", "varT_Number": "2"}
+  fn: search_cases{"varT_CaseId": "500jV00000BhrpeQAB"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001021 Generator GC3060 platform structure is weakening Closed High 2026-09-08
+--- T4: number 9
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=9, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Ids": "500jV00000BhrpLQAR,500jV00000BhrpeQAB,500jV00000BhrpfQAB,500jV00000BhrpgQAB", "varT_Number": "9"}
+  reply: The last Case list has no row with that number. Pick a number shown in the list, or search again.

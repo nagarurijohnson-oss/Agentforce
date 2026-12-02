@@ -1,0 +1,30 @@
+== f_CK_B (Contact_Read_Agent --use-live-actions) session 01a237d3-7d78-7903-a9e4-a8ed6a7834c5
+--- T1: Find Avery Testfield
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Avery Testfield, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Avery Testfield", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available
+--- T2: does she meet the merit renewal GPA?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=selected, in_pick_list=contact, active_sub=contact_and_knowledge
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt8QAB"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What is the merit renewal GPA requirement?"}
+  reply: I found one matching Contact. Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available  I can't check whether this Contact mee
+--- T3: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T4: is number 1 eligible for the merit scholarship?
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
