@@ -1,4 +1,4 @@
-# Shared settings for the CRA v19 validation window. Source, don't run.
+# Shared settings for the CRA validation window (v20 since 2026-12-03). Source, don't run.
 O=orgfarm-232477b490-dev-ed
 AGENT=Contact_Read_Agent
 RUSER=cra.uat.restricted@00djv000003bvbruaw.example
