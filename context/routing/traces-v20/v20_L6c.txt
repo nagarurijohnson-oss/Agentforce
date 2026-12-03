@@ -1,0 +1,18 @@
+== v20_L6c (Contact_Read_Agent --use-live-actions) session 01a23c7f-17f3-79d2-b08d-382ddabb4b75
+--- T1: Find Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Stella Pavlova, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Stella Pavlova", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Production Email: spavlova@uog.com Phone: (212) 842-5500 Mobile: (212) 842-5501 Mailing address: 1303 Avenue of the Americas , New York, NY 10019, USA
+--- T2: her cases
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_selected_contact=True, read_pending=True, active_sub=read, in_cs_contact_id=003jV0000086HOGQA2, last_list=case
+  fn: search_cases{"varT_ContactId": "003jV0000086HOGQA2"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T3: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read, in_cs_id=500jV00000BhrpeQAB
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "case", "varT_ContactIds": "003jV0000086HOGQA2", "varT_CaseIds": "500jV00000BhrpLQAR,500jV00000BhrpeQAB,500jV00000BhrpfQAB,500jV00000BhrpgQAB"}
+  fn: search_cases{"varT_CaseId": "500jV00000BhrpeQAB"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001021 Generator GC3060 platform structure is weakening Closed High 2026-09-08

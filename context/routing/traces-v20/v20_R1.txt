@@ -1,0 +1,23 @@
+== v20_R1 (Contact_Read_Agent --use-live-actions) session 01a23c80-50e2-7ddd-ba63-78ba3d8c29d3
+--- T1: Find Sean Forbes
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Sean Forbes Account: Edge Communications Title: CFO Email: sean@edge.com Phone: (512) 757-6000 Mobile: (512) 757-4561 Mailing address: 312 Constitution Place, Austin, TX 78767, USA
+--- T2: his opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_selected_contact=True, opp_pending=True, read_pending=True, active_sub=read, in_opp_contact_id=003jV0000086HOAQA2, opp_offer_account_id=001jV000007FZpRQAW, opp_offer_shown=True, last_list=opp
+  fn: search_opportunities{"varT_ContactId": "003jV0000086HOAQA2"}
+  reply: No Opportunity is linked directly to the Contact Sean Forbes. Opportunities belong to Accounts, and this Contact's Account is Edge Communications.  Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this Contact
+--- T3: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: opp_offer_window=True, in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "opp", "varT_ContactIds": "003jV0000086HOAQA2"}
+  reply: There's no Opportunity list to pick from right now. Search first, then pick one by its number.
+--- T4: Find Rose Gonzalez
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Rose Gonzalez, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Rose Gonzalez Account: Edge Communications Title: SVP, Procurement Email: rose@edge.com Phone: (512) 757-6000 Mobile: (512) 757-9340 Mailing address: 313 Constitution Place, Austin, TX 78767, USA

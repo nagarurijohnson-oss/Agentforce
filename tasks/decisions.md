@@ -21,3 +21,9 @@
 - Temporary DATA_Case_Read_Only, DATA_Case_Create, DATA_Knowledge_Read_Only and Knowledge User for cra.uat.restricted, window only; restore to the captured baseline afterwards (context/routing/window/30_restore.sh).
 - Supervised 60-minute window (L1–L8, F1–F12, R1–R8). Do not activate v19 before an explicit start; always end with `sf agent activate --version 16` and verify.
 - PR #8 is updated for v19 but not merged. Test Cases are never deleted without approval.
+
+## 2026-12-03 — L6 fix (v20)
+- A selectable list (Contact, Opportunity, Account, Case) is stored for number picks ONLY when its reply is the one shown that turn. Never store a list a search returned but the reply did not show.
+- The Read subagent runs at most one search per turn: once a reply is ready (`reply_kind != ""`), no search, pick or hand-back action is offered.
+- "Cases for <person>" is a Case search and "<person>'s deals" an Opportunity search, never a Contact search.
+- L7: asking which scholarship when the renewal question names none is correct (two renewal articles with different rules); do not change it.

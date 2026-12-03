@@ -1,0 +1,12 @@
+== v20_L6b (Contact_Read_Agent --use-live-actions) session 01a23c7f-17dd-7538-a1dc-b7bca86b7034
+--- T1: Does Stella Pavlova have any cases?
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T2: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read, in_cs_id=500jV00000BhrpLQAR
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "case", "varT_CaseIds": "500jV00000BhrpLQAR,500jV00000BhrpeQAB,500jV00000BhrpfQAB,500jV00000BhrpgQAB"}
+  fn: search_cases{"varT_CaseId": "500jV00000BhrpLQAR"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08

@@ -405,6 +405,10 @@ variables:
     cs_reply: mutable string = ""
         description: "CRA-CS1: the Case search reply for this turn; cleared after every turn"
     cs_new_ids: mutable string = ""
+    # L6 (v20): a list is stored for picks only when its reply is the one shown this turn.
+    cs_list_ready: mutable boolean = False
+    opp_list_ready: mutable boolean = False
+    acct_list_ready: mutable boolean = False
         description: "CRA-CS1: Case Ids returned by this turn's search, before deciding whether they replace the list"
     cs_last_ids: mutable string = ""
         description: "CRA-CS1: comma-separated Ids of the Cases shown last, in table order"
@@ -569,7 +573,7 @@ start_agent agent_router:
                 | A scholarship policy or process question that names no person, no number or position and no pronoun for a person (for example "What is the GPA requirement to renew the merit scholarship?", "When is the appeal deadline?") is a Knowledge question: call go_knowledge_search, even when a Contact was just shown or discussed. Never call pick_and_ask for it, and never reuse a number or Contact from an earlier message.
                 | Check this first too: if the latest message refers to a Contact already shown, by number or position ("Contact 2", "number 2", "the second one") or as the Contact being discussed ("she", "he", "this contact", "them"), AND asks a scholarship policy or process question about them (for example "Is Contact 2 eligible for scholarship renewal?", "does she meet the merit renewal GPA?", "what documents does number 3 need for the appeal?"), call pick_and_ask, then go_contact_and_knowledge. Pass in_pick_number as the number in digits ("last" for the last one, "selected" for the Contact being discussed) and kb_question as one standalone policy question without the person (for example "What are the eligibility requirements for scholarship renewal?"). Never send such a message to the Read search or Knowledge search alone.
                 | Read search (read-only) covers finding and showing Contacts, Accounts and Opportunities. Store the request with one store action, then call go_read_search:
-                | - A person or Contact: a person's name (first and last name, for example "find Marco Diaz", "what is Rose Gonzalez's email"), an email, a phone number, a job title or role ("who is the scholarship coordinator?"), or the word contact or person. Call new_contact_search with only the details in the latest message. Earlier criteria are dropped automatically; never copy them.
+                | - A person or Contact: a person's name (first and last name, for example "find Marco Diaz", "what is Rose Gonzalez's email"), an email, a phone number, a job title or role ("who is the scholarship coordinator?"), or the word contact or person. Call new_contact_search with only the details in the latest message. Earlier criteria are dropped automatically; never copy them. A message that asks for a person's Cases (for example "show the cases for Stella Pavlova", "cases for Rose Gonzalez", "does Marco have any cases?") is a Case search with in_cs_contact_name, and one that asks for their Opportunities or deals is an Opportunity search: never a Contact search, even when it gives a first and last name.
                 | - A Salesforce Contact record Id is exactly 15 or 18 letters and digits with at least one letter, starting with 003 (for example 003jV00000Grnt8QAB); a value made only of digits, with or without spaces, dashes, brackets or a plus sign, is never an Id: treat it as a phone number. A Contact record Id typed by the user: new_contact_search with in_contact_id exactly as typed, any field asked for as in_requested_field, every other detail "". An Account record Id (starts with 001, for example 001jV00000LVFxyQAH) on its own, or with a request for its contacts or details: new_contact_search with in_account_id exactly as typed and every other detail "". Never put a record Id in a name, email, phone or Account detail, and never change, shorten or complete it.
                 | - Pass in_requested_field only when the user asks for one field (account, title, email, phone, mobile or mailing address) in the same message as the search; otherwise pass "".
                 | - Narrowing or changing the Contact list just shown (for example "the one at Acme", "only in London", "only the coordinators"), only when the last list shown was contact: narrow_contact_search with only the details to add or change. The current criteria are kept automatically. When the last list was not contact, such a message is a new Contact search.
@@ -598,7 +602,7 @@ start_agent agent_router:
                 | Check this before anything else: a Case is being prepared and not saved yet. If the latest message gives or changes its details (Subject, Description, Origin or Priority), names or picks the Contact or the Account it is for (for example "number 2", "the one at Acme", "Andy Young", "the Account 001jV000007FZpRQAW"), or cancels it, call go_case_create. A clearly new, unrelated request goes to its own route.
         actions:
             new_contact_search: @utils.setVariables
-                description: "A new Contact search: store only the details given in the latest message, then call go_read_search"
+                description: "A new Contact search: store only the details given in the latest message, then call go_read_search. Never for a message that asks for Cases or Opportunities"
                 available when @variables.read_pending == False and @variables.ck_pending == False
                 with in_name = ...
                 with in_email = ...
@@ -1363,9 +1367,7 @@ subagent read_search:
             if @variables.opp_new_ids is None:
                 set @variables.opp_new_ids = ""
             if @variables.opp_attempted == True and @variables.in_opp_id == "" and @variables.opp_reply != "":
-                set @variables.opp_last_ids = @variables.opp_new_ids
-                set @variables.last_list = "opp"
-            set @variables.opp_new_ids = ""
+                set @variables.opp_list_ready = True
             # R-3: Opportunities whose name matches the term.
             if @variables.amb_opp_due == True:
                 run @actions.search_opportunities
@@ -1437,7 +1439,7 @@ subagent read_search:
             if @variables.acct_outcome != "" and @variables.acct_outcome != "ONE" and @variables.acct_msg == "":
                 set @variables.acct_msg = "I couldn't look up the Account just now. Please try again in a moment. If it keeps happening, contact your Salesforce administrator."
             if @variables.acct_attempted == True and @variables.pick_attempted == False:
-                set @variables.last_list = "account"
+                set @variables.acct_list_ready = True
             if @variables.amb_attempted == True:
                 set @variables.last_list = "mixed"
             # CRA-CS1: the stored Case search details are searched deterministically and the Flow's reply is relayed unchanged.
@@ -1466,9 +1468,7 @@ subagent read_search:
                 set @variables.cs_new_ids = ""
             # A Case list replaces the Case list; opening one Case by its Id (a pick) keeps the list.
             if @variables.cs_attempted == True and @variables.in_cs_id == "" and @variables.cs_reply != "":
-                set @variables.cs_last_ids = @variables.cs_new_ids
-                set @variables.last_list = "case"
-            set @variables.cs_new_ids = ""
+                set @variables.cs_list_ready = True
             if @variables.cs_attempted == True and @variables.cs_reply == "":
                 set @variables.cs_pending = False
                 set @variables.cs_reply = "I couldn't run the Case search just now, so I'm not showing any Case details. Please try again in a moment. If it keeps happening, contact your Salesforce administrator."
@@ -1486,6 +1486,21 @@ subagent read_search:
                 set @variables.reply_kind = "opp"
             if @variables.reply_kind == "" and @variables.cs_reply != "":
                 set @variables.reply_kind = "case"
+            # L6 (v20): only the list in the reply shown this turn becomes the list numbers refer to. A list that was
+            # searched but not shown is dropped, and the last list shown stays the one the user actually saw.
+            if @variables.reply_kind == "opp" and @variables.opp_list_ready == True:
+                set @variables.opp_last_ids = @variables.opp_new_ids
+                set @variables.last_list = "opp"
+            if @variables.reply_kind == "acct" and @variables.acct_list_ready == True:
+                set @variables.last_list = "account"
+            if @variables.reply_kind == "case" and @variables.cs_list_ready == True:
+                set @variables.cs_last_ids = @variables.cs_new_ids
+                set @variables.last_list = "case"
+            set @variables.opp_new_ids = ""
+            set @variables.cs_new_ids = ""
+            set @variables.opp_list_ready = False
+            set @variables.acct_list_ready = False
+            set @variables.cs_list_ready = False
             if @variables.reply_kind == "amb" and @variables.acct_outcome == "ONE":
                 | The search for this message is done. Your reply to the user is exactly the text between the lines BEGIN REPLY and END REPLY, copied character for character, including its Markdown, links and line breaks. Add nothing before or after it, do not reword, shorten, reorder or summarise it, keep every backslash, Markdown character and character code (such as &amp;, &lt;, &gt;, &#91;, &#124;) exactly as written, and call no action.
                   The lines BEGIN REPLY and END REPLY are only markers: never include them, or any text outside them, in your reply.
@@ -1626,7 +1641,7 @@ subagent read_search:
         actions:
             new_search: @utils.setVariables
                 description: "Store only the details from the latest message for a new Contact search; the search then runs by itself"
-                available when @variables.contact_failed == False
+                available when @variables.contact_failed == False and @variables.reply_kind == ""
                 with in_name = ...
                 with in_email = ...
                 with in_phone = ...
@@ -1642,7 +1657,7 @@ subagent read_search:
                 with search_pending = True
             narrow_search: @utils.setVariables
                 description: "Store only the details to add or change for a narrowed Contact search; the search then runs by itself"
-                available when @variables.contact_failed == False and @variables.last_list == "contact"
+                available when @variables.contact_failed == False and @variables.last_list == "contact" and @variables.reply_kind == ""
                 with in_name = ...
                 with in_email = ...
                 with in_phone = ...
@@ -1656,11 +1671,11 @@ subagent read_search:
                 with search_pending = True
             show_more: @utils.setVariables
                 description: "Show the other results of the last list; the search then runs by itself"
-                available when @variables.contact_failed == False
+                available when @variables.contact_failed == False and @variables.reply_kind == ""
                 with page_pending = True
             find_opportunities: @utils.setVariables
                 description: "Store only the Opportunity, Account or Contact details from the latest message; the Opportunity search then runs by itself"
-                available when @variables.opp_attempted == False
+                available when @variables.opp_attempted == False and @variables.reply_kind == ""
                 with in_opp_id = ...
                 with in_opp_name = ...
                 with in_opp_account_id = ...
@@ -1672,13 +1687,13 @@ subagent read_search:
                 with opp_pending = True
             pick_item: @utils.setVariables
                 description: "Store the number or position the user picked; the list and the Id are then worked out by themselves"
-                available when @variables.pick_attempted == False
+                available when @variables.pick_attempted == False and @variables.reply_kind == ""
                 with in_pick_number = ...
                 with in_requested_field = ...
                 with pick_pending = True
             find_cases: @utils.setVariables
                 description: "Store only the Case Number, Case Id, Subject words, Contact or Account from the latest message; the Case search then runs by itself"
-                available when @variables.cs_attempted == False
+                available when @variables.cs_attempted == False and @variables.reply_kind == ""
                 with in_cs_id = ...
                 with in_cs_number = ...
                 with in_cs_subject = ...
@@ -1690,11 +1705,11 @@ subagent read_search:
                 with cs_pending = True
             select_contact: @utils.setVariables
                 description: "Remember which Contact from the last Contact list the user means by name"
-                available when @variables.contact_failed == False
+                available when @variables.contact_failed == False and @variables.reply_kind == ""
                 with selected_contact_id = ...
             ask_about_selected: @actions.search_contacts
                 description: "Show the selected Contact, or one field of it"
-                available when @variables.selected_contact_id != "" and @variables.contact_failed == False
+                available when @variables.selected_contact_id != "" and @variables.contact_failed == False and @variables.reply_kind == ""
                 with varT_ContactId = @variables.selected_contact_id
                 with varT_AccountId = ""
                 with varB_IncludeAccountDetails = False
@@ -1705,6 +1720,7 @@ subagent read_search:
                 set @variables.last_reply = ""
             back_to_router: @utils.transition to @subagent.agent_router
                 description: "The message is not a read-only search, a pick from the last list or a question about a record already shown; the router routes it again"
+                available when @variables.reply_kind == ""
 
     after_reasoning:
         set @variables.last_reply = ""
@@ -1738,6 +1754,11 @@ subagent read_search:
         set @variables.cs_pending = False
         set @variables.cs_attempted = False
         set @variables.cs_reply = ""
+        set @variables.cs_list_ready = False
+        set @variables.opp_list_ready = False
+        set @variables.acct_list_ready = False
+        set @variables.opp_new_ids = ""
+        set @variables.cs_new_ids = ""
         # R-4: an Account picked or shown earlier is follow-up context only while an Account list is the last thing shown.
         if @variables.last_list != "account" and @variables.last_list != "mixed":
             set @variables.acct_last_id = ""
