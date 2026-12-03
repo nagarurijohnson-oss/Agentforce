@@ -15,3 +15,9 @@
 - Case create in case_create still lets the model pick the Contact Id for "number 2" from the last result (in_case_pick). Moving it to SUB_List_Pick is a possible follow-up, not done in v18.
 - 2026-12-03 (Nagaruri Johnson, approved plan) CRA-CP1: Case creation picks a Contact or Account by number through `SUB_List_Pick`, from `in_case_pick` (the number) and `in_case_pick_text` (the user's own pointing words only, never the Case details). The model never chooses the Id. Closes the v18 follow-up above. Published as v19 (Inactive); v16 stays Active.
 - 2026-12-03 CRA-KB2: a policy question that names no person, number or pronoun goes to knowledge_search, even right after a Contact pick plus policy question. Never reuse a number or Contact from an earlier message for it (live defect: "What is the GPA requirement…?" re-showed Contact 7).
+
+## 2026-12-03 — v19 validation window approved with conditions (Nagaruri Johnson)
+- Lightning panel is the only release channel for v19; multi-channel is out of scope.
+- Temporary DATA_Case_Read_Only, DATA_Case_Create, DATA_Knowledge_Read_Only and Knowledge User for cra.uat.restricted, window only; restore to the captured baseline afterwards (context/routing/window/30_restore.sh).
+- Supervised 60-minute window (L1–L8, F1–F12, R1–R8). Do not activate v19 before an explicit start; always end with `sf agent activate --version 16` and verify.
+- PR #8 is updated for v19 but not merged. Test Cases are never deleted without approval.
