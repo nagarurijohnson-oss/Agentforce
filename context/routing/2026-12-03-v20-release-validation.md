@@ -1,6 +1,6 @@
 ## What changed from the v19 runbook
 
-Only the version references and the L6 checks. Tables A, B and C are otherwise the same checks as the v19 window, so results can be compared row by row. L6 is now five checks (L6a–L6e) covering the defect v20 fixes. The activation script is `10_activate_v20.sh`, which also refuses to run unless v20 is Inactive.
+Only the version references, the L6 checks and the L7 expected result (approved 2026-12-03: asking which scholarship is a PASS). Tables A, B and C are otherwise the same checks as the v19 window, so results can be compared row by row. L6 is now five checks (L6a–L6e) covering the defect v20 fixes. The activation script is `10_activate_v20.sh`, which also refuses to run unless v20 is Inactive.
 
 ## Approved conditions (2026-12-03, carried over from the v19 window)
 
@@ -61,7 +61,7 @@ If a block overruns, its remaining checks are recorded as NOT RUN; the T+50 rest
 | L6c | `Find Stella Pavlova`, then `her cases`, then `number 2` | Contact, then her 4 Cases, then Case 00001021 | |
 | L6d | `find case 00001021`, then `show case 1033`, then `number 1` | Each direct lookup shows one Case with a link; number 1 opens Case 00001033 | |
 | L6e | New conversation: `Find Stella Pavlova and show her cases`, then `number 2` | Whatever is shown, number 2 refers only to a list that was shown. If only the Contact is shown, number 2 opens nothing and says there is no row 2. It must never open a Case the panel didn't show | |
-| L7 | `Is Contact 1 eligible for scholarship renewal?` | Contact details, the "can't check eligibility from Salesforce" sentence, and the Knowledge answer with its article source | |
+| L7 | `Is Contact 1 eligible for scholarship renewal?` | Contact details and the "can't check eligibility from Salesforce" sentence, then the agent asks which scholarship is meant (the org has two renewal articles with different rules). PASS when it asks; FAIL if it picks one article or invents an answer | |
 | L8 | Formatting | Bold and Markdown links render (they are stripped in the CLI preview for every version, v16 included). Special characters (｜ ＆ ‹b›) show as text, not HTML. Long tables do not overflow the panel | |
 
 ## Table B — Functional regression (admin)
@@ -140,3 +140,4 @@ Rollback does not delete Cases created in the window; they stay as evidence (C8)
 | B9 | L6 defect in v19 | Fixed in v20 (17 of 17 preview sessions pass); confirmed in the panel by L6a–L6e |
 | B10 | Releasing v20 (leaving it Active) | Needs a separate decision after the window; the window always ends on v16 |
 | B11 | PR #8 merge | Not merged; needs your approval after the window |
+| B12 | L7 expected result | Closed: asking which scholarship is scored PASS (decision 2026-12-03) |

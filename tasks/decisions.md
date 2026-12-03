@@ -27,3 +27,7 @@
 - The Read subagent runs at most one search per turn: once a reply is ready (`reply_kind != ""`), no search, pick or hand-back action is offered.
 - "Cases for <person>" is a Case search and "<person>'s deals" an Opportunity search, never a Contact search.
 - L7: asking which scholarship when the renewal question names none is correct (two renewal articles with different rules); do not change it.
+
+## 2026-12-03 — v20 release validation scoring
+- L7 is scored PASS when the agent shows the Contact, says eligibility can't be checked from Salesforce, and asks which scholarship is meant. The request is ambiguous (two renewal articles). Decided by Nagaruri Johnson.
+- v16 stays Active and v20 Inactive until a separate start authorization; the approved rollback, security and restricted-user procedures are unchanged.
