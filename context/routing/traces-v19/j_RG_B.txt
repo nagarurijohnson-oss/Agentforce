@@ -1,0 +1,25 @@
+== j_RG_B (bundle --use-live-actions) session 01a23b72-9040-79ab-be77-f9e8a1611ccb
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T2: 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "2", "varT_Number": "2", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI,006jV000000
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
+--- T3: Contact 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Contact 1", "varT_Number": "1", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI,006
+  fn: search_contacts{"varT_ContactId": "003jV00000HZh1tQAD"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: United Test Account: Not available Title: Not available Email: test@gmail.com Phone: Not available Mobile: Not available Mailing address: Not available

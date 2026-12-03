@@ -1,0 +1,32 @@
+== j_RG_A (bundle --use-live-actions) session 01a23b72-90e1-778f-92ad-5f6649299a6b
+--- T1: Find Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Stella Pavlova, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Stella Pavlova", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Production Email: spavlova@uog.com Phone: (212) 842-5500 Mobile: (212) 842-5501 Mailing address: 1303 Avenue of the Americas , New York, NY 10019, USA
+--- T2: Show her opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_selected_contact=True, opp_pending=True, read_pending=True, active_sub=read, in_opp_contact_id=003jV0000086HOGQA2, opp_offer_account_id=001jV000007FZpWQAW, last_list=opp, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactId": "003jV0000086HOGQA2"}
+  reply: No Opportunity is linked directly to the Contact Stella Pavlova. Opportunities belong to Accounts, and this Contact's Account is United Oil ＆ Gas Corp..  Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this C
+--- T3: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: opp_offer_window=True, search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T4: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt5QAB"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Jordan Samename Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Partner Email: jordan.samename.b@synthetic.example Phone: +1 555 0112 Mobile: Not available Mailing address: Mockton
+--- T5: what is her email
+  topic: read_search | path: Agent Router->read_search
+  sets: in_requested_field=email, in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "what is her email", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt5QAB", "varT_RequestedField": "email"}
+  fn: present_results{}
+  reply: Here is the email for this Contact.  Name: Jordan Samename Email: jordan.samename.b@synthetic.example

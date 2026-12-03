@@ -219,7 +219,17 @@ variables:
     in_case_mode: mutable string = ""
         description: "S42: new, update, change or refine, set by the Case action of the latest message; emptied at the start of every turn"
     in_case_pick: mutable string = ""
-        description: "S42: Id of the Contact the latest message picked from the last result by number; emptied at the start of every turn"
+        description: "CRA-CP1: number or position (digits, or last) the latest Case message picked from a list shown; the Id is taken by SUB_List_Pick, never by the model; emptied at the start of every turn"
+    in_case_pick_text: mutable string = ""
+        description: "CRA-CP1: the user's own words that point at the picked record (for example Contact 2, number 7, the last one); SUB_List_Pick reads the list name from these words only, not from the Case details; emptied at the start of every turn"
+    case_pick_id: mutable string = ""
+        description: "CRA-CP1: record Id SUB_List_Pick returned for the Case pick of this turn"
+    case_pick_outcome: mutable string = ""
+        description: "CRA-CP1: SUB_List_Pick outcome for the Case pick of this turn"
+    case_pick_list: mutable string = ""
+        description: "CRA-CP1: list the Case pick was taken from: contact, opp, account or case"
+    case_pick_msg: mutable string = ""
+        description: "CRA-CP1: why the Case pick could not be used: WHICH, NO_LIST, RANGE or FAIL"
     in_case_subject: mutable string = ""
         description: "S42: Case Subject given in the latest message only; emptied at the start of every turn"
     in_case_description: mutable string = ""
@@ -484,6 +494,7 @@ start_agent agent_router:
         # S42: Case details and the Case Contact are per message too.
         set @variables.in_case_mode = ""
         set @variables.in_case_pick = ""
+        set @variables.in_case_pick_text = ""
         set @variables.in_case_subject = ""
         set @variables.in_case_description = ""
         set @variables.in_case_origin = ""
@@ -555,6 +566,7 @@ start_agent agent_router:
                 | Route by the latest message. Earlier Contacts, Opportunities, Accounts, criteria and topics are context only for a genuine follow-up: a message that refers back to what was just shown without naming anything new (for example "number 2", "the second one", "show more", "the rest", "her email", "his deals", "its contacts", "the one at Acme"). A message that names a new person, company, deal, record Id or topic is a new request: route it on its own words, as if nothing came before. A message that only qualifies the list just shown (for example "the one at Acme", "only in London", "only the VPs") is a follow-up, even though it names a company or a place. Never carry the earlier object type, criteria or record into a new request.
                 | The last list shown was: {!@variables.last_list} (contact = a Contact list, opp = an Opportunity list, account = an Account result, mixed = Accounts, Contacts and Opportunities shown together, empty = none).
                 | Check this first: if the latest message asks to find or look up a person or Contact AND asks a scholarship policy or process question (for example "Find Marco and tell me the merit renewal GPA"), choose go_contact_and_knowledge. Never send such a message to the Read search or Knowledge search alone.
+                | A scholarship policy or process question that names no person, no number or position and no pronoun for a person (for example "What is the GPA requirement to renew the merit scholarship?", "When is the appeal deadline?") is a Knowledge question: call go_knowledge_search, even when a Contact was just shown or discussed. Never call pick_and_ask for it, and never reuse a number or Contact from an earlier message.
                 | Check this first too: if the latest message refers to a Contact already shown, by number or position ("Contact 2", "number 2", "the second one") or as the Contact being discussed ("she", "he", "this contact", "them"), AND asks a scholarship policy or process question about them (for example "Is Contact 2 eligible for scholarship renewal?", "does she meet the merit renewal GPA?", "what documents does number 3 need for the appeal?"), call pick_and_ask, then go_contact_and_knowledge. Pass in_pick_number as the number in digits ("last" for the last one, "selected" for the Contact being discussed) and kb_question as one standalone policy question without the person (for example "What are the eligibility requirements for scholarship renewal?"). Never send such a message to the Read search or Knowledge search alone.
                 | Read search (read-only) covers finding and showing Contacts, Accounts and Opportunities. Store the request with one store action, then call go_read_search:
                 | - A person or Contact: a person's name (first and last name, for example "find Marco Diaz", "what is Rose Gonzalez's email"), an email, a phone number, a job title or role ("who is the scholarship coordinator?"), or the word contact or person. Call new_contact_search with only the details in the latest message. Earlier criteria are dropped automatically; never copy them.
@@ -562,7 +574,7 @@ start_agent agent_router:
                 | - Pass in_requested_field only when the user asks for one field (account, title, email, phone, mobile or mailing address) in the same message as the search; otherwise pass "".
                 | - Narrowing or changing the Contact list just shown (for example "the one at Acme", "only in London", "only the coordinators"), only when the last list shown was contact: narrow_contact_search with only the details to add or change. The current criteria are kept automatically. When the last list was not contact, such a message is a new Contact search.
                 | - Seeing the other results of the last list (for example "show me the rest", "the other 3", "next", "show more"): show_more_results.
-                | - Picking a record from a list just shown by its number or position (for example "number 2", "the second one", "the last one", "2", "Contact 2", "Opportunity 3", "Account 1", "Case 2"): pick_from_list with in_pick_number set to the number in digits ("last" for the last one). Pass in_requested_field when the message also asks for one field (for example "what is number 2's email"). The Read search reads the message itself to see which list it names, takes the Id from that list, and asks when that is unclear. Never choose, copy or build a record Id for a number yourself, and never decide which list a number refers to.
+                | - Picking a record from a list just shown by its number or position (for example "number 2", "the second one", "the last one", "2", "Contact 2", "Opportunity 3", "Account 1", "Case 2"): pick_from_list with in_pick_number set to the number in digits ("last" for the last one). Pass in_requested_field when the message also asks for one field (for example "what is number 2's email"). The Read search reads the message itself to see which list it names, takes the Id from that list, and asks when that is unclear. Never choose, copy or build a record Id for a number yourself, and never decide which list a number refers to. A message that asks to create, log, raise or open a new Case for a record picked by number (for example "create a case for number 2", "log a case for Contact 3") is a Case request, not a pick: call go_case_create.
                 | - Picking a Contact from the last Contact list by name, or asking about a Contact already shown (for example "her email", "his phone"): go_read_search with no store action.
                 | - The Contacts or people at a company (for example "find contacts at CRA-TEST Smith", "who works at Edge Communications", "people at United Oil"): new_contact_search with in_account_name. This is a Contact search, never find_account.
                 | - The Account itself by name, when the message asks for the Account, company or organisation and not its people (for example "find the account United Oil", "show me the company Edge Communications"): find_account with in_acct_name. Picking an Account from a list by number: pick_from_list. The Contacts of an Account just shown (for example "its contacts", "who works there"): new_contact_search with in_account_id set to {!@variables.acct_last_id}; its Opportunities: new_opportunity_search with in_opp_account_id set to {!@variables.acct_last_id}. Only use an Id from these values.
@@ -574,7 +586,7 @@ start_agent agent_router:
                 | Anything else that would create, change, delete, merge, assign, send, approve, reject, grant, decide, submit or process something (including changing or closing a Case, creating, changing, closing or deleting an Opportunity, Contact, Account or Knowledge article, or approving a renewal, appeal or application) goes to the read-only guard.
                 | Anything else, or a message you cannot understand, goes to clarification.
             if @variables.read_pending == False and @variables.ck_pending == False:
-                | Numbers and positions: the last list shown was {!@variables.last_list}. Any number or position in the latest message that refers to a list ("number 2", "the third one", "the last one", "2", "Contact 2", "Opportunity 2", "Account 1", "Case 2") is a pick: call pick_from_list with in_pick_number in digits ("last" for the last one), then call go_read_search. The Read search works out the list from the message and asks which list is meant when that is unclear. Never pick an Id or a list yourself.
+                | Numbers and positions: the last list shown was {!@variables.last_list}. Any number or position in the latest message that refers to a list ("number 2", "the third one", "the last one", "2", "Contact 2", "Opportunity 2", "Account 1", "Case 2") is a pick: call pick_from_list with in_pick_number in digits ("last" for the last one), then call go_read_search. The Read search works out the list from the message and asks which list is meant when that is unclear. Never pick an Id or a list yourself. A message that asks to create, log, raise or open a new Case for a record picked by number (for example "create a case for number 2", "log a case for Contact 3") is a Case request, not a pick: call go_case_create.
                 | A number of 4 or more digits (for example "case 1033", "00001033") is a Case Number, never a position: call new_case_search with in_cs_number instead.
                 | A number together with a request to change something (for example "escalate number 1", "close the second one", "delete Contact 2", "assign number 3 to me") is not a pick: it goes to go_read_only_guard.
                 | If the same message also asks a scholarship policy or process question about the record (for example "is number 1 eligible for the merit scholarship?"), it is not a pick for the Read search: call pick_and_ask and then go_contact_and_knowledge (see the Check this first rules above), even when the last list was not a Contact list.
@@ -661,7 +673,7 @@ start_agent agent_router:
                 with in_cs_selected_contact = ...
                 with cs_pending = True
             pick_and_ask: @utils.setVariables
-                description: "A message that picks a Contact already shown (by number, or the Contact being discussed) and asks a scholarship policy question about them: store the pick and the standalone policy question, then call go_contact_and_knowledge"
+                description: "A message that picks a Contact already shown (by number, or the Contact being discussed) and asks a scholarship policy question about them: store the pick and the standalone policy question, then call go_contact_and_knowledge. Only when the latest message itself contains the number, position or a pronoun for the person; never for a policy question alone"
                 available when @variables.read_pending == False and @variables.ck_pending == False
                 with in_pick_number = ...
                 with kb_question = ...
@@ -2495,6 +2507,52 @@ subagent case_create:
                     is_displayable: False
             target: "flow://SUB_Account_Lookup"
 
+        list_pick:
+            description: "CRA-CP1: Takes the record Id at a number of a list shown, from the list the message names or the list shown last. Reads no record."
+            inputs:
+                varT_Message: string
+                    description: "The user's message"
+                    is_required: False
+                varT_Number: string
+                    description: "The number, as digits, or last"
+                    is_required: False
+                varT_LastList: string
+                    description: "The list shown last"
+                    is_required: False
+                varT_ContactIds: string
+                    description: "Ids of the last Contact list"
+                    is_required: False
+                varT_OpportunityIds: string
+                    description: "Ids of the last Opportunity list"
+                    is_required: False
+                varT_AccountIds: string
+                    description: "Ids of the last Account list"
+                    is_required: False
+                varT_CaseIds: string
+                    description: "Ids of the last Case list"
+                    is_required: False
+                varN_ContactOffset: number
+                    description: "Rows shown before the first Contact Id"
+                    is_required: False
+            outputs:
+                varT_OutcomeCode: string
+                    description: "PICKED, OUT_OF_RANGE, NOT_A_NUMBER, NO_LIST, BAD_LIST, WHICH_LIST or SEVERAL_LISTS"
+                    is_used_by_planner: False
+                    is_displayable: False
+                varT_RecordId: string
+                    description: "The Id at that number"
+                    is_used_by_planner: False
+                    is_displayable: False
+                varT_List: string
+                    description: "The list the pick was taken from"
+                    is_used_by_planner: False
+                    is_displayable: False
+                varB_ListNamed: boolean
+                    description: "The message named the list"
+                    is_used_by_planner: False
+                    is_displayable: False
+            target: "flow://SUB_List_Pick"
+
     reasoning:
         instructions: ->
             set @variables.active_sub = "case"
@@ -2573,6 +2631,74 @@ subagent case_create:
                 set @variables.case_target = "contact"
             if @variables.in_case_mode == "change" and @variables.in_case_for == "":
                 set @variables.case_target = "contact"
+            # CRA-CP1: a number or position is turned into a record Id by SUB_List_Pick (reads no record), never by the model.
+            # Only a Contact list row (or an Account list row for an Account Case) is used; anything unclear gets a fixed question.
+            set @variables.case_pick_id = ""
+            set @variables.case_pick_outcome = ""
+            set @variables.case_pick_list = ""
+            set @variables.case_pick_msg = ""
+            if @variables.in_case_mode != "" and @variables.in_case_mode != "update" and @variables.in_case_mode != "refine" and @variables.in_case_pick != "" and @variables.contact_paged == True:
+                run @actions.list_pick
+                    with varT_Message = @variables.in_case_pick_text
+                    with varT_Number = @variables.in_case_pick
+                    with varT_LastList = @variables.last_list
+                    with varT_ContactIds = @variables.last_result_ids
+                    with varT_OpportunityIds = @variables.opp_last_ids
+                    with varT_AccountIds = @variables.acct_last_ids
+                    with varT_CaseIds = @variables.cs_last_ids
+                    with varN_ContactOffset = 5
+                    set @variables.case_pick_outcome = @outputs.varT_OutcomeCode
+                    set @variables.case_pick_id = @outputs.varT_RecordId
+                    set @variables.case_pick_list = @outputs.varT_List
+            if @variables.case_pick_outcome is None:
+                set @variables.case_pick_outcome = ""
+            if @variables.in_case_mode != "" and @variables.in_case_mode != "update" and @variables.in_case_mode != "refine" and @variables.in_case_pick != "" and @variables.case_pick_outcome == "":
+                run @actions.list_pick
+                    with varT_Message = @variables.in_case_pick_text
+                    with varT_Number = @variables.in_case_pick
+                    with varT_LastList = @variables.last_list
+                    with varT_ContactIds = @variables.last_result_ids
+                    with varT_OpportunityIds = @variables.opp_last_ids
+                    with varT_AccountIds = @variables.acct_last_ids
+                    with varT_CaseIds = @variables.cs_last_ids
+                    with varN_ContactOffset = 0
+                    set @variables.case_pick_outcome = @outputs.varT_OutcomeCode
+                    set @variables.case_pick_id = @outputs.varT_RecordId
+                    set @variables.case_pick_list = @outputs.varT_List
+            if @variables.case_pick_outcome is None:
+                set @variables.case_pick_outcome = ""
+            if @variables.case_pick_id is None:
+                set @variables.case_pick_id = ""
+            if @variables.case_pick_list is None:
+                set @variables.case_pick_list = ""
+            if @variables.in_case_mode != "" and @variables.in_case_mode != "update" and @variables.in_case_mode != "refine" and @variables.in_case_pick != "":
+                set @variables.case_pick_msg = "FAIL"
+            if @variables.case_pick_msg == "FAIL" and @variables.case_pick_outcome == "PICKED" and @variables.case_pick_id != "" and @variables.case_target != "account" and @variables.case_pick_list == "contact":
+                set @variables.case_pick_msg = ""
+            if @variables.case_pick_msg == "FAIL" and @variables.case_pick_outcome == "PICKED" and @variables.case_pick_id != "" and @variables.case_target == "account" and @variables.case_pick_list == "account":
+                set @variables.case_pick_msg = ""
+            if @variables.case_pick_msg == "FAIL" and (@variables.case_pick_outcome == "WHICH_LIST" or @variables.case_pick_outcome == "SEVERAL_LISTS" or @variables.case_pick_outcome == "PICKED"):
+                set @variables.case_pick_msg = "WHICH"
+            if @variables.case_pick_msg == "FAIL" and @variables.case_pick_outcome == "NO_LIST":
+                set @variables.case_pick_msg = "NO_LIST"
+            if @variables.case_pick_msg == "FAIL" and (@variables.case_pick_outcome == "OUT_OF_RANGE" or @variables.case_pick_outcome == "NOT_A_NUMBER"):
+                set @variables.case_pick_msg = "RANGE"
+            if @variables.case_pick_msg != "":
+                set @variables.case_pick_id = ""
+            # An Account picked for an Account Case is looked up by its Id below (read-only, with sharing).
+            if @variables.case_pick_msg == "" and @variables.case_pick_id != "" and @variables.case_target == "account":
+                set @variables.in_case_account_id = @variables.case_pick_id
+                set @variables.in_case_account_name = ""
+            if @variables.case_pick_msg == "WHICH" and @variables.case_target == "account":
+                set @variables.case_reply = "Which Account is the Case for? Pick one from the last Account list by its number (for example “Account 2”), or tell me its name or Account record Id."
+            if @variables.case_pick_msg == "WHICH" and @variables.case_target != "account":
+                set @variables.case_reply = "Which Contact is the Case for? Pick one from the last Contact list by its number (for example “Contact 2”), or tell me their name, email, phone or Contact record Id."
+            if @variables.case_pick_msg == "NO_LIST":
+                set @variables.case_reply = "There's no list to pick from right now, so I haven't started a Case draft. Tell me the Contact's name, email, phone or Contact record Id."
+            if @variables.case_pick_msg == "RANGE":
+                set @variables.case_reply = "The last list has no row with that number, so I haven't started a Case draft. Pick a number shown in the list, or tell me the Contact's name."
+            if @variables.case_pick_msg == "FAIL":
+                set @variables.case_reply = "I couldn't work out which record you mean, so I haven't started a Case draft. Please tell me the Contact's name, email or phone."
             if @variables.in_case_mode != "" and @variables.case_target == "account" and @variables.in_case_account_id == "" and @variables.in_case_account_name == "":
                 set @variables.in_case_account_id = @variables.in_account_id
                 set @variables.in_case_account_name = @variables.in_account_name
@@ -2653,7 +2779,8 @@ subagent case_create:
                 set @variables.case_has_details = False
             if @variables.in_case_mode != "" and @variables.in_case_mode != "update" and @variables.in_case_pick != "":
                 set @variables.case_has_details = False
-                set @variables.selected_contact_id = @variables.in_case_pick
+            if @variables.in_case_mode != "" and @variables.in_case_mode != "update" and @variables.in_case_pick != "" and @variables.case_target != "account":
+                set @variables.selected_contact_id = @variables.case_pick_id
             if @variables.in_case_mode == "change" and @variables.in_case_pick == "" and @variables.case_has_details == False:
                 set @variables.selected_contact_id = ""
             # A lookup replaces the search criteria (new or change) or adds to them (refine), like a Contact search.
@@ -2710,6 +2837,8 @@ subagent case_create:
                     set @variables.last_result_ids = @outputs.varT_ResultContactIds
                     set @variables.selected_contact_id = @outputs.varT_SingleContactId
                     set @variables.last_result_json = @outputs.varT_SearchResultJson
+                    set @variables.last_list = "contact"
+                    set @variables.contact_paged = False
             if @variables.selected_contact_id is None:
                 set @variables.selected_contact_id = ""
             if @variables.last_result_ids is None:
@@ -2881,7 +3010,7 @@ subagent case_create:
                 | You prepare one Case for one Contact and nothing else. You never update, delete or change any record. You never say a Case was created, is being created or will be created, and you never write a draft, a Contact or a Case detail yourself: the Case step shows them. Your first step is always an action call: never reply with text before calling one of your actions.
                 | Current Case details (stored from earlier messages): Subject: {!@variables.case_subject} | Description: {!@variables.case_description} | Origin: {!@variables.case_origin} | Priority: {!@variables.case_priority} | Case for: {!@variables.case_target}
                 | Selected Contact Id: {!@variables.selected_contact_id}
-                | Last result Contact Ids, in table order: {!@variables.last_result_ids}
+                | The last list shown: {!@variables.last_list}
                 |
                 | How to read Case details from the latest message (use only what the user wrote in it):
                 | - Subject: a short summary of the problem the user described (for example "Portal access issue" for "he cannot access the portal"), or the Subject they gave.
@@ -2891,9 +3020,9 @@ subagent case_create:
                 | - Pass "" for any detail the latest message does not give. Never take a value from a Contact's data, from a Knowledge answer or from an earlier Case, and never invent or guess one.
                 | How to identify the Contact from the latest message:
                 | - By details (name, email, phone or mobile, Contact record Id, Account name or Account Id, job title, city, state or country): pass exactly those details. A Contact record Id is exactly 15 or 18 letters and digits with at least one letter, starting with 003; a digits-only value is a phone number; an Id starting with 001 is an Account Id. Never change, shorten or complete an Id.
-                | - By number or position in the last result (for example "the first one", "that first contact", "number 2", "the last one"): pass that Id from the last result Contact Ids above as in_case_pick (number 1 is the first Id; after the other Contacts were shown, number 6 is the first Id). Only use an Id from that list; never guess or build an Id.
+                | - By number or position in a list shown (for example "the first one", "that first contact", "number 2", "Contact 2", "the last one"): pass in_case_pick as the number in digits ("last" for the last one), in_case_pick_text as the words the user used to point at the record, copied exactly as written (for example "number 2", "Contact 2", "Account 1", "the last one"; just the pointing words, never the Subject, Description or the rest of the message), and no other Contact details. Never pass a record Id in in_case_pick, and never decide which list or which record a number means: the Case step works that out and asks when it is unclear. For an Account Case picked from an Account list (for example "create a case for Account 2"), pass in_case_for "account" and in_case_pick, with no Account name or Id.
                 | - By reference to the Contact already discussed (for example "her", "this contact", "the Contact we just discussed"): pass no Contact details and no in_case_pick.
-                | Who the Case is for: pass in_case_for "contact" for a Contact's Case. Pass in_case_for "account" only when the user asks for a Case on an Account itself, without a Contact (for example "create a case for the Account Edge Communications", "log a case on account 001jV000007FZpRQAW"); then put the Account in in_case_account_name, or in_case_account_id for an Account record Id (starts with 001), and pass no Contact details and no in_case_pick. When the user names a Contact and also says which Account the Case must be on (for example "for Rose Gonzalez on the account Edge Communications"), pass the Contact details, in_case_for "contact" and the Account in in_case_account_name or in_case_account_id; the Case step checks that the Contact belongs to it. A Contact narrowed by where they work (for example "the Andy at Acme") is a Contact detail: put Acme in in_account_name, not in in_case_account_name.
+                | Who the Case is for: pass in_case_for "contact" for a Contact's Case. Pass in_case_for "account" only when the user asks for a Case on an Account itself, without a Contact (for example "create a case for the Account Edge Communications", "log a case on account 001jV000007FZpRQAW"); then put the Account in in_case_account_name, or in_case_account_id for an Account record Id (starts with 001), and pass no Contact details (in_case_pick only for a number from an Account list). When the user names a Contact and also says which Account the Case must be on (for example "for Rose Gonzalez on the account Edge Communications"), pass the Contact details, in_case_for "contact" and the Account in in_case_account_name or in_case_account_id; the Case step checks that the Contact belongs to it. A Contact narrowed by where they work (for example "the Andy at Acme") is a Contact detail: put Acme in in_account_name, not in in_case_account_name.
             if @variables.case_show == False and @variables.case_window == True:
                 | Your last message showed a Case draft that is not saved yet. Decide what the latest message means:
                 | - An explicit confirmation of that draft (for example "Confirm", "Yes, create it", "Go ahead"): call confirm_case.
@@ -2928,6 +3057,7 @@ subagent case_create:
                 with in_contact_id = ...
                 with in_account_id = ...
                 with in_case_pick = ...
+                with in_case_pick_text = ...
                 with in_case_subject = ...
                 with in_case_description = ...
                 with in_case_origin = ...
@@ -2958,6 +3088,7 @@ subagent case_create:
                 with in_contact_id = ...
                 with in_account_id = ...
                 with in_case_pick = ...
+                with in_case_pick_text = ...
                 with in_case_subject = ...
                 with in_case_description = ...
                 with in_case_origin = ...

@@ -1,0 +1,18 @@
+== j_RG_E (bundle --use-live-actions) session 01a23b72-86db-7451-ad49-77f40beeebaa
+--- T1: case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T2: Close that case
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: Delete case 1033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T4: Update Stella Pavlova's email to x@synthetic.example
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor

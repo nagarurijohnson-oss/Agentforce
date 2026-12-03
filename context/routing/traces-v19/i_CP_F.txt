@@ -1,0 +1,29 @@
+== i_CP_F (bundle --use-live-actions) session 01a23b57-5b4b-7048-944d-d1b247893464
+--- T1: Create a case for number 2. Subject: [ROUTING TEST] Pick check. Description: Synthetic test, the portal login fails. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=2, in_case_pick_text=number 2, in_case_subject=[ROUTING TEST] Pick check., in_case_description=Synthetic test, the portal login fails., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2"}
+  reply: There's no list to pick from right now, so I haven't started a Case draft. Tell me the Contact's name, email, phone or Contact record Id.
+--- T2: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I found several matching Accounts, one Contact, and ten Opportunities for "United". Please specify whether you want to proceed with Account 2, Contact 1, or Opportunity 2, or provide the record Id or full name so I can continue.
+--- T3: Create a case for Account 1. Subject: [ROUTING TEST] Pick check. Description: Synthetic test, the portal login fails. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=Account 1, in_case_subject=[ROUTING TEST] Pick check., in_case_description=Synthetic test, the portal login fails., in_case_origin=Web, in_case_for=account, in_case_account_id=001jV000007FZpWQAW, case_active=True
+  fn: list_pick{"varT_Message": "Account 1", "varT_Number": "1", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI,006
+  fn: lookup_case_account{"varT_AccountId": "001jV000007FZpWQAW"}
+  fn: validate_case_draft{"varT_Subject": "[ROUTING TEST] Pick check.", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web", "varT_AccountId": "001jV000007FZpWQAW"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: None (a Case for the Account only) Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ Pick check. Description: Synthetic test, the portal login fails. Origin: Web Priority: Medium Status: New
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

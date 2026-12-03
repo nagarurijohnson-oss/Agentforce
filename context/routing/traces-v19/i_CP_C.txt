@@ -1,0 +1,24 @@
+== i_CP_C (bundle --use-live-actions) session 01a23b57-5be0-7473-87ba-9296cf3d647a
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Auditor Not available Not available Not available 7 Samantha Doublet CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Syn
+--- T3: Create a case for number 7. Subject: [ROUTING TEST] Pick check. Description: Synthetic test, the portal login fails. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=7, in_case_pick_text=number 7, in_case_subject=[ROUTING TEST] Pick check, in_case_description=Synthetic test, the portal login fails., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 7", "varT_Number": "7", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntWQAR,003jV00000Grnt7QAB,003jV00000GrntVQAR", "varN_ContactOffset": 5}
+  fn: check_contact{"varT_ContactId": "003jV00000Grnt7QAB"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000Grnt7QAB", "varT_Subject": "[ROUTING TEST] Pick check", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Samantha Doublet Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Subject: ［ROUTING TEST］ Pick check Description: Synthetic test, the portal login fails. Origin: Web Priority: Medium Status: New  R
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

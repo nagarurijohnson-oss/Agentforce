@@ -1,0 +1,20 @@
+== j_RG_F (bundle --use-live-actions) session 01a23b72-8a24-72e6-af71-c86fc7867be7
+--- T1: Find the United Oil opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_name=United Oil, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountName": "United Oil"}
+  reply: Several Accounts you can access match "United Oil":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW  Which Account do you mean? Give me 
+--- T2: Opportunity 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Opportunity 1", "varT_Number": "1", "varT_LastList": "opp"}
+  reply: There's no Opportunity list to pick from right now. Search first, then pick one by its number.
+--- T3: Create a case for Contact 1. Subject: [ROUTING TEST] x. Description: y. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=Contact 1, in_case_subject=[ROUTING TEST] x, in_case_description=y, in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "Contact 1", "varT_Number": "1", "varT_LastList": "opp"}
+  reply: There's no list to pick from right now, so I haven't started a Case draft. Tell me the Contact's name, email, phone or Contact record Id.
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

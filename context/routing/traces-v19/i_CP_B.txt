@@ -1,0 +1,25 @@
+== i_CP_B (bundle --use-live-actions) session 01a23b57-5c55-7a78-a33e-f3b63816deac
+--- T1: Create a case for Jordan Samename. Subject: [ROUTING TEST] Pick check. Description: Synthetic test, the portal login fails. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Jordan Samename, in_case_mode=new, in_case_subject=[ROUTING TEST] Pick check, in_case_description=Synthetic test, the portal login fails., in_case_origin=Web, in_case_for=contact, case_active=True, last_list=contact
+  fn: check_contact{"varT_Name": "Jordan Samename"}
+  fn: present_case_contacts{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T2: number 1
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=change, in_case_pick=1, in_case_pick_text=number 1
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: check_contact{"varT_ContactId": "003jV00000Grnt4QAB"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000Grnt4QAB", "varT_Subject": "[ROUTING TEST] Pick check", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: CRA-TEST Northwind Synthetic Subject: ［ROUTING TEST］ Pick check Description: Synthetic test, the portal login fails. Origin: Web Priority: Medium Status: New  Reply Confir
+--- T3: Actually make it for number 2
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, active_sub=case, in_case_mode=change, in_case_pick=2, in_case_pick_text=number 2
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: check_contact{"varT_ContactId": "003jV00000Grnt5QAB"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000Grnt5QAB", "varT_Subject": "[ROUTING TEST] Pick check", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Subject: ［ROUTING TEST］ Pick check Description: Synthetic test, the portal login fails. Origin: Web Priority: Medium Status: New  Re
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.
