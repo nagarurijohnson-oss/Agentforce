@@ -1,0 +1,22 @@
+== f_CS_C (Contact_Read_Agent --use-live-actions) session 01a237d3-80fa-7e08-8195-ee3900c46f91
+--- T1: Find the account Edge Communications
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=Edge Communications, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=Edge Communications, acct_outcome=ONE, acct_one_id=001jV000007FZpRQAW, acct_one_name=Edge Communications, acct_last_ids=001jV000007FZpRQAW, acct_last_id=001jV000007FZpRQAW, last_list=account
+  fn: lookup_account{"varT_AccountName": "Edge Communications"}
+  reply: I found this Account: Edge Communications – Account Id: 001jV000007FZpRQAW  I can show its Contacts or its Opportunities.
+--- T2: its cases
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_account_id=001jV000007FZpRQAW, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_AccountId": "001jV000007FZpRQAW"}
+  reply: Cases of the Account Edge Communications (5), newest first:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02 2 00001031 CRA-TEST S43 account case New Medium 2026-12-01 3 00001000 Starting generator after elec
+--- T3: Case 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, in_pick_list=case, read_pending=True, active_sub=read, in_cs_id=500jV00000QtJELQA3
+  fn: list_pick{"varT_Ids": "500jV00000QwuCXQAZ,500jV00000QtJELQA3,500jV00000BhrpKQAR,500jV00000BhrpaQAB,500jV00000BhrpbQAB", "varT_Number": "2"}
+  fn: search_cases{"varT_CaseId": "500jV00000QtJELQA3"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001031 CRA-TEST S43 account case New Medium 2026-12-01
+--- T4: what about case 00001000
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=00001000, read_pending=True, active_sub=read
+  fn: search_cases{"varT_CaseNumber": "00001000"}
+  reply: Here is Case 00001000:  # Case Subject Status Priority Opened 1 00001000 Starting generator after electrical failure Closed High 2026-09-08

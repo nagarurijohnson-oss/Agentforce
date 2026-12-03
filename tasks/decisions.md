@@ -1,0 +1,33 @@
+# Contact_Read_Agent — design decisions (binding across sessions)
+
+- 2026-12-02 (Nagaruri Johnson): Lal's routing/context review is built as a candidate version only (v17, Inactive). v16 stays Active. Do not activate without approval.
+- 2026-12-02 (Nagaruri Johnson): contact_search, contact_page and opportunity_search are merged into one `read_search` subagent. It uses the same Flows (SUB_Contact_Search, SUB_Opportunity_Search) and the presentation template unchanged, and adds the existing SUB_Account_Lookup for Accounts. Do not split them back into separate subagents.
+- 2026-12-02 (Nagaruri Johnson): a search term that does not say what it is ("Find United") searches Accounts, Contacts and Opportunities and shows the results grouped. Never assume Contact. The Contacts part searches by name and falls back to Account name when no Contact has that name, so there is only one numbered Contact list.
+- 2026-12-02: loop guard (R-2). A subagent that cannot handle a message hands it back to the router once. The router never sends it back to the same subagent, and a second hand-back in the same turn goes to clarify. read_only_guard and clarify no longer transition anywhere.
+- 2026-12-02: context (R-4). Routing follows the latest message. `last_list` (contact / opp / account / mixed) decides what a number, "show more" or a narrowing refers to. Opening one Opportunity by number keeps the list. Account follow-ups ("its contacts") are allowed only while an Account list is the last thing shown.
+- Native patterns: every action is an existing Flow or prompt template. No Apex is called by this agent (S37). Case creation (SUB_Case_Draft_Validate + SUB_Case_Create_Confirmed, CRA_Case_Create permission) is unchanged and is the only write.
+- ~~Known gap: no read-only Case search Flow exists~~ Closed 2026-12-02 by CRA-CS1 (below).
+- 2026-12-02 (Nagaruri Johnson, approved plan): v17 is finalized as candidate v18 (Inactive). v16 stays Active. Do not activate without approval.
+- 2026-12-02 CRA-CS1: existing Cases are searched read-only inside `read_search` through the native Flow `SUB_Case_Search` (Case Number, Case Id, Subject words, Contact name/Id/selected Contact, Account name/Id/Account just shown). It runs in system mode with sharing and gets object and field Read from `SUB_Case_Read_Access_Check` (fails closed). A request to close, change, escalate, reassign or delete a Case goes to read_only_guard. Case creation stays only in case_create. Do not replace these Flows with Apex.
+- 2026-12-02 CRA-PK1: the model never turns a number into a record Id or decides which list it refers to. The router stores only the number; the Flow `SUB_List_Pick` reads the user's message for the list it names (contact/person, opportunity/deal, account/company, case), else uses `last_list`, and returns the Id. A bare number after a grouped reply, or a message naming several lists, gets a fixed question. Reason: in live tests the model dropped the list name ("Opportunity 1" opened Contact 1) and inferred it from history ("the third one" after "Opportunity 2"). Do not move this choice back into the prompt.
+- 2026-12-02 CRA-CK1: a message that picks a Contact already shown (number, or "she"/"this contact") and asks a policy question goes to contact_and_knowledge via `pick_and_ask`. The reply shows the Contact, states that eligibility cannot be checked from Salesforce, and gives the Knowledge answer. Never claim a Contact is or is not eligible.
+- 2026-12-02 (Nagaruri Johnson): restricted-user tests are a manual Login As script (no test sign-in app is created). Case sharing stays Public Read/Write. DATA_Case_Read_Only is not auto-assigned; it was assigned to cra.uat.restricted only for the admin-side access check and then removed.
+- Case create in case_create still lets the model pick the Contact Id for "number 2" from the last result (in_case_pick). Moving it to SUB_List_Pick is a possible follow-up, not done in v18.
+- 2026-12-03 (Nagaruri Johnson, approved plan) CRA-CP1: Case creation picks a Contact or Account by number through `SUB_List_Pick`, from `in_case_pick` (the number) and `in_case_pick_text` (the user's own pointing words only, never the Case details). The model never chooses the Id. Closes the v18 follow-up above. Published as v19 (Inactive); v16 stays Active.
+- 2026-12-03 CRA-KB2: a policy question that names no person, number or pronoun goes to knowledge_search, even right after a Contact pick plus policy question. Never reuse a number or Contact from an earlier message for it (live defect: "What is the GPA requirement…?" re-showed Contact 7).
+
+## 2026-12-03 — v19 validation window approved with conditions (Nagaruri Johnson)
+- Lightning panel is the only release channel for v19; multi-channel is out of scope.
+- Temporary DATA_Case_Read_Only, DATA_Case_Create, DATA_Knowledge_Read_Only and Knowledge User for cra.uat.restricted, window only; restore to the captured baseline afterwards (context/routing/window/30_restore.sh).
+- Supervised 60-minute window (L1–L8, F1–F12, R1–R8). Do not activate v19 before an explicit start; always end with `sf agent activate --version 16` and verify.
+- PR #8 is updated for v19 but not merged. Test Cases are never deleted without approval.
+
+## 2026-12-03 — L6 fix (v20)
+- A selectable list (Contact, Opportunity, Account, Case) is stored for number picks ONLY when its reply is the one shown that turn. Never store a list a search returned but the reply did not show.
+- The Read subagent runs at most one search per turn: once a reply is ready (`reply_kind != ""`), no search, pick or hand-back action is offered.
+- "Cases for <person>" is a Case search and "<person>'s deals" an Opportunity search, never a Contact search.
+- L7: asking which scholarship when the renewal question names none is correct (two renewal articles with different rules); do not change it.
+
+## 2026-12-03 — v20 release validation scoring
+- L7 is scored PASS when the agent shows the Contact, says eligibility can't be checked from Salesforce, and asks which scholarship is meant. The request is ambiguous (two renewal articles). Decided by Nagaruri Johnson.
+- v16 stays Active and v20 Inactive until a separate start authorization; the approved rollback, security and restricted-user procedures are unchanged.

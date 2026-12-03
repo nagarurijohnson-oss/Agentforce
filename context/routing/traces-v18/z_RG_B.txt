@@ -1,0 +1,25 @@
+== z_RG_B (Contact_Read_Agent --use-live-actions) session 01a237e4-2b33-7ed3-a5f2-fc6502ca9de1
+--- T1: Find Zzqxv
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Zzqxv, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Zzqxv, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Zzqxv, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I couldn't find an Opportunity matching "Zzqxv" among the Op, acct_outcome=NO_MATCH, acct_msg=I couldn't find an Account with those details among the Acco, last_list=mixed
+  fn: search_contacts{"varT_Name": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Zzqxv"}
+  fn: lookup_account{"varT_AccountName": "Zzqxv"}
+  reply: I searched Accounts, Contacts and Opportunities for "Zzqxv".  Accounts I couldn't find an Account with those details among the Accounts you can access.  Contacts I could not find any Contacts that match your search. Try checking the spelling, using fewer detai
+--- T2: find case 99999999
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=99999999, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "99999999"}
+  reply: I couldn't find Case 99999999 among the Cases you can access.
+--- T3: What is the GPA requirement to renew the merit scholarship?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: active_sub=knowledge, kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement to renew the merit scholarship?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc
+--- T4: find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02

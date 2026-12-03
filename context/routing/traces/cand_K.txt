@@ -1,0 +1,44 @@
+== cand_K (bundle --use-live-actions) session 01a236ef-b6a3-7121-8246-c75bec36b1f8
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T2: Account 3
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_id=001jV000007FZpZQAW, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_id=001jV000007FZpZQAW, acct_outcome=ONE, acct_one_id=001jV000007FZpZQAW, acct_one_name=United Oil ＆ Gas, UK, acct_last_ids=001jV000007FZpZQAW, acct_last_id=001jV000007FZpZQAW, last_list=account
+  fn: lookup_account{"varT_AccountId": "001jV000007FZpZQAW"}
+  reply: I found this Account: United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW  I can show its Contacts or its Opportunities.
+--- T3: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_id=001jV000007FZpZQAW, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_outcome=ONE, acct_one_id=001jV000007FZpZQAW, acct_one_name=United Oil ＆ Gas, UK
+  fn: lookup_account{"varT_AccountId": "001jV000007FZpZQAW"}
+  reply: I found this Account: United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW  I can show its Contacts or its Opportunities.
+--- T4: show me Dickenson
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Dickenson, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Dickenson, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Dickenson, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I found 1 Opportunity matching "Dickenson":
+
+| # | Opportuni, acct_outcome=ONE, acct_one_id=001jV000007FZpUQAW, acct_one_name=Dickenson plc, acct_last_ids=001jV000007FZpUQAW, acct_last_id=001jV000007FZpUQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Dickenson"}
+  fn: lookup_account{"varT_AccountName": "Dickenson"}
+  reply: I searched Accounts, Contacts and Opportunities for "Dickenson".  Accounts  Dickenson plc – Account Id: 001jV000007FZpUQAW  Contacts I found one matching Contact.  Name: Andy Young Account: Dickenson plc Title: SVP, Operations Email: a_young@dickenson.com Phon
+--- T5: What is the merit renewal GPA?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: active_sub=knowledge, kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the merit renewal GPA?"}
+  reply: Which one do you mean?  Merit Excellence Scholarship – Renewal Requirements Graduate Research Scholarship – Renewal Requirements
+--- T6: and Andy Young's opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_contact_name=Andy Young, opp_pending=True, read_pending=True, active_sub=read, opp_offer_account_id=001jV000007FZpUQAW, last_list=opp, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactName": "Andy Young"}
+  reply: No Opportunity is linked directly to the Contact Andy Young. Opportunities belong to Accounts, and this Contact's Account is Dickenson plc.  Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this Contact.

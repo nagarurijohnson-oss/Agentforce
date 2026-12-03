@@ -1,0 +1,25 @@
+== v20_A2 (Contact_Read_Agent --use-live-actions) session 01a23c80-51be-7cbe-8e85-d68b8922e5d3
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: Show the cases for Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (4), newest first:  # Case Subject Status Priority Opened 1 00001002 Seeking guidance on electrical wiring installation for GC5060 New Low 2026-09-08 2 00001021 Generator GC3060 platform structure is weakening Closed High 20
+--- T3: Contact 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Contact 2", "varT_Number": "2", "varT_LastList": "case", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB", "varT_CaseIds": "500jV00000B
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntSQAR"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Eng Mockup10 Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Engineer Email: eng10@synthetic.example Phone: +1 555 0420 Mobile: Not available Mailing address: Not available
+--- T4: number 3
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=3, read_pending=True, active_sub=read, in_cs_id=500jV00000BhrpfQAB
+  fn: list_pick{"varT_Message": "number 3", "varT_Number": "3", "varT_LastList": "case", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB", "varT_CaseIds": "500jV00000Bh
+  fn: search_cases{"varT_CaseId": "500jV00000BhrpfQAB"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001022 Signal panel on GC5060 blinks intermittently Closed Medium 2026-09-08

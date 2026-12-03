@@ -1,0 +1,15 @@
+== w_L7 (api ) session 01a23c6b-3fe5-7784-a998-8598bf1b8e3d
+--- T1: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  | # | Name                | Account                                | Title             | Email                                | Phone       | Mobile        | |---|---------------------|------------------------
+--- T2: Is Contact 1 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=1, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Message": "Is Contact 1 eligible for scholarship renewal?", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt4QAB"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  **Name:** [Jordan Samename](/lightning/r/Contact/003jV00000Grnt4QAB/view)   **Account:** CRA-TEST Northwind Synthetic   **Title:** Synthetic Partner   **Email:** jordan.samename.a@synthetic.example   **Phone:** +1 555 0111   **Mo

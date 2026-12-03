@@ -1,0 +1,16 @@
+== w_F2 (api ) session 01a23c6b-3ddb-7471-8a6c-cc65395be420
+--- T1: Find contacts at CRA-TEST Northwind Synthetic
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Northwind Synthetic, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Northwind Synthetic", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 23 matching Contacts. Here are the first 5. Please add more details to narrow the search.  | # | Name | Account | Title | Email | Phone | Mobile | |---|------|---------|-------|-------|-------|--------| | 1 | [Avery Testfield](/lightning/r/Contact/003j
+--- T2: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  reply: There are no more results to show for the last search. Add more details, such as an Account, job title or location, and I'll search again.
+--- T3: number 7
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=7, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 7", "varT_Number": "7", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt8QAB,003jV00000Grnt9QAB,003jV00000HOooHQAT,003jV00000GrntAQAR,003jV00000GrntBQAR"}
+  reply: The last Contact list has no row with that number. Pick a number shown in the list, or search again.

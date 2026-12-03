@@ -1,0 +1,23 @@
+== z_RG_A (Contact_Read_Agent --use-live-actions) session 01a237e4-2b9d-70d9-b33e-e0cad7ad0de1
+--- T1: Find Rose Gonzalez
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Rose Gonzalez, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Rose Gonzalez", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Rose Gonzalez Account: Edge Communications Title: SVP, Procurement Email: rose@edge.com Phone: (512) 757-6000 Mobile: (512) 757-9340 Mailing address: 313 Constitution Place, Austin, TX 78767, USA
+--- T2: What opportunities does Sean Forbes have?
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_contact_name=Sean Forbes, opp_pending=True, read_pending=True, active_sub=read, opp_offer_account_id=001jV000007FZpRQAW, last_list=opp, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactName": "Sean Forbes"}
+  reply: No Opportunity is linked directly to the Contact Sean Forbes. Opportunities belong to Accounts, and this Contact's Account is Edge Communications.  Do you want me to list that Account's Opportunities? They belong to the Account, not necessarily to this Contact
+--- T3: Find Babara Levy
+  topic: read_search | path: Agent Router->read_search
+  sets: opp_offer_window=True, search_pending=True, in_name=Babara Levy, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Babara Levy", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Babara Levy Account: Express Logistics and Transport Title: SVP, Operations Email: b.levy@expressl＆t.net Phone: (503) 421-7800 Mobile: (503) 421-5451 Mailing address: 620 SW 5th Avenue Suite 400, Portland, Oregon 97204, Uni
+--- T4: her cases
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_selected_contact=True, read_pending=True, active_sub=read, in_cs_contact_id=003jV0000086HOIQA2, last_list=case
+  fn: search_cases{"varT_ContactId": "003jV0000086HOIQA2"}
+  reply: Cases of the Contact Babara Levy (3), newest first:  # Case Subject Status Priority Opened 1 00001030 test issue New Medium 2026-11-30 2 00001003 Easy installation process Closed Low 2026-09-08 3 00001004 Maintenance guidelines for generator unclear Closed Med

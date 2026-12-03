@@ -1,0 +1,25 @@
+== z_RG_C (Contact_Read_Agent --use-live-actions) session 01a237e4-2c9d-70f5-a4b4-66e59e916f97
+--- T1: Find Dickenson
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Dickenson, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Dickenson, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Dickenson, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I found 1 Opportunity matching "Dickenson":
+
+| # | Opportuni, acct_outcome=ONE, acct_one_id=001jV000007FZpUQAW, acct_one_name=Dickenson plc, acct_last_ids=001jV000007FZpUQAW, acct_last_id=001jV000007FZpUQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Dickenson"}
+  fn: lookup_account{"varT_AccountName": "Dickenson"}
+  reply: I searched Accounts, Contacts and Opportunities for "Dickenson".  Accounts  Dickenson plc – Account Id: 001jV000007FZpUQAW  Contacts I found one matching Contact.  Name: Andy Young Account: Dickenson plc Title: SVP, Operations Email: a_young@dickenson.com Phon
+--- T2: close case 00001033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=00001033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "00001033"}
+  reply: Case 00001033 is currently open with the status "New." I cannot close Cases, but I can help answer questions or provide details about this Case if needed. Let me know how you would like to proceed.
+--- T3: open a case for Avery Testfield about portal access
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Avery Testfield, in_case_mode=new, in_case_pick=1, in_case_subject=portal access, in_case_for=contact, case_active=True
+  reply: To draft the Case I still need the Description and the Origin (Phone, Email or Web).
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

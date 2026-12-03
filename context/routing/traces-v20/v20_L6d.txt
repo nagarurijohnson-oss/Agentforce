@@ -1,0 +1,17 @@
+== v20_L6d (Contact_Read_Agent --use-live-actions) session 01a23c7f-0d4a-7190-a44c-871cd844c628
+--- T1: find case 00001021
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=00001021, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "00001021"}
+  reply: Here is Case 00001021:  # Case Subject Status Priority Opened 1 00001021 Generator GC3060 platform structure is weakening Closed High 2026-09-08
+--- T2: show case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T3: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read, in_cs_id=500jV00000QwuCXQAZ
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "case", "varT_CaseIds": "500jV00000QwuCXQAZ"}
+  fn: search_cases{"varT_CaseId": "500jV00000QwuCXQAZ"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02

@@ -1,0 +1,28 @@
+== j_CF_A (bundle --use-live-actions) session 01a23b72-8dbb-7b09-a57f-510477bff658
+--- T1: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T2: Create a case for number 2. Subject: [ROUTING TEST] Pick confirm. Description: Synthetic test, the portal login fails. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=2, in_case_pick_text=number 2, in_case_subject=[ROUTING TEST] Pick confirm., in_case_description=Synthetic test, the portal login fails., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: check_contact{"varT_ContactId": "003jV00000Grnt5QAB"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000Grnt5QAB", "varT_Subject": "[ROUTING TEST] Pick confirm.", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Subject: ［ROUTING TEST］ Pick confirm. Description: Synthetic test, the portal login fails. Origin: Web Priority: Medium Status: New 
+--- T3: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=confirm, active_sub=case
+  fn: create_confirmed_case{"varT_ContactId": "003jV00000Grnt5QAB", "varT_Subject": "[ROUTING TEST] Pick confirm.", "varT_Description": "Synthetic test, the portal login fails.", "varT_Origin": "Web"}
+  reply: Case 00001035 was created for Jordan Samename.  Open Case 00001035
+--- T4: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=confirm, active_sub=case
+  reply: There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first.
+--- T5: Show the cases for Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Jordan Samename, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_ContactName": "Jordan Samename"}
+  reply: Several Contacts you can access match "Jordan Samename":  Jordan Samename – Contact Id: 003jV00000Grnt4QAB Jordan Samename – Contact Id: 003jV00000Grnt5QAB Jordan Samename – Contact Id: 003jV00000HCVpTQAX  Which Contact do you mean? Give me their Contact recor

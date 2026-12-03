@@ -1,0 +1,18 @@
+== v16live_B (api ) session 01a236ea-2e4f-7e39-8dfc-a9201dee1b92
+--- T1: Find United
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_account_name=United, in_mode=new
+  fn: search_contacts{"varT_AccountName": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 7 matching Contacts. Here are the first 5. Would you like to see the other 2?  | # | Name | Account | Title | Email | Phone | Mobile | |---|------|---------|-------|-------|-------|--------| | 1 | [Arthur Song](/lightning/r/Contact/003jV0000086HOLQA2/v
+--- T2: number 2
+  topic: contact_search | path: Agent Router->contact_search
+  sets: 
+  fn: search_contacts{"varT_ContactId": "003jV0000086HOMQA2"}
+  fn: present_results{}
+  reply: I found one matching Contact.  **Name:** [Ashley James](/lightning/r/Contact/003jV0000086HOMQA2/view)   **Account:** United Oil ＆ Gas, UK   **Title:** VP, Finance   **Email:** ajames@uog.com   **Phone:** +44 191 4956203   **Mobile:** +44 191 3456234   **Mailin
+--- T3: Opportunity 2
+  topic: opportunity_search | path: Agent Router->opportunity_search
+  sets: in_opp_id=2, opp_pending=True
+  fn: search_opportunities{"varT_OpportunityId": "2"}
+  reply: That doesn't look like an Opportunity record Id. An Opportunity Id has 15 or 18 letters and digits and starts with 006.

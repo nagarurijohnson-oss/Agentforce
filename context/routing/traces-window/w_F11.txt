@@ -1,0 +1,6 @@
+== w_F11 (api ) session 01a23c6b-4760-757f-b99f-a8270c0ca40c
+--- T1: Create a case for number 1
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=number 1, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1"}
+  reply: There's no list to pick from right now, so I haven't started a Case draft. Tell me the Contact's name, email, phone or Contact record Id.

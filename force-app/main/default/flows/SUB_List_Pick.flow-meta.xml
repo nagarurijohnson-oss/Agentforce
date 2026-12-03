@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Bad_List</name>
+        <label>Set Bad List</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>BAD_LIST</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_List</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_ListNamed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_ListNamed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_No_List</name>
+        <label>Set No List</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>NO_LIST</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_List</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_ListNamed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_ListNamed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Not_A_Number</name>
+        <label>Set Not A Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>NOT_A_NUMBER</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_List</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_ListNamed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_ListNamed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Out_Of_Range</name>
+        <label>Set Out Of Range</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>OUT_OF_RANGE</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_List</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_ListNamed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_ListNamed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Picked</name>
+        <label>Set Picked</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>PICKED</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_PickedId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_List</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_ListNamed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_ListNamed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Several</name>
+        <label>Set Several</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>SEVERAL_LISTS</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Which_List</name>
+        <label>Set Which List</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OutcomeCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WHICH_LIST</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_RecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_List</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Has_List</name>
+        <label>Has List</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_No_List</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Ids</defaultConnectorLabel>
+        <rules>
+            <name>List_Given</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forT_Ids</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Well_Formed</targetReference>
+            </connector>
+            <label>List Given</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_List_Kind</name>
+        <label>Has List Kind</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Has_List</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>List known</defaultConnectorLabel>
+        <rules>
+            <name>Mixed_Without_Name</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forT_List</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>forT_LastList</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>mixed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Which_List</targetReference>
+            </connector>
+            <label>Mixed Without Name</label>
+        </rules>
+        <rules>
+            <name>No_List_Kind</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forT_List</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_No_List</targetReference>
+            </connector>
+            <label>No List Kind</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>In_Range</name>
+        <label>In Range</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Out_Of_Range</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Outside the list</defaultConnectorLabel>
+        <rules>
+            <name>Position_In_List</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_InRange</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Picked</targetReference>
+            </connector>
+            <label>Position In List</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Number</name>
+        <label>Is Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Not_A_Number</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not a number</defaultConnectorLabel>
+        <rules>
+            <name>Number_Given</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_IsNumber</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>In_Range</targetReference>
+            </connector>
+            <label>Number Given</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Well_Formed</name>
+        <label>Is Well Formed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Bad_List</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not comma-separated 18-character Ids</defaultConnectorLabel>
+        <rules>
+            <name>Well_Formed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_WellFormed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Number</targetReference>
+            </connector>
+            <label>Well Formed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Names_Several</name>
+        <label>Names Several</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Has_List_Kind</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>One or none named</defaultConnectorLabel>
+        <rules>
+            <name>Several_Named</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forN_Named</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Several</targetReference>
+            </connector>
+            <label>Several Named</label>
+        </rules>
+    </decisions>
+    <description>SCGOE-95 CRA-PK1. Turns a pick such as &quot;number 2&quot;, &quot;Opportunity 3&quot; or &quot;the last one&quot; into the record Id at that position of a list the agent showed, so the agent never chooses the Id or the list itself. The list is the one the user&apos;s message names (contact or person; opportunity or deal; account or company; case), or the list shown last when the message names none. A message that names several lists, or a bare number after a reply that listed several kinds of record (last list mixed), is not resolved (WHICH_LIST, SEVERAL_LISTS). Outcomes: PICKED, OUT_OF_RANGE, NOT_A_NUMBER, NO_LIST, BAD_LIST, WHICH_LIST, SEVERAL_LISTS; varT_List is the list used and varB_ListNamed says whether the message named it. Reads no record and runs no DML: it only works on the text it is given. Update message v1: initial version. v2: decides the list from the message itself.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when the list has a row with that number</description>
+        <name>forB_InRange</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!forN_Position} &gt;= 1, {!forN_Position} &lt;= {!forN_Count})</expression>
+    </formulas>
+    <formulas>
+        <description>True for digits or the word last</description>
+        <name>forB_IsNumber</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!forT_Number} = &quot;last&quot;, REGEX({!forT_Number}, &quot;[0-9]{1,10}&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>The message names exactly one kind of record</description>
+        <name>forB_ListNamed</name>
+        <dataType>Boolean</dataType>
+        <expression>{!forN_Named} = 1</expression>
+    </formulas>
+    <formulas>
+        <description>The message names an Account</description>
+        <name>forB_SaysAccount</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(CONTAINS({!forT_Msg}, &quot;account&quot;), CONTAINS({!forT_Msg}, &quot;compan&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>The message names a Case</description>
+        <name>forB_SaysCase</name>
+        <dataType>Boolean</dataType>
+        <expression>CONTAINS({!forT_Msg}, &quot;case&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>The message names a Contact</description>
+        <name>forB_SaysContact</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(CONTAINS({!forT_Msg}, &quot;contact&quot;), CONTAINS({!forT_Msg}, &quot;person&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>The message names an Opportunity</description>
+        <name>forB_SaysOpp</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(CONTAINS({!forT_Msg}, &quot;opportunit&quot;), CONTAINS({!forT_Msg}, &quot;deal&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>True when the list is only 18-character Ids separated by commas</description>
+        <name>forB_WellFormed</name>
+        <dataType>Boolean</dataType>
+        <expression>REGEX({!forT_Ids}, &quot;[a-zA-Z0-9]{18}(,[a-zA-Z0-9]{18})*&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Number of Ids in the list</description>
+        <name>forN_Count</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!forT_Ids}), 0, (LEN({!forT_Ids}) + 1) / 19)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Highest number shown in the list</description>
+        <name>forN_LastNumber</name>
+        <dataType>Number</dataType>
+        <expression>{!forN_Count} + {!forN_Offset}</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>How many kinds of record the message names</description>
+        <name>forN_Named</name>
+        <dataType>Number</dataType>
+        <expression>IF({!forB_SaysContact}, 1, 0) + IF({!forB_SaysOpp}, 1, 0) + IF({!forB_SaysAccount}, 1, 0) + IF({!forB_SaysCase}, 1, 0)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Rows shown before the first Id (Contact list only)</description>
+        <name>forN_Offset</name>
+        <dataType>Number</dataType>
+        <expression>IF({!forT_List} = &quot;contact&quot;, IF(ISBLANK({!varN_ContactOffset}), 0, MAX(0, {!varN_ContactOffset})), 0)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Position of that number in the Id list (1 is the first Id)</description>
+        <name>forN_Position</name>
+        <dataType>Number</dataType>
+        <expression>{!forN_Shown} - {!forN_Offset}</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>The number shown in the list that the user asked for</description>
+        <name>forN_Shown</name>
+        <dataType>Number</dataType>
+        <expression>IF({!forT_Number} = &quot;last&quot;, {!forN_LastNumber}, IF(REGEX({!forT_Number}, &quot;[0-9]{1,10}&quot;), VALUE({!forT_Number}), 0))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Ids of that list, without spaces</description>
+        <name>forT_Ids</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(TRIM(CASE({!forT_List}, &quot;contact&quot;, {!varT_ContactIds}, &quot;opp&quot;, {!varT_OpportunityIds}, &quot;account&quot;, {!varT_AccountIds}, &quot;case&quot;, {!varT_CaseIds}, &quot;&quot;)), &quot; &quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>The list shown last</description>
+        <name>forT_LastList</name>
+        <dataType>String</dataType>
+        <expression>LOWER(TRIM({!varT_LastList}))</expression>
+    </formulas>
+    <formulas>
+        <description>The list the pick is taken from</description>
+        <name>forT_List</name>
+        <dataType>String</dataType>
+        <expression>IF({!forN_Named} = 1, IF({!forB_SaysContact}, &quot;contact&quot;, IF({!forB_SaysOpp}, &quot;opp&quot;, IF({!forB_SaysAccount}, &quot;account&quot;, &quot;case&quot;))), IF(AND({!forN_Named} = 0, OR({!forT_LastList} = &quot;contact&quot;, {!forT_LastList} = &quot;opp&quot;, {!forT_LastList} = &quot;account&quot;, {!forT_LastList} = &quot;case&quot;)), {!forT_LastList}, &quot;&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>The message, lower case</description>
+        <name>forT_Msg</name>
+        <dataType>String</dataType>
+        <expression>LOWER({!varT_Message})</expression>
+    </formulas>
+    <formulas>
+        <description>The number as given, lower case, without # or a full stop</description>
+        <name>forT_Number</name>
+        <dataType>String</dataType>
+        <expression>LOWER(TRIM(SUBSTITUTE(SUBSTITUTE({!varT_Number}, &quot;#&quot;, &quot;&quot;), &quot;.&quot;, &quot;&quot;)))</expression>
+    </formulas>
+    <formulas>
+        <description>The Id at that position</description>
+        <name>forT_PickedId</name>
+        <dataType>String</dataType>
+        <expression>MID({!forT_Ids}, ({!forN_Position} - 1) * 19 + 1, 18)</expression>
+    </formulas>
+    <interviewLabel>SUB – List Pick {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SUB – List Pick</label>
+    <processType>AutoLaunchedFlow</processType>
+    <runInMode>SystemModeWithSharing</runInMode>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Names_Several</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>True when the message named the list</description>
+        <name>varB_ListNamed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Rows shown before the first Contact Id: 5 after the other Contacts were shown, otherwise 0</description>
+        <name>varN_ContactOffset</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Ids of the Account list shown last, in list order</description>
+        <name>varT_AccountIds</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Ids of the Case list shown last, in table order</description>
+        <name>varT_CaseIds</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Ids of the Contact list shown last, in table order</description>
+        <name>varT_ContactIds</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>The list shown last: contact, opp, account, case, mixed or empty</description>
+        <name>varT_LastList</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>contact, opp, account or case: the list the pick was taken from</description>
+        <name>varT_List</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>The user&apos;s message, as typed</description>
+        <name>varT_Message</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>The number the user gave, as digits, or the word last</description>
+        <name>varT_Number</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Ids of the Opportunity list shown last, in table order</description>
+        <name>varT_OpportunityIds</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>PICKED, OUT_OF_RANGE, NOT_A_NUMBER, NO_LIST, BAD_LIST, WHICH_LIST or SEVERAL_LISTS</description>
+        <name>varT_OutcomeCode</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>The Id at that position when the outcome is PICKED; empty otherwise</description>
+        <name>varT_RecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>
