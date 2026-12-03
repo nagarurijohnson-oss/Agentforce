@@ -1,0 +1,11 @@
+== w_F6 (api ) session 01a23c6b-3a3f-74e2-ba34-19eac843f655
+--- T1: find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  | # | Case | Subject | Status | Priority | Opened | |---|---|---|---|---|---| | 1 | [00001033](/lightning/r/Case/500jV00000QwuCXQAZ/view) | ［ROUTING TEST］ Portal access | New | Medium | 2026-12-02 |
+--- T2: cases about Generator
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_subject=Generator, read_pending=True, active_sub=read
+  fn: search_cases{"varT_Subject": "Generator"}
+  reply: I found 12 Cases with "Generator" in the Subject, newest first:  | # | Case | Subject | Status | Priority | Opened | |---|---|---|---|---|---| | 1 | [00001000](/lightning/r/Case/500jV00000BhrpKQAR/view) | Starting generator after electrical failure | Closed | 

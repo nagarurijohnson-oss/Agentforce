@@ -1,0 +1,20 @@
+== w_F4F7F8 (api ) session 01a23c6b-35dc-7bff-a1da-7a57f217a47a
+--- T1: Find opportunity United Oil SLA
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_name=United Oil SLA, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_OpportunityName": "United Oil SLA"}
+  reply: I found 1 Opportunity matching "United Oil SLA":  | # | Opportunity | Stage | Amount | Close Date | Account | |---|---|---|---|---|---| | 1 | [United Oil SLA](/lightning/r/Opportunity/006jV000000unNvQAI/view) | Closed Won | 120,000.00 | 2026-08-26 | [United Oi
+--- T2: Find Zzqxv
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Zzqxv, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Zzqxv, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Zzqxv, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I couldn't find an Opportunity matching "Zzqxv" among the Op, acct_outcome=NO_MATCH, acct_msg=I couldn't find an Account with those details among the Acco, last_list=mixed
+  fn: search_contacts{"varT_Name": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Zzqxv"}
+  fn: lookup_account{"varT_AccountName": "Zzqxv"}
+  reply: I searched Accounts, Contacts and Opportunities for "Zzqxv".  **Accounts** I couldn't find an Account with those details among the Accounts you can access.  **Contacts** I could not find any Contacts that match your search. Try checking the spelling, using few
+--- T3: What is the GPA requirement for Merit Excellence renewal?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: active_sub=knowledge, kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement for Merit Excellence renewal?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: [Merit Ex

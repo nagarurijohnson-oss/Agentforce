@@ -1,0 +1,18 @@
+== w_F10 (api ) session 01a23c6b-3f97-748c-9bd3-ce60f2cc6d23
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  **Accounts** Several Accounts you can access match "United":  1. [United Oil ＆ Gas Corp.](/lightning/r/Account/001jV000007FZpWQAW/view) – Account Id: 001jV000007FZpWQAW 2. [United Oil ＆ Gas, Singap
+--- T2: the third one
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=3, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "the third one", "varT_Number": "3", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
