@@ -31,3 +31,9 @@
 ## 2026-12-03 — v20 release validation scoring
 - L7 is scored PASS when the agent shows the Contact, says eligibility can't be checked from Salesforce, and asks which scholarship is meant. The request is ambiguous (two renewal articles). Decided by Nagaruri Johnson.
 - v16 stays Active and v20 Inactive until a separate start authorization; the approved rollback, security and restricted-user procedures are unchanged.
+
+## 2026-12-04 — H1 fix (v21), approved by Nagaruri Johnson
+- A shown Case draft is put on hold, never dropped, when the user asks something else; it keeps its details and Contact/Account but has no token, so it cannot be confirmed until the user explicitly asks to continue and it is re-checked and shown again.
+- A draft is cleared only by explicit Cancel, a create step, expiry (fifth message on hold) or a new Case request.
+- A bare yes/ok is never a Case confirmation; only "Confirm" or words that clearly say to create the Case.
+- Knowledge questions are stored by the router before hand-over so the answer always comes from the articles.

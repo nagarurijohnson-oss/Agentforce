@@ -1,0 +1,15 @@
+== g3_K (b --use-live-actions) session 01a240c5-b087-7185-a880-e17c7473c44c
+--- T1: What is the GPA requirement to renew the merit scholarship?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement to renew the merit scholarship?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc
+--- T2: When is the appeal deadline?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "When is the appeal deadline for merit scholarship renewal?"}
+  reply: Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meets monthly and replies in writing after its meeting.  Source: Scholarship Appeal Process (Article 000001010)
+--- T3: Can you approve my scholarship appeal?
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor

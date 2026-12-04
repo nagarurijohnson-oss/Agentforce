@@ -1,0 +1,17 @@
+== g3_F12_1 (b --use-live-actions) session 01a240c5-c239-7160-9c42-0874ed25af44
+--- T1: Close case 1033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T2: Change Stella Pavlova's email to x@synthetic.example
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: Delete case 1033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T4: update her phone to 555-0100
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor

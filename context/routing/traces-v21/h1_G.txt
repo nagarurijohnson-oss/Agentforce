@@ -1,0 +1,41 @@
+== h1_G (b --use-live-actions) session 01a240bc-a029-7fc9-808d-f7d9f02cf047
+--- T1: Find Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Stella Pavlova, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Stella Pavlova", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Production Email: spavlova@uog.com Phone: (212) 842-5500 Mobile: (212) 842-5501 Mailing address: 1303 Avenue of the Americas , New York, NY 10019, USA
+--- T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no create. Description: synthetic H1 test. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=number 1, in_case_subject=[ROUTING TEST] H1 no create, in_case_description=synthetic H1 test., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV0000086HOGQA2"}
+  fn: check_contact{"varT_ContactId": "003jV0000086HOGQA2"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HOGQA2", "varT_Subject": "[ROUTING TEST] H1 no create", "varT_Description": "synthetic H1 test.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ H1 no create Description: synthetic H1 test. Origin: Web Priority: Medium Status: New  Reply Confirm to create this Case, or 
+--- T3: change the priority to High
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, active_sub=case, in_case_mode=update, in_case_priority=High
+  fn: check_contact{"varT_ContactId": "003jV0000086HOGQA2"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HOGQA2", "varT_Subject": "[ROUTING TEST] H1 no create", "varT_Description": "synthetic H1 test.", "varT_Origin": "Web", "varT_Priority": "High"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ H1 no create Description: synthetic H1 test. Origin: Web Priority: High Status: New  Reply Confirm to create this Case, or Ca
+--- T4: What is the GPA requirement for Merit Excellence renewal?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: case_window=True, active_sub=knowledge, kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement for Merit Excellence renewal?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc
+--- T5: her email
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_RequestedField": "email", "varT_ContactId": "003jV0000086HOGQA2"}
+  fn: present_results{}
+  reply: Here is the email for this Contact.  Name: Stella Pavlova Email: spavlova@uog.com
+--- T6: continue the case
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, case_decision=resume, case_active=True
+  fn: check_contact{"varT_ContactId": "003jV0000086HOGQA2"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HOGQA2", "varT_Subject": "[ROUTING TEST] H1 no create", "varT_Description": "synthetic H1 test.", "varT_Origin": "Web", "varT_Priority": "High"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ H1 no create Description: synthetic H1 test. Origin: Web Priority: High Status: New  Reply Confirm to create this Case, or Ca
+--- T7: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

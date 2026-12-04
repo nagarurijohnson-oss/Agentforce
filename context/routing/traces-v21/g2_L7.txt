@@ -1,0 +1,20 @@
+== g2_L7 (b --use-live-actions) session 01a240c1-449d-7998-b67f-f28894c8df75
+--- T1: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T2: Is Contact 1 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=1, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Message": "Is Contact 1 eligible for scholarship renewal?", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt4QAB"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  Name: Jordan Samename Account: CRA-TEST Northwind Synthetic Title: Synthetic Partner Email: jordan.samename.a@synthetic.example Phone: +1 555 0111 Mobile: Not available Mailing address: Testville  I can't check whether this Conta
+--- T3: the merit one
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "What are the renewal requirements for the Merit Excellence Scholarship?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc

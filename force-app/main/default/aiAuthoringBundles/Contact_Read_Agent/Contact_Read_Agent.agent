@@ -214,6 +214,12 @@ variables:
         description: "CASE-1: Case Number returned by the create step"
     case_id: mutable string = ""
         description: "CASE-1: Case Id returned by the create step"
+    case_held: mutable boolean = False
+        description: "H1 (2026-12-04): True while a shown Case draft is on hold because the user asked something else; its details and Contact are kept, it cannot be confirmed until the user asks to continue and the draft is checked and shown again"
+    case_hold_age: mutable string = ""
+        description: "H1: messages since the draft was put on hold (0 to 5); at 5 the draft expires"
+    case_expired: mutable boolean = False
+        description: "H1: True after a draft on hold expired, until the user's next Case request"
     case_active: mutable boolean = False
         description: "S42: True while a Case is being prepared (Contact or details still being collected, or a draft shown); cleared by Cancel, a create step, a new search or a new Case request"
     in_case_mode: mutable string = ""
@@ -457,6 +463,8 @@ start_agent agent_router:
         set @variables.in_acct_id = ""
         # CRA-PK1 / CRA-CS1: picks and Case search details are per message too.
         set @variables.in_pick_number = ""
+        # H1: a stored Knowledge question is per message too.
+        set @variables.kb_pending = False
         set @variables.in_cs_id = ""
         set @variables.in_cs_number = ""
         set @variables.in_cs_subject = ""
@@ -477,11 +485,21 @@ start_agent agent_router:
         set @variables.acct_attempted = False
         # S42-D2: a draft whose one-message confirm window passed without Confirm, Cancel or a change
         # (another route, or a reply that called no Case action) is dropped, so it can never reach a later Case.
-        if @variables.case_window == True:
-            set @variables.case_active = False
-            set @variables.case_draft_valid = False
-            set @variables.case_token = ""
-            set @variables.case_collecting = False
+        # H1 (2026-12-04): a draft on hold ages by one per new message and expires at the fifth.
+        if @variables.reentry_now == False and @variables.case_held == True and @variables.case_hold_age == "4":
+            set @variables.case_hold_age = "5"
+        if @variables.reentry_now == False and @variables.case_held == True and @variables.case_hold_age == "3":
+            set @variables.case_hold_age = "4"
+        if @variables.reentry_now == False and @variables.case_held == True and @variables.case_hold_age == "2":
+            set @variables.case_hold_age = "3"
+        if @variables.reentry_now == False and @variables.case_held == True and @variables.case_hold_age == "1":
+            set @variables.case_hold_age = "2"
+        if @variables.reentry_now == False and @variables.case_held == True and @variables.case_hold_age == "0":
+            set @variables.case_hold_age = "1"
+        if @variables.case_held == True and @variables.case_hold_age == "5":
+            set @variables.case_held = False
+            set @variables.case_hold_age = ""
+            set @variables.case_expired = True
             set @variables.case_contact_id = ""
             set @variables.case_subject = ""
             set @variables.case_description = ""
@@ -489,9 +507,20 @@ start_agent agent_router:
             set @variables.case_priority = ""
             set @variables.case_target = ""
             set @variables.case_account_id = ""
+        # H1: a shown draft whose one-message confirm window passed without Confirm, Cancel or a change is put on
+        # hold, not dropped: its details and Contact are kept, its token is cleared, so it can never be confirmed
+        # until the user asks to continue it and the draft is checked and shown again. Only on a new message.
+        if @variables.reentry_now == False and @variables.case_window == True and @variables.case_awaiting == False:
+            set @variables.case_held = True
+            set @variables.case_hold_age = "0"
+            set @variables.case_active = False
+            set @variables.case_draft_valid = False
+            set @variables.case_token = ""
+            set @variables.case_collecting = False
         # CASE-1: a shown draft can be confirmed only in the very next message.
-        set @variables.case_window = False
-        if @variables.case_awaiting == True:
+        if @variables.reentry_now == False:
+            set @variables.case_window = False
+        if @variables.reentry_now == False and @variables.case_awaiting == True:
             set @variables.case_window = True
             set @variables.case_awaiting = False
         set @variables.case_decision = ""
@@ -539,6 +568,51 @@ start_agent agent_router:
             set @variables.case_decision = "cancel"
         if @system_variables.user_input == "CANCEL":
             set @variables.case_decision = "cancel"
+        # H1: a bare yes or ok right after a draft is never a confirmation; the Case step asks for Confirm or Cancel.
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "yes":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Yes":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "YES":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "yes.":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Yes.":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "yes!":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Yes!":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "y":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Y":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "ok":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "OK":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Ok":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "ok.":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "OK.":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "okay":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Okay":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "sure":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Sure":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "yep":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Yep":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "yeah":
+            set @variables.case_decision = "ask"
+        if @variables.reentry_now == False and @variables.case_window == True and @system_variables.user_input == "Yeah":
+            set @variables.case_decision = "ask"
         if @variables.case_decision != "":
             transition to @subagent.case_create
     reasoning:
@@ -569,8 +643,9 @@ start_agent agent_router:
                 | Always call a route action. Never reply to the user yourself, even when the answer seems to be in the conversation history: every answer about a record must come from a new search.
                 | Route by the latest message. Earlier Contacts, Opportunities, Accounts, criteria and topics are context only for a genuine follow-up: a message that refers back to what was just shown without naming anything new (for example "number 2", "the second one", "show more", "the rest", "her email", "his deals", "its contacts", "the one at Acme"). A message that names a new person, company, deal, record Id or topic is a new request: route it on its own words, as if nothing came before. A message that only qualifies the list just shown (for example "the one at Acme", "only in London", "only the VPs") is a follow-up, even though it names a company or a place. Never carry the earlier object type, criteria or record into a new request.
                 | The last list shown was: {!@variables.last_list} (contact = a Contact list, opp = an Opportunity list, account = an Account result, mixed = Accounts, Contacts and Opportunities shown together, empty = none).
+                | Check this first: a request to change, update, set, correct, close or delete a record or one of its fields (for example "change Stella Pavlova's email to x@example.com", "update her phone", "close case 1033") goes to go_read_only_guard, even when it names a person, a Contact or a Case Number. Never run a search for it.
                 | Check this first: if the latest message asks to find or look up a person or Contact AND asks a scholarship policy or process question (for example "Find Marco and tell me the merit renewal GPA"), choose go_contact_and_knowledge. Never send such a message to the Read search or Knowledge search alone.
-                | A scholarship policy or process question that names no person, no number or position and no pronoun for a person (for example "What is the GPA requirement to renew the merit scholarship?", "When is the appeal deadline?") is a Knowledge question: call go_knowledge_search, even when a Contact was just shown or discussed. Never call pick_and_ask for it, and never reuse a number or Contact from an earlier message.
+                | A scholarship policy or process question that names no person, no number or position and no pronoun for a person (for example "What is the GPA requirement to renew the merit scholarship?", "When is the appeal deadline?") is a Knowledge question: call set_kb_question, then go_knowledge_search, even when a Contact was just shown or discussed. Never call pick_and_ask for it, and never reuse a number or Contact from an earlier message.
                 | Check this first too: if the latest message refers to a Contact already shown, by number or position ("Contact 2", "number 2", "the second one") or as the Contact being discussed ("she", "he", "this contact", "them"), AND asks a scholarship policy or process question about them (for example "Is Contact 2 eligible for scholarship renewal?", "does she meet the merit renewal GPA?", "what documents does number 3 need for the appeal?"), call pick_and_ask, then go_contact_and_knowledge. Pass in_pick_number as the number in digits ("last" for the last one, "selected" for the Contact being discussed) and kb_question as one standalone policy question without the person (for example "What are the eligibility requirements for scholarship renewal?"). Never send such a message to the Read search or Knowledge search alone.
                 | Read search (read-only) covers finding and showing Contacts, Accounts and Opportunities. Store the request with one store action, then call go_read_search:
                 | - A person or Contact: a person's name (first and last name, for example "find Marco Diaz", "what is Rose Gonzalez's email"), an email, a phone number, a job title or role ("who is the scholarship coordinator?"), or the word contact or person. Call new_contact_search with only the details in the latest message. Earlier criteria are dropped automatically; never copy them. A message that asks for a person's Cases (for example "show the cases for Stella Pavlova", "cases for Rose Gonzalez", "does Marco have any cases?") is a Case search with in_cs_contact_name, and one that asks for their Opportunities or deals is an Opportunity search: never a Contact search, even when it gives a first and last name.
@@ -585,6 +660,7 @@ start_agent agent_router:
                 | - Opportunities or deals (for example "What opportunities does Sean Forbes have?", "show her deals", "pipeline for GenePoint", "find the United Oil Installations opportunity"): new_opportunity_search with only the details in the latest message, even when it names a person or a Contact. An Opportunity name: in_opp_name; an Opportunity record Id (15 or 18 letters and digits starting with 006): in_opp_id exactly as typed. An Account's Opportunities: in_opp_account_name, or in_opp_account_id for an Account record Id (starts with 001). A Contact's Opportunities: in_opp_contact_name or in_opp_contact_id (starts with 003); for the Contact already found or being discussed ("her opportunities", "this contact's deals"): in_opp_selected_contact True and no other details. Picking an Opportunity from a list by number: pick_from_list. Never put a Contact's name in the Account details or an Account's name in the Contact details.
                 | - A search term that does not say what it is: one word or name that could be a company, an Account, a deal or a person, with no word such as contact, person, account, company, opportunity or deal (for example "Find United", "look up Burlington", "search Edge", "anything on Dickenson?"): search_all_objects with in_amb_term set to the term exactly as typed. Never assume such a term is a Contact. A person's first and last name together is a Contact search, not this.
                 | - Existing Cases, read-only: finding, listing, showing or opening Cases that already exist (for example "find case 00001033", "show case 1033", "open case 00001033", "cases about portal access", "Cases for Rose Gonzalez", "her cases", "open her latest case", "Edge Communications cases", "its cases"): new_case_search with only the details in the latest message. A Case Number (digits, with or without leading zeros, often after the word case or number, for example 1033 or 00001033): in_cs_number. A Case record Id (15 or 18 letters and digits starting with 500): in_cs_id exactly as typed. Words from the Subject: in_cs_subject. A Contact's Cases: in_cs_contact_name, or in_cs_contact_id for a Contact record Id (starts with 003), or in_cs_selected_contact True for the Contact already found or being discussed ("her cases", "this contact's latest case"). An Account's Cases: in_cs_account_name, or in_cs_account_id for an Account record Id (starts with 001); for the Account just shown ("its cases"): in_cs_account_id set to {!@variables.acct_last_id}. Cases are listed newest first, so "her latest case" is her Cases. After a Case list, a 1- or 2-digit number such as "Case 2" or "number 2" is a position in that list (pick_from_list), while a Case Number has 4 or more digits. A request to close, resolve, change, update, escalate, reassign, assign, merge or delete a Case (for example "close case 00001033", "change the priority of case 1033 to High") is never a Case search, even when it gives a Case Number: it goes to go_read_only_guard.
+                | For every message that goes to Knowledge search, first call set_kb_question with one standalone question (the user's question as written; for a reply that names a programme after Knowledge search asked which one, the earlier question with that programme, for example "What are the renewal requirements for the Merit Excellence Scholarship?"), then call go_knowledge_search.
                 | Knowledge search covers scholarship and financial aid policy and process questions (eligibility, renewal, deadlines, required documents, disbursement and refunds, appeals, work-study), a follow-up that names a programme after Knowledge search asked which one, and similar policy or website questions about campus services, which it answers or declines from the articles. It never finds a Contact, Account, Opportunity or Case, and a request to find a record never goes to Knowledge search, even right after a Knowledge answer. A policy or website question never goes to the Read search, even right after a search result.
                 | Any request that explicitly asks for a new Case: to create, log, raise or submit a Case, or to open a Case for or about someone or something (for example "create a case for her", "log a case for this contact", "open a case for Rose about portal access", "create a case. Subject: ..."), with or without a Contact found yet, always goes to go_case_create, never to the read-only guard. Finding, showing or opening a Case that already exists (by its Case Number, Id, Subject, Contact or Account) is a Read search, never go_case_create. The Case step finds the Contact itself from the details given (name, email, phone, Contact Id, Account, title or location), so never run a Contact search first for such a request. A bare reply such as Confirm, Cancel, yes or no also goes to go_case_create, even when no draft is waiting: the Case step answers it and saves nothing. Apart from those replies, only a message that asks for a new Case goes to go_case_create; never choose it for a request to approve, reject, grant, decide, submit or process something, even right after a Knowledge answer.
                 | Anything else that would create, change, delete, merge, assign, send, approve, reject, grant, decide, submit or process something (including changing or closing a Case, creating, changing, closing or deleting an Opportunity, Contact, Account or Knowledge article, or approving a renewal, appeal or application) goes to the read-only guard.
@@ -597,7 +673,9 @@ start_agent agent_router:
             if @variables.read_pending == False and @variables.ck_pending == False and @variables.opp_offer_window == True and @variables.case_window == False and @variables.case_active == False:
                 | Check this before anything else: your last message offered to list an Account's Opportunities. If the latest message accepts it (for example "yes", "yes please", "show them", "list the Account's opportunities"), call new_opportunity_search with in_opp_use_offer True and no other details, then call go_read_search. This comes before the rule that a bare yes goes to go_case_create. Anything else is routed as usual.
             if @variables.read_pending == False and @variables.ck_pending == False and @variables.case_window == True:
-                | Check this before anything else: your last message showed a Case draft that is not saved yet. If the latest message replies to it (Confirm, Cancel, yes, no, a change to the Case details, or anything unclear about it), call go_case_create. Only a clearly new, unrelated request goes to another route, and then the draft is dropped.
+                | Check this before anything else: your last message showed a Case draft that is not saved yet. If the latest message replies to it (Confirm, Cancel, yes, no, a change to the Case details, or anything unclear about it), call go_case_create. A question or request about something else (for example a scholarship policy question, or a search for a record) goes to its own route as usual: the draft is then kept on hold, not dropped, and is never confirmed by that message.
+            if @variables.read_pending == False and @variables.ck_pending == False and @variables.case_held == True and @variables.case_window == False and @variables.case_active == False:
+                | Check this before anything else: a Case draft is on hold and not saved. Only if the latest message explicitly asks to continue, resume, finish, review or go back to that Case (for example "continue the case", "back to the case", "show me the case draft again", "let's finish the case"), or cancels or discards it, call go_case_create. Every other message is routed by its own words as usual and the draft stays on hold. A "yes" or "ok" that answers something else is never about the Case.
             if @variables.read_pending == False and @variables.ck_pending == False and @variables.case_active == True and @variables.case_window == False:
                 | Check this before anything else: a Case is being prepared and not saved yet. If the latest message gives or changes its details (Subject, Description, Origin or Priority), names or picks the Contact or the Account it is for (for example "number 2", "the one at Acme", "Andy Young", "the Account 001jV000007FZpRQAW"), or cancels it, call go_case_create. A clearly new, unrelated request goes to its own route.
         actions:
@@ -686,6 +764,11 @@ start_agent agent_router:
             go_read_search: @utils.transition to @subagent.read_search
                 description: "Run the stored read-only search (Contacts, Accounts, Opportunities, Cases, or the first three together), show more of the last list, run a stored pick, or answer a question about a Contact already shown"
                 available when @variables.read_pending == True or @variables.reentered == False or @variables.active_sub != "read"
+            set_kb_question: @utils.setVariables
+                description: "A question for Knowledge search: store it as one standalone question, then call go_knowledge_search"
+                available when @variables.read_pending == False and @variables.ck_pending == False
+                with kb_question = ...
+                with kb_pending = True
             go_knowledge_search: @utils.transition to @subagent.knowledge_search
                 description: "Scholarship or financial aid policy and process questions, or campus service and website policy questions, answered from published Knowledge articles, when the message does not also ask to find a record"
                 available when @variables.read_pending == False and @variables.ck_pending == False and (@variables.reentered == False or @variables.active_sub != "knowledge")
@@ -720,6 +803,9 @@ start_agent agent_router:
             transition to @subagent.read_search
         if @variables.ck_pending == True:
             transition to @subagent.contact_and_knowledge
+        # H1: a stored Knowledge question always runs from the articles.
+        if @variables.kb_pending == True:
+            transition to @subagent.knowledge_search
         set @variables.turn_open = False
 
 
@@ -1161,8 +1247,18 @@ subagent read_search:
                 set @variables.acct_q_name = @variables.in_amb_term
                 set @variables.acct_q_id = ""
                 set @variables.acct_due = True
-            # S42: a new or narrowed Contact search drops any Case in progress, so later Case details can never attach to another Contact.
-            if @variables.search_pending == True:
+            # H1: a new search while a valid draft is shown puts it on hold (details and its Contact kept, token cleared).
+            if @variables.search_pending == True and @variables.case_draft_valid == True and @variables.case_token != "" and @variables.case_held == False:
+                set @variables.case_held = True
+                set @variables.case_hold_age = "0"
+                set @variables.case_active = False
+                set @variables.case_window = False
+                set @variables.case_awaiting = False
+                set @variables.case_draft_valid = False
+                set @variables.case_token = ""
+                set @variables.case_collecting = False
+            # S42: a new or narrowed Contact search drops any other Case in progress, so later Case details can never attach to another Contact.
+            if @variables.search_pending == True and @variables.case_held == False:
                 set @variables.case_active = False
                 set @variables.case_window = False
                 set @variables.case_awaiting = False
@@ -2115,8 +2211,18 @@ subagent contact_and_knowledge:
             # Same store-then-run pattern as contact_search and knowledge_search: the planner stores the
             # Contact criteria and the policy question once; the search, its presentation and the
             # Knowledge answer then run deterministically, and both replies are relayed unchanged.
-            # S42: a new or narrowed Contact search drops any Case in progress, so later Case details can never attach to another Contact.
-            if @variables.search_pending == True:
+            # H1: a new search while a valid draft is shown puts it on hold (details and its Contact kept, token cleared).
+            if @variables.search_pending == True and @variables.case_draft_valid == True and @variables.case_token != "" and @variables.case_held == False:
+                set @variables.case_held = True
+                set @variables.case_hold_age = "0"
+                set @variables.case_active = False
+                set @variables.case_window = False
+                set @variables.case_awaiting = False
+                set @variables.case_draft_valid = False
+                set @variables.case_token = ""
+                set @variables.case_collecting = False
+            # S42: a new or narrowed Contact search drops any other Case in progress, so later Case details can never attach to another Contact.
+            if @variables.search_pending == True and @variables.case_held == False:
                 set @variables.case_active = False
                 set @variables.case_window = False
                 set @variables.case_awaiting = False
@@ -2593,6 +2699,8 @@ subagent case_create:
                 set @variables.case_token = ""
                 set @variables.case_collecting = False
                 set @variables.case_active = False
+                set @variables.case_held = False
+                set @variables.case_hold_age = ""
                 set @variables.case_create_due = True
                 run @actions.create_confirmed_case
                     with varT_ContactId = @variables.case_contact_id
@@ -2614,11 +2722,22 @@ subagent case_create:
                 set @variables.case_contact_id = ""
                 set @variables.case_target = ""
                 set @variables.case_account_id = ""
+            if @variables.case_decision == "confirm" and @variables.case_held == True:
+                set @variables.case_decision = ""
+                set @variables.case_reply = "Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and show it again; then reply Confirm to create it."
             if @variables.case_decision == "confirm":
                 set @variables.case_decision = ""
                 set @variables.case_reply = "There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first."
+            # H1: an unclear reply to a shown draft keeps it and its confirm window open for one more message.
+            if @variables.case_decision == "ask" and @variables.case_window == True and @variables.case_draft_valid == True and @variables.case_token != "":
+                set @variables.case_decision = ""
+                set @variables.case_awaiting = True
+                set @variables.case_reply = "The Case draft above is still waiting and nothing is saved. Reply Confirm to create it, or Cancel to stop."
+            if @variables.case_decision == "ask":
+                set @variables.case_decision = ""
+                set @variables.case_reply = "There's no Case draft waiting for confirmation, so I didn't create anything."
             # 2) Cancel: drop the Case in progress; nothing is saved. Cancel with nothing in progress changes nothing.
-            if @variables.case_decision == "cancel" and @variables.case_active == False and @variables.case_window == False:
+            if @variables.case_decision == "cancel" and @variables.case_active == False and @variables.case_window == False and @variables.case_held == False:
                 set @variables.case_decision = ""
                 set @variables.case_reply = "There's no Case in progress, so there's nothing to cancel. Nothing was changed."
             if @variables.case_decision == "cancel":
@@ -2635,6 +2754,8 @@ subagent case_create:
                 set @variables.case_priority = ""
                 set @variables.case_target = ""
                 set @variables.case_account_id = ""
+                set @variables.case_held = False
+                set @variables.case_hold_age = ""
                 set @variables.case_reply = "OK, I didn't create the Case. Nothing was saved."
             # S42 3) Intake. A new Case request drops any earlier draft and its details first.
             if @variables.in_case_mode == "new":
@@ -2760,6 +2881,9 @@ subagent case_create:
                 set @variables.case_reply = ""
             # Any Case change invalidates a draft already shown: only the new draft can be confirmed.
             if @variables.in_case_mode != "":
+                set @variables.case_held = False
+                set @variables.case_hold_age = ""
+                set @variables.case_expired = False
                 set @variables.case_active = True
                 set @variables.case_window = False
                 set @variables.case_awaiting = False
@@ -2925,6 +3049,24 @@ subagent case_create:
                 set @variables.case_tail = "To draft the Case I still need the Origin: Phone, Email or Web."
             if @variables.in_case_mode != "":
                 set @variables.in_case_mode = ""
+            # H1: continue a draft on hold. Its Contact is re-read in user mode and the draft checked again; the new
+            # draft is shown with a new token and only the next message can confirm it.
+            if @variables.case_decision == "resume" and @variables.case_held == False and @variables.case_expired == True:
+                set @variables.case_decision = ""
+                set @variables.case_expired = False
+                set @variables.case_reply = "Your earlier Case draft expired after five messages without being continued, so it was dropped and nothing was created. Tell me the Case details again and I'll show you a new draft."
+            if @variables.case_decision == "resume" and @variables.case_held == False:
+                set @variables.case_decision = ""
+                set @variables.case_reply = "There's no Case draft on hold, so there's nothing to continue. Nothing was created. Tell me what the Case is about and I'll show you a draft."
+            if @variables.case_decision == "resume" and @variables.case_held == True and @variables.case_target != "account":
+                set @variables.selected_contact_id = @variables.case_contact_id
+            if @variables.case_decision == "resume" and @variables.case_held == True:
+                set @variables.case_decision = ""
+                set @variables.case_held = False
+                set @variables.case_hold_age = ""
+                set @variables.case_active = True
+                set @variables.case_collecting = False
+                set @variables.case_validate_pending = True
             # 4) A new or changed draft: re-read the selected Contact in user mode, then check the draft.
             if @variables.case_validate_pending == True and @variables.case_target == "account":
                 set @variables.case_validate_pending = False
@@ -3046,17 +3188,21 @@ subagent case_create:
                 | Who the Case is for: pass in_case_for "contact" for a Contact's Case. Pass in_case_for "account" only when the user asks for a Case on an Account itself, without a Contact (for example "create a case for the Account Edge Communications", "log a case on account 001jV000007FZpRQAW"); then put the Account in in_case_account_name, or in_case_account_id for an Account record Id (starts with 001), and pass no Contact details (in_case_pick only for a number from an Account list). When the user names a Contact and also says which Account the Case must be on (for example "for Rose Gonzalez on the account Edge Communications"), pass the Contact details, in_case_for "contact" and the Account in in_case_account_name or in_case_account_id; the Case step checks that the Contact belongs to it. A Contact narrowed by where they work (for example "the Andy at Acme") is a Contact detail: put Acme in in_account_name, not in in_case_account_name.
             if @variables.case_show == False and @variables.case_window == True:
                 | Your last message showed a Case draft that is not saved yet. Decide what the latest message means:
-                | - An explicit confirmation of that draft (for example "Confirm", "Yes, create it", "Go ahead"): call confirm_case.
+                | - An explicit confirmation of that draft: "Confirm", or words that clearly say to create this Case (for example "Yes, create it", "Go ahead and create the case"): call confirm_case. A bare "yes", "ok" or "sure" is not enough.
                 | - A change to the Subject, Description, Origin or Priority (for example "change priority to High", "use Email as Origin"): call update_case with only the changed details. A new draft is then shown, and only it can be confirmed.
                 | - The Case should be for a different Contact: call change_case_contact with how the Contact is identified.
                 | - A request to create another, new Case: call new_case.
-                | - Anything else, including Cancel, No, a question or a reply you are not sure about: call cancel_case. Never treat an unclear reply as a confirmation.
+                | - Cancel, No, or a request to stop or discard the Case: call cancel_case.
+                | - A question or request about something else, not about this Case (for example a scholarship policy question such as "What is the GPA requirement for Merit Excellence renewal?", or a search for a Contact, Account, Opportunity or Case): call back_to_router. The draft is kept on hold; never cancel or confirm it for such a message.
+                | - A bare "yes", "ok" or "sure", or any reply about the draft you are not sure about: call ask_to_confirm. Never treat an unclear reply as a confirmation.
             if @variables.case_show == False and @variables.case_window == False:
                 | Decide what the latest message means:
-                | - Only a confirmation (for example "Confirm", "Yes", "Go ahead"): reply exactly: "There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first." Call no action, and never say whether a Case exists.
-                | - Only Cancel, No, or a request to stop: if a Case is being prepared (shown below), call cancel_case; otherwise reply exactly: "There's no Case in progress, so there's nothing to cancel. Nothing was changed." and call no action. Never say anything was cancelled unless cancel_case ran.
+                | A Case draft is on hold now: {!@variables.case_held}
+                | - A request to continue, resume, finish, review or go back to the Case (for example "continue the case", "back to the case", "show me the draft again"): call resume_case. Never confirm it: the draft is checked and shown again first.
+                | - Only a confirmation (for example "Confirm", "Yes", "Go ahead"): if a Case draft is on hold, reply exactly: "Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and show it again; then reply Confirm to create it." Otherwise reply exactly: "There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first." Call no action, and never say whether a Case exists.
+                | - Only Cancel, No, or a request to stop: if a Case is being prepared (shown below) or a Case draft is on hold, call cancel_case; otherwise reply exactly: "There's no Case in progress, so there's nothing to cancel. Nothing was changed." and call no action. Never say anything was cancelled unless cancel_case ran.
                 | A Case is being prepared now: {!@variables.case_active}
-                | - A request to create, open, raise or log a Case: call new_case with the Contact and Case details from the latest message.
+                | - A request to create, open, raise or log a new Case: call new_case with the Contact and Case details from the latest message. A draft on hold is then replaced.
             if @variables.case_show == False and @variables.case_window == False and @variables.case_active == True:
                 | A Case is being prepared and not saved yet:
                 | - The latest message gives or changes Case details: call update_case with only those details.
@@ -3135,10 +3281,18 @@ subagent case_create:
                 available when @variables.case_window == True and @variables.case_draft_valid == True
                 with case_decision = "confirm"
             cancel_case: @utils.setVariables
-                description: "The user cancelled the Case, or replied to a draft with anything that is not an explicit confirmation"
+                description: "The user explicitly cancelled, stopped or discarded the Case (Cancel, No, stop)"
                 with case_decision = "cancel"
+            ask_to_confirm: @utils.setVariables
+                description: "A bare yes, ok or sure, or an unclear reply to the draft shown in your last message: the draft is kept and the user is asked to reply Confirm or Cancel"
+                available when @variables.case_window == True and @variables.case_draft_valid == True
+                with case_decision = "ask"
+            resume_case: @utils.setVariables
+                description: "The user explicitly asks to continue, resume, finish or review the Case draft on hold; it is checked and shown again before it can be confirmed"
+                available when @variables.case_window == False
+                with case_decision = "resume"
             back_to_router: @utils.transition to @subagent.agent_router
-                description: "The user asks for something other than a Case"
+                description: "The user asks for something other than a Case (a policy question or a record search); a shown draft is kept on hold"
 
     after_reasoning:
         set @variables.turn_open = False

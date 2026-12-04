@@ -1,0 +1,24 @@
+== g3_L4L5 (b --use-live-actions) session 01a240c5-8736-79ae-a07b-dc10929e8de9
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T2: 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "2", "varT_Number": "2", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI,006jV000000
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
+--- T3: Opportunity 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read, in_opp_id=006jV000000unODQAY, opp_pending=True
+  fn: list_pick{"varT_Message": "Opportunity 2", "varT_Number": "2", "varT_LastList": "mixed", "varT_ContactIds": "003jV00000HZh1tQAD", "varT_OpportunityIds": "006jV000000unOEQAY,006jV000000unODQAY,006jV000000unO3QAI,006jV000000unO7QAI
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unODQAY"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Installations Closed Won 235,000.00 2026-07-12 United Oil ＆ Gas Corp.

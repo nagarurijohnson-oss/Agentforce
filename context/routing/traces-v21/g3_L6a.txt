@@ -1,0 +1,12 @@
+== g3_L6a (b --use-live-actions) session 01a240c5-bbd1-7910-a234-17b1c417d9ae
+--- T1: Show the cases for Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_contact_name=Stella Pavlova, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_ContactName": "Stella Pavlova"}
+  reply: Cases of the Contact Stella Pavlova (7), newest first:  # Case Subject Status Priority Opened 1 00001040 ［ROUTING TEST］ H1 resume v2 New Medium 2026-12-04 2 00001039 ［ROUTING TEST］ H1 no create New Medium 2026-12-04 3 00001038 ［ROUTING TEST］ H1 resume New Medi
+--- T2: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read, in_cs_id=500jV00000R33TFQAZ
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "case", "varT_CaseIds": "500jV00000R342jQAB,500jV00000R33TFQAZ,500jV00000R33Q1QAJ,500jV00000BhrpLQAR,500jV00000BhrpgQAB,500jV00000BhrpeQAB,500jV00000Bhrpf
+  fn: search_cases{"varT_CaseId": "500jV00000R33TFQAZ"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001039 ［ROUTING TEST］ H1 no create New Medium 2026-12-04
