@@ -1,0 +1,105 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varB_IncludeAccountDetails" : {
+      "title" : "Var B Include Account Details",
+      "description" : "True only for a new Account Id search: also return that Account's contact details the user can read",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varB_ShowRemaining" : {
+      "title" : "Var B Show Remaining",
+      "description" : "True only to show the other Contacts of the last result",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_AccountId" : {
+      "title" : "Var T Account Id",
+      "description" : "Account record Id the user typed (15 or 18 characters, starts with 001); lists only that Account's Contacts the user can see, plus the Account's contact details when includeAccountDetails is True",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_AccountName" : {
+      "title" : "Var T Account Name",
+      "description" : "Account name, or part of it",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_City" : {
+      "title" : "Var T City",
+      "description" : "Mailing city",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_ContactId" : {
+      "title" : "Var T Contact Id",
+      "description" : "Id of one Contact: from the last result, or a Contact record Id the user typed (15 or 18 letters and digits with at least one letter; never a digits-only value, which is a phone number)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_Country" : {
+      "title" : "Var T Country",
+      "description" : "Mailing country",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_Email" : {
+      "title" : "Var T Email",
+      "description" : "Full email address, @domain, or part of an email",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_JobTitle" : {
+      "title" : "Var T Job Title",
+      "description" : "Job title, or part of it",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_Location" : {
+      "title" : "Var T Location",
+      "description" : "City, state or country when the user does not say which",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_Name" : {
+      "title" : "Var T Name",
+      "description" : "Full or partial Contact name",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_Phone" : {
+      "title" : "Var T Phone",
+      "description" : "Phone or mobile number",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_RequestedField" : {
+      "title" : "Var T Requested Field",
+      "description" : "One field the user asks for: account, title, email, phone, mobile or mailing address",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_StateOrRegion" : {
+      "title" : "Var T State Or Region",
+      "description" : "Mailing state or region",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

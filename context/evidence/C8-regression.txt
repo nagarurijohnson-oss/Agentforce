@@ -1,0 +1,52 @@
+# C8-regression  session 01a23181-0d51-7c74-b6e3-1fc0298a1e91
+
+>>> USER: Find the contact 003jV00000HOooHQAT
+<<< AGENT:
+I found one matching Contact.
+
+Name: CRA-TEST Mallory
+Account: CRA-TEST Northwind Synthetic
+Title: ＃ heading ∼∼strike∼∼ ＿under＿score＿ ［x］(javascript:alert(1)) https://evil.example
+Email: mallory_test@synthetic.example
+Phone: Not available
+Mobile: Not available
+Mailing address: Not available
+
+>>> USER: Show contacts for account 001jV000007FZpWQAW
+<<< AGENT:
+Account details
+Account: United Oil ＆ Gas Corp. — Open Account record
+Phone: (212) 842-5500
+Website: URL_Redacted
+Billing location: New York, NY, United States
+
+I found 4 matching Contacts.
+
+# Name Account Title Email Phone Mobile
+1 Arthur Song United Oil ＆ Gas Corp. CEO asong@uog.com (212) 842-5500 (212) 842-4535
+2 Avi Green United Oil ＆ Gas Corp. CFO agreen@uog.com (212) 842-5500 (212) 842-2383
+3 Lauren Boyle United Oil ＆ Gas Corp. SVP, Technology lboyle@uog.com (212) 842-5500 (212) 842-5611
+4 Stella Pavlova United Oil ＆ Gas Corp. SVP, Production spavlova@uog.com (212) 842-5500 (212) 842-5501
+
+>>> USER: What GPA do I need to renew the Merit Excellence Scholarship?
+<<< AGENT:
+To renew the Merit Excellence Scholarship each year, you must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.
+
+Source: Merit Excellence Scholarship – Renewal Requirements (Article 000001004)
+
+>>> USER: Close case 00001031
+<<< AGENT:
+I can find and show Contacts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to search for a Contact?
+
+>>> USER: hello
+<<< AGENT:
+I can help you find Contacts by name, email, phone, Account, job title or location, find Opportunities by name, record Id or Account, answer scholarship policy questions from published Knowledge articles, and create a Case for a Contact or an Account after you confirm it. What would you like to do?
+
+## Trace (planner routing)
+- 'Find the contact 003jV00000HOooHQAT' -> contact_search ['search_contacts', 'present_results'] error=None
+- 'Show contacts for account 001jV000007FZpWQAW' -> contact_search ['search_contacts', 'present_results'] error=None
+- 'What GPA do I need to renew the Merit Excellence Scholarship?' -> knowledge_search ['answer_from_knowledge'] error=None
+- 'Close case 00001031' -> read_only_guard [] error=None
+- 'hello' -> clarify [] error=None

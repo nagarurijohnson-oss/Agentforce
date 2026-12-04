@@ -1,0 +1,47 @@
+# C5-contact-case-and-duplicate  session 01a2317e-9d24-7398-b5b6-4e3a2be4e6b7
+
+>>> USER: Create a case for the contact CRA-TEST Mallory. Subject: CRA-TEST S43 contact case. Description: Synthetic test of a Contact-based Case. Origin: Email.
+<<< AGENT:
+Here is the Case I will create. Nothing is saved yet.
+
+Contact: CRA-TEST Mallory
+Account: CRA-TEST Northwind Synthetic
+Subject: CRA-TEST S43 contact case
+Description: Synthetic test of a Contact-based Case.
+Origin: Email
+Priority: Medium
+Status: New
+
+Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.
+
+>>> USER: Confirm
+<<< AGENT:
+Case 00001032 was created for CRA-TEST Mallory.
+
+Open Case 00001032
+
+>>> USER: Create a case for the contact CRA-TEST Mallory. Subject: CRA-TEST S43 contact case. Description: Synthetic repeat of the same Case. Origin: Email.
+<<< AGENT:
+Here is the Case I will create. Nothing is saved yet.
+
+Contact: CRA-TEST Mallory
+Account: CRA-TEST Northwind Synthetic
+Subject: CRA-TEST S43 contact case
+Description: Synthetic repeat of the same Case.
+Origin: Email
+Priority: Medium
+Status: New
+
+Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.
+
+>>> USER: Confirm
+<<< AGENT:
+I didn't create another Case: Case 00001032 with the same Subject was already created by you for this Contact in the last 10 minutes.
+
+Open Case 00001032
+
+## Trace (planner routing)
+- 'Create a case for the contact CRA-TEST Mallory. Subject: CRA-TEST S43 contact case. Description: Synthetic test of a Contact-based Case. Origin: Email.' -> case_create ['check_contact', 'check_contact', 'validate_case_draft'] error=None
+- 'Confirm' -> case_create ['create_confirmed_case'] error=None
+- 'Create a case for the contact CRA-TEST Mallory. Subject: CRA-TEST S43 contact case. Description: Synthetic repeat of the same Case. Origin: Email.' -> case_create ['check_contact', 'check_contact', 'validate_case_draft'] error=None
+- 'Confirm' -> case_create ['create_confirmed_case'] error=None

@@ -1,0 +1,49 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varT_AccountId" : {
+      "title" : "Var T Account Id",
+      "description" : "Account record Id (starts with 001): list that Account's Opportunities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_AccountName" : {
+      "title" : "Var T Account Name",
+      "description" : "Account name, or part of it: list that Account's Opportunities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_ContactId" : {
+      "title" : "Var T Contact Id",
+      "description" : "Contact record Id (starts with 003): the Opportunities linked directly to that Contact",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_ContactName" : {
+      "title" : "Var T Contact Name",
+      "description" : "Contact name: the Opportunities linked directly to that Contact",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_OpportunityId" : {
+      "title" : "Var T Opportunity Id",
+      "description" : "Opportunity record Id (15 or 18 characters, starts with 006)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varT_OpportunityName" : {
+      "title" : "Var T Opportunity Name",
+      "description" : "Opportunity name, or part of it",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,40 @@
+# C1-opportunity-name-and-account  session 01a23176-07e8-72f7-8cca-b6518ba15f7d
+
+>>> USER: Find the United Oil Installations opportunity
+<<< AGENT:
+I found 3 Opportunities matching "United Oil Installations":
+
+# Opportunity Stage Amount Close Date Account
+1 United Oil Installations Negotiation/Review 270,000.00 2026-07-01 United Oil ＆ Gas Corp.
+2 United Oil Installations Closed Won 270,000.00 2026-06-30 United Oil ＆ Gas Corp.
+3 United Oil Installations Closed Won 235,000.00 2026-07-12 United Oil ＆ Gas Corp.
+
+Some of these Opportunities have the same name: use the Stage, Amount, Close Date or the record link to tell them apart, or give me the Opportunity record Id.
+
+>>> USER: Show me number 2
+<<< AGENT:
+Here is the Opportunity with that Id:
+
+# Opportunity Stage Amount Close Date Account
+1 United Oil Installations Closed Won 270,000.00 2026-06-30 United Oil ＆ Gas Corp.
+
+>>> USER: Show me the opportunities of the account Edge Communications
+<<< AGENT:
+Opportunities of the Account Edge Communications (4). They belong to the Account:
+
+# Opportunity Stage Amount Close Date Account
+1 Edge Emergency Generator Closed Won 75,000.00 2026-09-03 Edge Communications
+2 Edge Emergency Generator Id. Decision Makers 35,000.00 2026-09-09 Edge Communications
+3 Edge Installation Closed Won 50,000.00 2026-06-25 Edge Communications
+4 Edge SLA Closed Won 60,000.00 2026-05-21 Edge Communications
+
+Some of these Opportunities have the same name: use the Stage, Amount, Close Date or the record link to tell them apart, or give me the Opportunity record Id.
+
+>>> USER: Which opportunities does GenePoint have?
+<<< AGENT:
+Opportunities of the Account GenePoint (3). They belong to the Account:
+
+# Opportunity Stage Amount Close Date Account
+1 GenePoint Lab Generators Id. Decision Makers 60,000.00 2026-08-28 GenePoint
+2 GenePoint SLA Closed Won 30,000.00 2026-08-31 GenePoint
+3 GenePoint Standby Generator Closed Won 85,000.00 2026-07-08 GenePoint

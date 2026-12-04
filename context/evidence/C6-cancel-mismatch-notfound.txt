@@ -1,0 +1,51 @@
+# C6-cancel-mismatch-notfound  session 01a2317f-606d-74d5-ae80-1e47e49cdc7b
+
+>>> USER: Log a case on the account GenePoint. Subject: CRA-TEST S43 cancel test. Description: Synthetic cancel test. Origin: Phone.
+<<< AGENT:
+Here is the Case I will create. Nothing is saved yet.
+
+Contact: None (a Case for the Account only)
+Account: GenePoint
+Subject: CRA-TEST S43 cancel test
+Description: Synthetic cancel test.
+Origin: Phone
+Priority: Medium
+Status: New
+
+Reply Confirm to create this Case, or Cancel to stop. Any other reply cancels it.
+
+>>> USER: Cancel
+<<< AGENT:
+OK, I didn't create the Case. Nothing was saved.
+
+>>> USER: Create a case for Rose Gonzalez on the account GenePoint. Subject: CRA-TEST S43 mismatch test. Description: Synthetic mismatch test. Origin: Web.
+<<< AGENT:
+I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: job title, email, phone, city, state or region, country.
+
+I haven't started a Case draft. Tell me other details of the Contact, such as their email, phone or Contact record Id, and I'll look again.
+
+>>> USER: Create a case for the account 001jV000007FZp0QAA. Subject: CRA-TEST S43 not found. Description: Synthetic. Origin: Web.
+<<< AGENT:
+I couldn't find an Account with those details among the Accounts you can access.
+
+>>> USER: Create a case for the account United. Subject: CRA-TEST S43 many accounts. Description: Synthetic. Origin: Web.
+<<< AGENT:
+Several Accounts you can access match "United":
+
+United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW
+United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG
+United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW
+
+Which Account do you mean? Give me its Account record Id or its full name.
+
+>>> USER: Cancel
+<<< AGENT:
+OK, I didn't create the Case. Nothing was saved.
+
+## Trace (planner routing)
+- 'Log a case on the account GenePoint. Subject: CRA-TEST S43 cancel test. Description: Synthetic cancel test. Origin: Phone.' -> case_create ['lookup_case_account', 'validate_case_draft'] error=None
+- 'Cancel' -> case_create [] error=None
+- 'Create a case for Rose Gonzalez on the account GenePoint. Subject: CRA-TEST S43 mismatch test. Description: Synthetic mismatch test. Origin: Web.' -> case_create ['check_contact', 'present_case_contacts'] error=None
+- 'Create a case for the account 001jV000007FZp0QAA. Subject: CRA-TEST S43 not found. Description: Synthetic. Origin: Web.' -> case_create ['lookup_case_account'] error=None
+- 'Create a case for the account United. Subject: CRA-TEST S43 many accounts. Description: Synthetic. Origin: Web.' -> case_create ['lookup_case_account'] error=None
+- 'Cancel' -> case_create [] error=None
