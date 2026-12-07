@@ -1,0 +1,22 @@
+== v16live_D (api ) session 01a236ea-2e8e-7482-befe-b7ccb84fa75b
+--- T1: What GPA do I need to renew the merit scholarship?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What GPA do I need to renew the merit scholarship?"}
+  reply: To renew the Merit Excellence Scholarship each year, you must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: [Merit Excellenc
+--- T2: Find Andy Young
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_name=Andy Young, in_mode=new
+  fn: search_contacts{"varT_Name": "Andy Young", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  **Name:** [Andy Young](/lightning/r/Contact/003jV0000086HODQA2/view)   **Account:** Dickenson plc   **Title:** SVP, Operations   **Email:** a_young@dickenson.com   **Phone:** (785) 241-6200   **Mobile:** (785) 265-5350   **Mailin
+--- T3: What is the refund policy on the website?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the refund policy on the website?"}
+  reply: Scholarship funds post to the student account 10 days before the term starts. Any credit balance is refunded to the student 14 days after the funds post.    Source: [Scholarship Disbursement and Refund Timing](/lightning/r/Knowledge__kav/ka0jV000000nIF8QAM/vie
+--- T4: his opportunities
+  topic: opportunity_search | path: Agent Router->opportunity_search
+  sets: in_opp_selected_contact=True, opp_pending=True, in_opp_contact_id=003jV0000086HODQA2, opp_offer_account_id=001jV000007FZpUQAW, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactId": "003jV0000086HODQA2"}
+  reply: No Opportunity is linked directly to the Contact [Andy Young](/lightning/r/Contact/003jV0000086HODQA2/view). Opportunities belong to Accounts, and this Contact's Account is [Dickenson plc](/lightning/r/Account/001jV000007FZpUQAW/view).  Do you want me to list 

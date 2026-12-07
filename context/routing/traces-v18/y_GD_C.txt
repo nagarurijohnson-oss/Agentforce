@@ -1,0 +1,26 @@
+== y_GD_C (Contact_Read_Agent --use-live-actions) session 01a237e8-4fa5-751a-b268-dd1e04c55380
+--- T1: Find Dickenson
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Dickenson, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Dickenson, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Dickenson, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I found 1 Opportunity matching "Dickenson":
+
+| # | Opportuni, acct_outcome=ONE, acct_one_id=001jV000007FZpUQAW, acct_one_name=Dickenson plc, acct_last_ids=001jV000007FZpUQAW, acct_last_id=001jV000007FZpUQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Dickenson", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Dickenson"}
+  fn: lookup_account{"varT_AccountName": "Dickenson"}
+  reply: I searched Accounts, Contacts and Opportunities for "Dickenson".  Accounts  Dickenson plc – Account Id: 001jV000007FZpUQAW  Contacts I found one matching Contact.  Name: Andy Young Account: Dickenson plc Title: SVP, Operations Email: a_young@dickenson.com Phon
+--- T2: close case 00001033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: open a case for Avery Testfield about portal access
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Avery Testfield, in_case_mode=new, in_case_subject=portal access, in_case_for=contact, case_active=True
+  fn: check_contact{"varT_Name": "Avery Testfield"}
+  fn: present_case_contacts{}
+  reply: I found one matching Contact.  Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available  To draft the Case I still need the De
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

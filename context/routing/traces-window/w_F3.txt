@@ -1,0 +1,17 @@
+== w_F3 (api ) session 01a23c6b-35a6-703d-a5f9-1c9560d9c7aa
+--- T1: Find the account United Oil & Gas, UK
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=United Oil & Gas, UK, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=United Oil & Gas, UK, acct_outcome=ONE, acct_one_id=001jV000007FZpZQAW, acct_one_name=United Oil ＆ Gas, UK, acct_last_ids=001jV000007FZpZQAW, acct_last_id=001jV000007FZpZQAW, last_list=account
+  fn: lookup_account{"varT_AccountName": "United Oil & Gas, UK"}
+  reply: I found this Account: [United Oil ＆ Gas, UK](/lightning/r/Account/001jV000007FZpZQAW/view) – Account Id: 001jV000007FZpZQAW  I can show its Contacts or its Opportunities.
+--- T2: its contacts
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_id=001jV000007FZpZQAW, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountId": "001jV000007FZpZQAW", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: **Account details**   **Account:** United Oil ＆ Gas, UK — [Open Account record](/lightning/r/Account/001jV000007FZpZQAW/view)   **Phone:** +44 191 4956203   **Website:** URL_Redacted   **Billing location:** UK    I found one matching Contact.   **Name:** [Ashl
+--- T3: its cases
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_account_id=001jV000007FZpZQAW, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_AccountId": "001jV000007FZpZQAW"}
+  reply: Cases of the Account [United Oil ＆ Gas, UK](/lightning/r/Account/001jV000007FZpZQAW/view) (1), newest first:  | # | Case | Subject | Status | Priority | Opened | |---|---|---|---|---|---| | 1 | [00001009](/lightning/r/Case/500jV00000BhrpSQAR/view) | Mechanical

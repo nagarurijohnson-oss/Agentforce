@@ -1,0 +1,16 @@
+== v20_R4 (Contact_Read_Agent --use-live-actions) session 01a23c80-529e-792b-b7c5-f9f95800140c
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: create a case for number 2 about portal access
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=2, in_case_pick_text=number 2, in_case_subject=Portal access, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB"}
+  reply: To draft the Case I still need the Description and the Origin (Phone, Email or Web).
+--- T3: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

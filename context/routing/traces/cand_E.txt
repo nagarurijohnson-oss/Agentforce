@@ -1,0 +1,26 @@
+== cand_E (bundle --use-live-actions) session 01a236eb-34cd-771f-8539-5fd03bd7f422
+--- T1: Find Zyxwv Qqqtest
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Zyxwv Qqqtest, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Zyxwv Qqqtest", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: Account name, job title, email, phone, city, state or region, country.
+--- T2: Find Zzqxv
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Zzqxv, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Zzqxv, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Zzqxv, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I couldn't find an Opportunity matching "Zzqxv" among the Op, acct_outcome=NO_MATCH, acct_msg=I couldn't find an Account with those details among the Acco, last_list=mixed
+  fn: search_contacts{"varT_Name": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Zzqxv"}
+  fn: lookup_account{"varT_AccountName": "Zzqxv"}
+  reply: I searched Accounts, Contacts and Opportunities for "Zzqxv".  Accounts I couldn't find an Account with those details among the Accounts you can access.  Contacts I could not find any Contacts that match your search. Try checking the spelling, using fewer detai
+--- T3: opportunities for Nonexistent Widgets Corp
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_name=Nonexistent Widgets Corp, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountName": "Nonexistent Widgets Corp"}
+  reply: I couldn't find an Account or a Contact with that name among the records you can access.
+--- T4: find the account Edge Communications
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=Edge Communications, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=Edge Communications, acct_outcome=ONE, acct_one_id=001jV000007FZpRQAW, acct_one_name=Edge Communications, acct_last_ids=001jV000007FZpRQAW, acct_last_id=001jV000007FZpRQAW, last_list=account
+  fn: lookup_account{"varT_AccountName": "Edge Communications"}
+  reply: I found this Account: Edge Communications – Account Id: 001jV000007FZpRQAW  I can show its Contacts or its Opportunities.

@@ -1,0 +1,22 @@
+== z_PK_C (Contact_Read_Agent --use-live-actions) session 01a237e0-a9eb-7ec3-8858-707a5c0d43ca
+--- T1: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=2, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 2", "varT_Number": "2"}
+  reply: There's no list to pick from yet. Search first, then pick a record by its number.
+--- T2: Find opportunities for GenePoint
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_name=GenePoint, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountName": "GenePoint"}
+  reply: Opportunities of the Account GenePoint (3). They belong to the Account:  # Opportunity Stage Amount Close Date Account 1 GenePoint Lab Generators Id. Decision Makers 60,000.00 2026-08-28 GenePoint 2 GenePoint SLA Closed Won 30,000.00 2026-08-31 GenePoint 3 Gen
+--- T3: the last one
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=last, read_pending=True, active_sub=read, in_opp_id=006jV000000unNsQAI, opp_pending=True
+  fn: list_pick{"varT_Message": "the last one", "varT_Number": "last", "varT_LastList": "opp", "varT_OpportunityIds": "006jV000000unO1QAI,006jV000000unO2QAI,006jV000000unNsQAI"}
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unNsQAI"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 GenePoint Standby Generator Closed Won 85,000.00 2026-07-08 GenePoint
+--- T4: Contact 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "Contact 1", "varT_Number": "1", "varT_LastList": "opp", "varT_OpportunityIds": "006jV000000unO1QAI,006jV000000unO2QAI,006jV000000unNsQAI"}
+  reply: There's no Contact list to pick from right now. Search first, then pick one by its number.

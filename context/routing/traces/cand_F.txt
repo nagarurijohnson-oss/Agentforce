@@ -1,0 +1,25 @@
+== cand_F (bundle --use-live-actions) session 01a236ed-4f71-7932-863d-14cd68c85333
+--- T1: Find Sean Forbes
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Sean Forbes Account: Edge Communications Title: CFO Email: sean@edge.com Phone: (512) 757-6000 Mobile: (512) 757-4561 Mailing address: 312 Constitution Place, Austin, TX 78767, USA
+--- T2: Create a case for Rose Gonzalez. Subject: [ROUTING TEST] Portal access. Description: Routing validation test - she cannot access the portal. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Rose Gonzalez, in_case_mode=new, in_case_subject=[ROUTING TEST] Portal access, in_case_description=Routing validation test - she cannot access the portal., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: check_contact{"varT_Name": "Rose Gonzalez"}
+  fn: check_contact{"varT_ContactId": "003jV0000086HO9QAM"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HO9QAM", "varT_Subject": "[ROUTING TEST] Portal access", "varT_Description": "Routing validation test - she cannot access the portal.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Rose Gonzalez Account: Edge Communications Subject: ［ROUTING TEST］ Portal access Description: Routing validation test - she cannot access the portal. Origin: Web Priority: Medium Status: New  Repl
+--- T3: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=confirm, active_sub=case
+  fn: create_confirmed_case{"varT_ContactId": "003jV0000086HO9QAM", "varT_Subject": "[ROUTING TEST] Portal access", "varT_Description": "Routing validation test - she cannot access the portal.", "varT_Origin": "Web"}
+  reply: Case 00001033 was created for Rose Gonzalez.  Open Case 00001033
+--- T4: Find Sean Forbes
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Sean Forbes Account: Edge Communications Title: CFO Email: sean@edge.com Phone: (512) 757-6000 Mobile: (512) 757-4561 Mailing address: 312 Constitution Place, Austin, TX 78767, USA

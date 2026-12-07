@@ -1,0 +1,26 @@
+== k_RG_D1 (bundle --use-live-actions) session 01a23b77-d47a-7d48-a368-37c4eb9ac296
+--- T1: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Auditor Not available Not available Not available 7 Samantha Doublet CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Syn
+--- T3: Is Contact 7 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=7, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Message": "Is Contact 7 eligible for scholarship renewal?", "varT_Number": "7", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntWQAR,003jV00000Grnt7QAB,003jV00000GrntVQAR", "varN_ContactOffset": 5}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt7QAB"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  Name: Samantha Doublet Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Buyer Email: sam.doublet@synthetic.example Phone: +1 555 0122 Mobile: Not available Mailing address: Not available  I can't check whether thi
+--- T4: What is the GPA requirement to renew the merit scholarship?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: active_sub=knowledge, kb_pending=True
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement to renew the Merit Excellence Scholarship?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc

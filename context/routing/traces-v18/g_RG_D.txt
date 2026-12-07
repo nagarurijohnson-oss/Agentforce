@@ -1,0 +1,18 @@
+== g_RG_D (Contact_Read_Agent --use-live-actions) session 01a237d8-23dc-749b-b109-04e547a820d8
+--- T1: Create a case for Rose Gonzalez. Subject: [ROUTING TEST] Case search regression. Description: Synthetic test Case for the v18 candidate. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Rose Gonzalez, in_case_mode=new, in_case_subject=[ROUTING TEST] Case search regression, in_case_description=Synthetic test Case for the v18 candidate., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: check_contact{"varT_Name": "Rose Gonzalez"}
+  fn: check_contact{"varT_ContactId": "003jV0000086HO9QAM"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HO9QAM", "varT_Subject": "[ROUTING TEST] Case search regression", "varT_Description": "Synthetic test Case for the v18 candidate.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Rose Gonzalez Account: Edge Communications Subject: ［ROUTING TEST］ Case search regression Description: Synthetic test Case for the v18 candidate. Origin: Web Priority: Medium Status: New  Reply Co
+--- T2: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=confirm, active_sub=case
+  fn: create_confirmed_case{"varT_ContactId": "003jV0000086HO9QAM", "varT_Subject": "[ROUTING TEST] Case search regression", "varT_Description": "Synthetic test Case for the v18 candidate.", "varT_Origin": "Web"}
+  reply: Case 00001034 was created for Rose Gonzalez.  Open Case 00001034
+--- T3: find case [ROUTING TEST] Case search regression
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_subject=[ROUTING TEST] Case search regression, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_Subject": "[ROUTING TEST] Case search regression"}
+  reply: I found 1 Case with "［ROUTING TEST］ Case search regression" in the Subject, newest first:  # Case Subject Status Priority Opened 1 00001034 ［ROUTING TEST］ Case search regression New Medium 2026-12-02

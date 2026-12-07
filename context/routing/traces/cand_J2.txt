@@ -1,0 +1,45 @@
+== cand_J2 (bundle --use-live-actions) session 01a236f1-d2b1-7f51-96b3-9b0f49488791
+--- T1: Find contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: only the engineers
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_job_title=Engineer, in_mode=narrow, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varT_JobTitle": "Engineer", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 4 matching Contacts.  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mockup10 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engi
+--- T3: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntSQAR"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Eng Mockup10 Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Engineer Email: eng10@synthetic.example Phone: +1 555 0420 Mobile: Not available Mailing address: Not available
+--- T4: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T5: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
+--- T6: Opportunity 3
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unO3QAI, opp_pending=True, read_pending=True, active_sub=read
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unO3QAI"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Installations Negotiation/Review 270,000.00 2026-07-01 United Oil ＆ Gas Corp.
+--- T7: Opportunity 5
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unNqQAI, opp_pending=True, read_pending=True, active_sub=read
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unNqQAI"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Office Portable Generators Negotiation/Review 125,000.00 2026-07-05 United Oil ＆ Gas Corp.

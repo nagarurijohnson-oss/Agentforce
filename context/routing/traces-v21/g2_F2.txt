@@ -1,0 +1,20 @@
+== g2_F2 (b --use-live-actions) session 01a240c1-4cf7-74aa-8a8c-27e40163f849
+--- T1: Find contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Auditor Not available Not available Not available 7 Samantha Doublet CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Syn
+--- T3: number 7
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=7, read_pending=True, active_sub=read
+  fn: list_pick{"varT_Message": "number 7", "varT_Number": "7", "varT_LastList": "contact", "varT_ContactIds": "003jV00000GrntWQAR,003jV00000Grnt7QAB,003jV00000GrntVQAR", "varN_ContactOffset": 5}
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt7QAB"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Samantha Doublet Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Buyer Email: sam.doublet@synthetic.example Phone: +1 555 0122 Mobile: Not available Mailing address: Not available

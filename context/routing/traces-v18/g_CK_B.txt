@@ -1,0 +1,45 @@
+== g_CK_B (Contact_Read_Agent --use-live-actions) session 01a237d8-2320-7f1f-bd0c-8daa58b17c58
+--- T1: Find Avery Testfield
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Avery Testfield, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Avery Testfield", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available
+--- T2: does she meet the merit renewal GPA?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=selected, in_pick_list=contact, active_sub=contact_and_knowledge
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt8QAB"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What is the merit renewal GPA requirement?"}
+  reply: I found one matching Contact.  Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available  I can't check whether this Contact me
+--- T3: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T4: is number 1 eligible for the merit scholarship?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=1, active_sub=contact_and_knowledge
+  fn: answer_from_knowledge{"Input:question": "What are the eligibility requirements for the merit scholarship?"}
+  reply: Which Contact do you mean? Pick one from the last Contact list by its number (for example “Contact 2”), or give their name.  Here is what the published policy says:  To be eligible for the Merit Excellence Scholarship, applicants must be entering their first y
+--- T5: Contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T6: Is Contact 2 eligible for scholarship renewal?
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: kb_pending=True, in_pick_number=2, in_pick_list=contact, active_sub=contact_and_knowledge
+  fn: list_pick{"varT_Ids": "003jV00000GrntRQAR,003jV00000GrntSQAR,003jV00000GrntTQAR,003jV00000GrntUQAR,003jV00000Grnt5QAB", "varT_Number": "2"}
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntSQAR"}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What are the requirements for scholarship renewal?"}
+  reply: I found one matching Contact.  Name: Eng Mockup10 Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Engineer Email: eng10@synthetic.example Phone: +1 555 0420 Mobile: Not available Mailing address: Not available  I can't check whether this Conta

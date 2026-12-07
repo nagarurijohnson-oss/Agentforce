@@ -1,0 +1,19 @@
+== v20_R5 (Contact_Read_Agent --use-live-actions) session 01a23c80-4e28-7ae3-8d6c-283ce8f6c2ef
+--- T1: Find Zzqxv
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=Zzqxv, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=Zzqxv, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=Zzqxv, last_list=contact, amb_fallback_due=True, amb_fallback_tried=True, amb_opp_reply=I couldn't find an Opportunity matching "Zzqxv" among the Op, acct_outcome=NO_MATCH, acct_msg=I couldn't find an Account with those details among the Acco, last_list=mixed
+  fn: search_contacts{"varT_Name": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: search_contacts{"varT_AccountName": "Zzqxv", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "Zzqxv"}
+  fn: lookup_account{"varT_AccountName": "Zzqxv"}
+  reply: I searched Accounts, Contacts and Opportunities for "Zzqxv".  Accounts I couldn't find an Account with those details among the Accounts you can access.  Contacts I could not find any Contacts that match your search. Try checking the spelling, using fewer detai
+--- T2: cases about zzqxv portal
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_subject=zzqxv portal, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_Subject": "zzqxv portal"}
+  reply: I couldn't find a Case with "zzqxv portal" in the Subject among the Cases you can access.
+--- T3: close case 00001033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor

@@ -1,0 +1,38 @@
+== cand_L2 (bundle --use-live-actions) session 01a236f1-d25c-753a-ac0f-d49b3dec807d
+--- T1: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T2: 2
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  reply: The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "Contact 2" or "Opportunity 2".
+--- T3: Account 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_id=001jV000007FZpWQAW, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_id=001jV000007FZpWQAW, acct_outcome=ONE, acct_one_id=001jV000007FZpWQAW, acct_one_name=United Oil ＆ Gas Corp., acct_last_ids=001jV000007FZpWQAW, acct_last_id=001jV000007FZpWQAW, last_list=account
+  fn: lookup_account{"varT_AccountId": "001jV000007FZpWQAW"}
+  reply: I found this Account: United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW  I can show its Contacts or its Opportunities.
+--- T4: its opportunities
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_account_id=001jV000007FZpWQAW, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_AccountId": "001jV000007FZpWQAW"}
+  reply: Opportunities of the Account United Oil ＆ Gas Corp. (10). They belong to the Account:  # Opportunity Stage Amount Close Date Account 1 United Oil Emergency Generators Closed Won 440,000.00 2026-06-24 United Oil ＆ Gas Corp. 2 United Oil Installations Closed Won
+--- T5: number 4
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unO7QAI, opp_pending=True, read_pending=True, active_sub=read
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unO7QAI"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Installations Closed Won 270,000.00 2026-06-30 United Oil ＆ Gas Corp.
+--- T6: Find Sean Forbes
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Sean Forbes, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Sean Forbes", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Sean Forbes Account: Edge Communications Title: CFO Email: sean@edge.com Phone: (512) 757-6000 Mobile: (512) 757-4561 Mailing address: 312 Constitution Place, Austin, TX 78767, USA

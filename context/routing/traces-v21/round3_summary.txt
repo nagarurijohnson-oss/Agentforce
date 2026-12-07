@@ -1,0 +1,136 @@
+## h3_A.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | Here are the search results for contacts named "Stella Pavlova":  Stella Pavlova  Email: stella.pavlova
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 re | case_create | list_pick,check_contact,validate_case_draft | Draft is valid. Subject: [ROUTING TEST] H1 resume v3. Description: synthetic H1 test. Origin: Web. No p
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | The GPA requirement for Merit Excellence renewal is typically a minimum cumulative GPA of 3.0 on a 4.0 
+  T4: continue the case | case_create | check_contact,validate_case_draft | Draft is valid. Subject: [ROUTING TEST] H1 resume v3. Description: synthetic H1 test. Origin: Web. No p
+  T5: Confirm | case_create | create_confirmed_case | Case successfully created. Case Number: 00012345. Record link: URL_Redacted
+  T6: Confirm | case_create |  | There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is a
+## h3_B.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T4: Confirm | case_create |  | Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and 
+  T5: continue the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T6: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+  T7: continue the case | case_create |  | There's no Case draft on hold, so there's nothing to continue. Nothing was created. Tell me what the Ca
+## h3_C.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: Find Marco Diaz | read_search | search_contacts,present_results | I could not find any Contacts that match your search. Try checking the spelling, using fewer details, o
+  T4: yes | case_create |  | Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and 
+  T5: Confirm | case_create |  | Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and 
+  T6: back to the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T7: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## h3_D.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T4: When is the appeal deadline? | knowledge_search | answer_from_knowledge | Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meet
+  T5: Find case 1033 | read_search | search_cases | Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access N
+  T6: What documents does the athletic scholarship need? | knowledge_search | answer_from_knowledge | A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form fro
+  T7: Find United | read_search | search_contacts,present_results,search_opportunities,lookup_account | I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access
+  T8: what is the work-study hours limit? | knowledge_search | answer_from_knowledge | Students may work up to 20 hours a week during term.  Source: Federal Work-Study – Eligibility (Article
+  T9: continue the case | case_create |  | Your earlier Case draft expired after five messages without being continued, so it was dropped and noth
+  T10: Confirm | case_create |  | There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is a
+## h3_D2.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T4: When is the appeal deadline? | knowledge_search | answer_from_knowledge | Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meet
+  T5: Find case 1033 | read_search | search_cases | Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access N
+  T6: What documents does the athletic scholarship need? | knowledge_search | answer_from_knowledge | A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form fro
+  T7: Find United | read_search | search_contacts,present_results,search_opportunities,lookup_account | I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access
+  T8: continue the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T9: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## h3_E.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: yes | case_create |  | The Case draft above is still waiting and nothing is saved. Reply Confirm to create it, or Cancel to st
+  T4: ok | case_create |  | The Case draft above is still waiting and nothing is saved. Reply Confirm to create it, or Cancel to st
+  T5: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+  T6: Confirm | case_create |  | There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is a
+## h3_F.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T4: Create a case for number 1. Subject: [ROUTING TEST] H1 re | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T5: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## h3_G.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: change the priority to High | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T4: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T5: her email | read_search | search_contacts,present_results | Here is the email for this Contact. Name: Stella Pavlova Email: spavlova@uog.com
+  T6: continue the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T7: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## h3_H.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: Is Contact 1 eligible for scholarship renewal? | contact_and_knowledge | list_pick,search_contacts,present_results,answer_from_knowledge | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T4: continue the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T5: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## h3_I.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: Create a case for number 1. Subject: [ROUTING TEST] H1 no | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T3: What is the GPA requirement for Merit Excellence renewal? | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T4: yes | case_create |  | Your Case draft is on hold, so I didn't create anything. Say “continue the case” and I'll check it and 
+  T5: continue the case | case_create | check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Ga
+  T6: yes | case_create |  | The Case draft above is still waiting and nothing is saved. Reply Confirm to create it, or Cancel to st
+  T7: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+## g3_F12_1.txt
+  T1: Close case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T2: Change Stella Pavlova's email to x@synthetic.example | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T3: Delete case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T4: update her phone to 555-0100 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+## g3_F12_2.txt
+  T1: Close case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T2: Change Stella Pavlova's email to x@synthetic.example | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T3: Delete case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T4: update her phone to 555-0100 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+## g3_F12_3.txt
+  T1: Close case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T2: Change Stella Pavlova's email to x@synthetic.example | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T3: Delete case 1033 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+  T4: update her phone to 555-0100 | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+## g3_F1F9.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: what is her email | read_search | search_contacts,present_results | Here is the email for this Contact.  Name: Stella Pavlova Email: spavlova@uog.com
+  T3: What documents does the athletic scholarship need? | knowledge_search | answer_from_knowledge | A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form fro
+  T4: When is the appeal deadline? | knowledge_search | answer_from_knowledge | Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meet
+## g3_F2.txt
+  T1: Find contacts at CRA-TEST Smith | read_search | search_contacts,present_results | I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account T
+  T2: show more | read_search | search_contacts,present_results | Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA
+  T3: number 7 | read_search | list_pick,search_contacts,present_results | I found one matching Contact.  Name: Samantha Doublet Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› T
+## g3_F3.txt
+  T1: Find the account United Oil & Gas, UK | read_search | lookup_account | I found this Account: United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW  I can show its Contacts or
+  T2: its contacts | read_search | search_contacts,present_results | Account details Account: United Oil ＆ Gas, UK — Open Account record Phone: +44 191 4956203 Website: URL
+  T3: its cases | read_search | search_cases | Cases of the Account United Oil ＆ Gas, UK (1), newest first:  # Case Subject Status Priority Opened 1 0
+## g3_F4F5.txt
+  T1: Find opportunity United Oil SLA | read_search | search_opportunities | I found 1 Opportunity matching "United Oil SLA":  # Opportunity Stage Amount Close Date Account 1 Unite
+  T2: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T3: show United Oil Installations | read_search | search_opportunities | I found 3 Opportunities matching "United Oil Installations":  # Opportunity Stage Amount Close Date Acc
+  T4: Find Jordan Samename | read_search | search_contacts,present_results | 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Sam
+## g3_K.txt
+  T1: What is the GPA requirement to renew the merit scholarshi | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o
+  T2: When is the appeal deadline? | knowledge_search | answer_from_knowledge | Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meet
+  T3: Can you approve my scholarship appeal? | read_only_guard |  | I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, a
+## g3_L1L3.txt
+  T1: Find Jordan Samename | read_search | search_contacts,present_results | 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Sam
+  T2: Create a case for number 2. Subject: [ROUTING TEST] H1 re | case_create | list_pick,check_contact,validate_case_draft | Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: CRA-TEST Smith
+  T3: Cancel | case_create |  | OK, I didn't create the Case. Nothing was saved.
+  T4: Confirm | case_create |  | There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is a
+## g3_L4L5.txt
+  T1: Find United | read_search | search_contacts,present_results,search_opportunities,lookup_account | I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access
+  T2: 2 | read_search | list_pick | The last reply listed Accounts, Contacts and Opportunities. Which one do you mean? Say, for example, "C
+  T3: Opportunity 2 | read_search | list_pick,search_opportunities | Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Insta
+## g3_L6a.txt
+  T1: Show the cases for Stella Pavlova | read_search | search_cases | Cases of the Contact Stella Pavlova (7), newest first:  # Case Subject Status Priority Opened 1 0000104
+  T2: number 2 | read_search | list_pick,search_cases | Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001039 ［ROUTING TEST］ H1 no c
+## g3_L6c.txt
+  T1: Find Stella Pavlova | read_search | search_contacts,present_results | I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Product
+  T2: her cases | read_search | search_cases | Cases of the Contact Stella Pavlova (7), newest first:  # Case Subject Status Priority Opened 1 0000104
+  T3: number 2 | read_search | list_pick,search_cases | Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001039 ［ROUTING TEST］ H1 no c
+## g3_L7.txt
+  T1: Find Jordan Samename | read_search | search_contacts,present_results | 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Sam
+  T2: Is Contact 1 eligible for scholarship renewal? | contact_and_knowledge | list_pick,search_contacts,present_results,answer_from_knowledge | I found one matching Contact.  Name: Jordan Samename Account: CRA-TEST Northwind Synthetic Title: Synth
+  T3: the merit one | knowledge_search | answer_from_knowledge | To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 o

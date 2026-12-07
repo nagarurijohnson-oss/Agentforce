@@ -1,0 +1,20 @@
+== y_GD_A (Contact_Read_Agent --use-live-actions) session 01a237e8-4f4b-7921-9c9e-2523c762c882
+--- T1: close case 00001033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T2: change the priority of case 1033 to High
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Oppor
+--- T3: find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T4: escalate number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_pick_number=1, read_pending=True, active_sub=read, in_cs_id=500jV00000QwuCXQAZ
+  fn: list_pick{"varT_Message": "escalate number 1", "varT_Number": "1", "varT_LastList": "case", "varT_CaseIds": "500jV00000QwuCXQAZ"}
+  fn: search_cases{"varT_CaseId": "500jV00000QwuCXQAZ"}
+  reply: Here is the Case with that Id:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02

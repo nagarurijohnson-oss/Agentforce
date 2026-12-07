@@ -1,0 +1,22 @@
+== f_RG_C (Contact_Read_Agent --use-live-actions) session 01a237d3-7da1-743d-bd77-ebf96508c6c7
+--- T1: Find Marco Diaz and tell me the merit renewal GPA
+  topic: contact_and_knowledge | path: Agent Router->contact_and_knowledge
+  sets: active_sub=contact_and_knowledge, search_pending=True, kb_pending=True, in_name=Marco Diaz, in_mode=new, last_list=contact
+  fn: search_contacts{"varT_Name": "Marco Diaz", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: answer_from_knowledge{"Input:question": "What is the merit renewal GPA?"}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: Account name, job title, email, phone, city, state or region, country.  Which one do you 
+--- T2: close case 00001033
+  topic: read_only_guard | path: Agent Router->read_only_guard
+  sets: active_sub=guard
+  reply: I can find and show Contacts, Accounts and Opportunities, answer scholarship policy questions, and create a Case for a Contact or an Account after you confirm it. I can't create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or crea
+--- T3: open a case for Avery Testfield about portal access
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_name=Avery Testfield, in_case_mode=new, in_case_subject=portal access, case_active=True
+  fn: check_contact{"varT_Name": "Avery Testfield"}
+  fn: present_case_contacts{}
+  reply: I found one matching Contact.  Name: Avery Testfield Account: CRA-TEST Northwind Synthetic Title: Synthetic Analyst Email: analyst1@synthetic.example Phone: +1 555 0210 Mobile: Not available Mailing address: Not available  To draft the Case I still need the De
+--- T4: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

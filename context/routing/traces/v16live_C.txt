@@ -1,0 +1,24 @@
+== v16live_C (api ) session 01a236ea-2e1b-7647-9497-a473317bad46
+--- T1: What opportunities does Edge Communications have?
+  topic: opportunity_search | path: Agent Router->opportunity_search
+  sets: in_opp_account_name=Edge Communications, opp_pending=True
+  fn: search_opportunities{"varT_AccountName": "Edge Communications"}
+  reply: Opportunities of the Account [Edge Communications](/lightning/r/Account/001jV000007FZpRQAW/view) (4). They belong to the Account:  | # | Opportunity | Stage | Amount | Close Date | Account | |---|---|---|---|---|---| | 1 | [Edge Emergency Generator](/lightning
+--- T2: Find contacts at CRA-TEST Smith
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  | #  | Name                                                  | Account                                 | Title                | Email                                | Phone 
+--- T3: show more
+  topic: contact_page | path: Agent Router->contact_page
+  sets: 
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  | # | Name | Account | Title | Email | Phone | Mobile | |---|------|---------|-------|-------|-------|--------| | 6 | [Marco Blankfield](/lightning/r/Contact/003jV00000GrntWQAR/view) | CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC
+--- T4: the one in London
+  topic: contact_search | path: Agent Router->contact_search
+  sets: search_pending=True, in_city=London, in_mode=narrow
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varT_City": "London", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I could not find any Contacts that match your search. Try checking the spelling, using fewer details, or searching by a different detail. You could also try searching by: job title, email, phone, state or region, country.

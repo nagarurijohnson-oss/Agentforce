@@ -1,0 +1,22 @@
+== k_CP_A (bundle --use-live-actions) session 01a23b77-d48e-716d-bb70-a5af6ad9f26b
+--- T1: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T2: Create a case for number 3. Subject: [ROUTING TEST] Pick check. Description: Synthetic test. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=3, in_case_pick_text=number 3, in_case_subject=[ROUTING TEST] Pick check., in_case_description=Synthetic test., in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 3", "varT_Number": "3", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: check_contact{"varT_ContactId": "003jV00000HCVpTQAX"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000HCVpTQAX", "varT_Subject": "[ROUTING TEST] Pick check.", "varT_Description": "Synthetic test.", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: None Subject: ［ROUTING TEST］ Pick check. Description: Synthetic test. Origin: Web Priority: Medium Status: New  Reply Confirm to create this Case, or Cancel to stop. Any o
+--- T3: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.
+--- T4: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=confirm, active_sub=case
+  reply: There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first.

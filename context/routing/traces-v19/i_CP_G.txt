@@ -1,0 +1,18 @@
+== i_CP_G (bundle --use-live-actions) session 01a23b57-5aa0-77a8-8e41-0bdbdec02d62
+--- T1: Find Jordan Samename
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Jordan Samename, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Jordan Samename", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: 3 Contacts have this name. Which one do you mean?  # Name Account Title Email Phone Mobile 1 Jordan Samename CRA-TEST Northwind Synthetic Synthetic Partner jordan.samename.a@synthetic.example +1 555 0111 Not available 2 Jordan Samename CRA-TEST Smith ｜ Jones ＆
+--- T2: Create a case for the last one. Subject: [ROUTING TEST] Account locked. Description: Synthetic test, her account and contact details look wrong. Origin: Email
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=last, in_case_pick_text=the last one, in_case_subject=[ROUTING TEST] Account locked, in_case_description=Synthetic test, her account and contact details look wrong., in_case_origin=Email, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "the last one", "varT_Number": "last", "varT_LastList": "contact", "varT_ContactIds": "003jV00000Grnt4QAB,003jV00000Grnt5QAB,003jV00000HCVpTQAX"}
+  fn: check_contact{"varT_ContactId": "003jV00000HCVpTQAX"}
+  fn: validate_case_draft{"varT_ContactId": "003jV00000HCVpTQAX", "varT_Subject": "[ROUTING TEST] Account locked", "varT_Description": "Synthetic test, her account and contact details look wrong.", "varT_Origin": "Email"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Jordan Samename Account: None Subject: ［ROUTING TEST］ Account locked Description: Synthetic test, her account and contact details look wrong. Origin: Email Priority: Medium Status: New  Reply Conf
+--- T3: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

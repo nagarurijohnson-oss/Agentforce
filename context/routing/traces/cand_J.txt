@@ -1,0 +1,50 @@
+== cand_J (bundle --use-live-actions) session 01a236ef-b6db-7353-84be-807256e2bf62
+--- T1: Find contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=CRA-TEST Smith, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=CRA-TEST Smith, acct_outcome=ONE, acct_one_id=001jV00000LVFxzQAH, acct_one_name=CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b›, acct_last_ids=001jV00000LVFxzQAH, acct_last_id=001jV00000LVFxzQAH, last_list=account
+  fn: lookup_account{"varT_AccountName": "CRA-TEST Smith"}
+  reply: I found this Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› – Account Id: 001jV00000LVFxzQAH  I can show its Contacts or its Opportunities.
+--- T2: only the engineers
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_job_title=engineer, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_JobTitle": "engineer", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 12 matching Contacts. Here are the first 5. Please add more details to narrow the search.  # Name Account Title Email Phone Mobile 1 Eng Mockup01 CRA-TEST Northwind Synthetic Synthetic Engineer eng1@synthetic.example +1 555 0411 Not available 2 Eng Moc
+--- T3: number 2
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_ContactId": "003jV00000GrntKQAR"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Eng Mockup02 Account: CRA-TEST Northwind Synthetic Title: Synthetic Engineer Email: eng2@synthetic.example Phone: +1 555 0412 Mobile: Not available Mailing address: Not available
+--- T4: her email
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_RequestedField": "email", "varT_ContactId": "003jV00000GrntKQAR"}
+  fn: present_results{}
+  reply: Here is the email for this Contact.  Name: Eng Mockup02 Email: eng2@synthetic.example
+--- T5: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T6: number 1
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unOEQAY, opp_pending=True, read_pending=True, active_sub=read, last_list=opp
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unOEQAY"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Emergency Generators Closed Won 440,000.00 2026-06-24 United Oil ＆ Gas Corp.
+--- T7: Opportunity 3
+  topic: topic_selector | path: (none)
+  sets: 
+  reply: There is no Opportunity 3 in the last list. Only one Opportunity was shown. Please clarify which Opportunity you want to see or provide more details. How can I assist you further?
+--- T8: the second one
+  topic: read_search | path: Agent Router->read_search
+  sets: in_opp_id=006jV000000unOEQAY, opp_pending=True, read_pending=True, active_sub=read
+  fn: search_opportunities{"varT_OpportunityId": "006jV000000unOEQAY"}
+  reply: Here is the Opportunity with that Id:  # Opportunity Stage Amount Close Date Account 1 United Oil Emergency Generators Closed Won 440,000.00 2026-06-24 United Oil ＆ Gas Corp.

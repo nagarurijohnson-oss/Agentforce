@@ -1,0 +1,28 @@
+== cand_M (bundle --use-live-actions) session 01a236f3-8d28-7795-9cc0-c93ed8c8c31c
+--- T1: Find contacts at CRA-TEST Smith
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_account_name=CRA-TEST Smith, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found 8 matching Contacts. Here are the first 5. Would you like to see the other 3?  # Name Account Title Email Phone Mobile 1 Eng Mockup09 CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Engineer eng9@synthetic.example +1 555 0419 Not available 2 Eng Mocku
+--- T2: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  fn: search_contacts{"varT_AccountName": "CRA-TEST Smith", "varB_ShowRemaining": true}
+  fn: present_results{}
+  reply: Here are the other 3 matching Contacts.  # Name Account Title Email Phone Mobile 6 Marco Blankfield CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Synthetic Auditor Not available Not available Not available 7 Samantha Doublet CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Syn
+--- T3: show more
+  topic: read_search | path: Agent Router->read_search
+  sets: page_pending=True, read_pending=True, active_sub=read
+  reply: There are no more results to show for the last search. Add more details, such as an Account, job title or location, and I'll search again.
+--- T4: is number 2 eligible for merit renewal?
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read
+  fn: search_contacts{"varT_ContactId": "003jV00000Grnt7QAB"}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Samantha Doublet Account: CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b› Title: Synthetic Buyer Email: sam.doublet@synthetic.example Phone: +1 555 0122 Mobile: Not available Mailing address: Not available
+--- T5: the one with the cheapest deal
+  topic: read_search | path: Agent Router->read_search
+  sets: active_sub=read, in_opp_contact_id=003jV00000Grnt7QAB, opp_pending=True, opp_offer_account_id=001jV00000LVFxzQAH, last_list=opp, opp_offer_shown=True
+  fn: search_opportunities{"varT_ContactId": "003jV00000Grnt7QAB"}
+  reply: No Opportunity is linked directly to the Contact Samantha Doublet. Opportunities belong to Accounts, and this Contact's Account is CRA-TEST Smith ｜ Jones ＆ Co ‹b›LLC‹/b›.  Do you want me to list that Account's Opportunities? They belong to the Account, not nec
