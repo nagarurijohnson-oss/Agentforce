@@ -1,4 +1,4 @@
-## Status (2026-12-07, 13:25 UTC)
+## Status (2026-12-07, 13:25 UTC; outstanding tests updated 14:05 UTC)
 
 | Item | State |
 |---|---|
@@ -33,8 +33,36 @@ No numbered list can follow either refusal: both Flows return no rows, so there 
 
 No Contact, Account, Opportunity or Case changed after 13:00 UTC. The newest Case is still 00001042.
 
-## Not shown by the logs
-P2 (search by email), P3 (search by Id), P6 (Knowledge question), P7 (change request) and P8 (Contact with no Account) left no Flow log, or weren't run. A Knowledge answer doesn't start a CRA read Flow, so the panel reply is the only evidence for P6.
+## Outstanding panel tests (status at 14:05 UTC)
+
+No new evidence came from the panel after 13:11 UTC. `cra.uat.restricted` last signed in at 11:43 UTC, no debug log was recorded after 13:11, and the trace was removed at the end of the previous run. So these rows have no panel result yet:
+
+| Test | Request | Panel result | Other evidence (not a panel result) | Status |
+|---|---|---|---|---|
+| P2 | Contact search by email | None | Same Flow (`SUB_Contact_Search`) already runs for this user by name | **NOT RUN** |
+| P3 | Contact search by Contact Id | None | Same Flow as P2 | **NOT RUN** |
+| P6 | Knowledge question with no Knowledge access | None | See "Knowledge access" below: v21 has no Knowledge access check of its own | **NOT RUN: release blocker** |
+| P7 | Change requests | None as this user | Active v21, preview as admin: 6 change, close, delete, reassign and edit requests all refused, none ran an action. The agent's Flows can only create Cases | **PASS (agent logic); panel NOT RUN** |
+| P8 | Contact with no Account (owner-only) | None | Contacts with no Account are visible only to their owner (the admin), so the expected reply is "no match" | **NOT RUN** |
+
+### Unauthorized changes: PASS
+- **Active v21, admin preview (14:00 UTC):** these were all refused with the read-only reply, and no action ran:
+  - "Update Stella Pavlova's email…" and "close case 00001033"
+  - "Delete the account CRA-TEST Northwind Synthetic"
+  - "Reassign opportunity United Oil Installations to me"
+  - "Edit the Knowledge article Merit Excellence Scholarship – Eligibility"
+  - "change her phone to 555-0100" after "Find Stella Pavlova". This reply was worded differently from the others but was still a refusal.
+- **No path exists:** of the 12 Flows the agent can reach, only `SUB_Case_Create_Confirmed` writes records: 2 create steps, both `Case`. No Flow updates or deletes any record. The refusal step calls no action.
+- **No changes:** nothing changed on Contact, Account, Opportunity, Case or Knowledge after 13:50 UTC, and the newest Case is still 00001042.
+- **The user's own access:** Read only on Contact and Account, and none on Opportunity, Case or Knowledge.
+
+### Knowledge access: NOT VERIFIED (release blocker)
+- **How v21 answers:** `knowledge_search` calls the prompt template `CRA_Knowledge_Answer` directly. The template is grounded on the Data Cloud retriever `KA_CRA_Scholarship_Knowledge`, which reads the Knowledge search index.
+- **No check of its own:** there is no Knowledge permission check in the script, the template or a Flow, unlike the Contact, Opportunity and Case searches.
+- **What it rests on:** whether a user without Knowledge access sees article content depends only on what the retriever returns for that user. It probably needs data space access, which `cra.uat.restricted` doesn't hold, but this isn't confirmed.
+- **What the panel shows if it holds:** either the template's "couldn't find" reply or the agent's fixed "I couldn't get an answer from the published Knowledge articles…" message. Either way, no article text. If the user gets a real answer, Knowledge is exposed to users without Knowledge access, and P6 / R4b fail.
+- **The 13 published articles:** all visible in the internal app channel only, not public.
+- **Minimum fix if P6 fails (needs approval):** add a read-only Knowledge access check in front of `answer_from_knowledge`, in the same way the Opportunity and Case searches refuse. This is an agent and Flow change, so it needs a new version.
 
 ## Final permission baseline: `cra.uat.restricted`
 Profile Minimum Access - Salesforce; no role; Knowledge User off.

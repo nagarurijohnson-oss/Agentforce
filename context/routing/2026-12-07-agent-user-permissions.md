@@ -26,10 +26,19 @@ Optional, by role: `DATA_Case_Read_Only`, `DATA_Case_Create`, `DATA_Knowledge_Re
 - Object permissions: Read on `GenAiPromptTemplate` only. No field permissions and no Apex class, Flow or setup access.
 - Licence: Einstein Prompt Templates (5,000 seats in MAX).
 
-## Why it does not widen data access
-Both templates take only text inputs (`searchResultJson`; `question` and `passages`) and have no data
-providers or record merge fields. They can only reword what the Flows already returned under the user's
-own object access, field access and sharing.
+## Data access through the templates (corrected 2026-12-07, 14:05 UTC)
+- **`CRA_Contact_Result_Presentation`** takes only text input (`searchResultJson`) and has no data provider. It can only reword what `SUB_Contact_Search` already returned under the user's own object access, field access and sharing.
+- **`CRA_Knowledge_Answer` reads data itself.** Its data provider is the Data Cloud retriever `KA_CRA_Scholarship_Knowledge`, which reads the Knowledge search index. v21 runs no Knowledge permission check before calling it. Whether a user without Knowledge access gets article text therefore depends on the retriever alone. This is not yet verified (test P6 / R4b, a release blocker).
+- An earlier version of this note said neither template had a data provider. That was wrong for `CRA_Knowledge_Answer`.
+
+## Licences (checked in MAX, 2026-12-07)
+- **User licence:** Salesforce. The test user's profile is Minimum Access - Salesforce.
+- **Einstein Prompt Templates permission set licence:** required by `EinsteinGPTPromptTemplateUser`; assign it first. 2 of 5,000 in use.
+- **Other permission sets:** the three CRA sets and the optional Case and Knowledge sets need no permission set licence.
+- **Knowledge User:** the optional Knowledge access also needs Knowledge User, which uses a Knowledge feature licence.
+
+## Admins
+- Admins need `APP_Contact_Read_Agent` too. Since the Flow access fix, the 7 CRA read Flows refuse anyone without it, System Administrators included. Both MAX admins hold it.
 
 ## Do not grant instead
 Prompt Template Manager (it lets the user edit templates), System Administrator, or extra object permissions.
