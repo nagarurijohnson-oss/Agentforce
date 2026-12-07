@@ -1,0 +1,11 @@
+2026-12-03T13:54:53Z | bcbcbefb | window-prep | scripts+runbook pushed 3f45707; PR8 description updated; no activation, no permission change
+2026-12-04T10:40:03Z | bcbcbefb | v20 pre-window validation | 21 previews on inactive v20 + 1 v16; Case 00001037; staged grants + restore PASS; v16 Active
+2026-12-04T11:23:33Z | bcbcbefb-fdee-41c4-a2c6-ea712e6c9458 | h1_fix | Agent Script H1 fix (draft hold, resume, expiry, bare-yes guard, router Knowledge store, change-request guard); 3 validate passes
+2026-12-04T11:23:33Z | bcbcbefb-fdee-41c4-a2c6-ea712e6c9458 | tests | 3 rounds live preview (16+21+23 sessions); round 3 all PASS; Cases 00001038-00001040 created (synthetic)
+2026-12-04T11:23:33Z | bcbcbefb-fdee-41c4-a2c6-ea712e6c9458 | publish | v21 published Inactive; v16 Active verified via BotVersion
+2026-12-04T11:23:33Z | bcbcbefb-fdee-41c4-a2c6-ea712e6c9458 | commit | 198557e pushed to feature/cra-routing-context (evidence + script)
+2026-12-07T10:59:39Z | bcbcbefb | flow-deploy | SUB_Case_Draft_Validate v5 (text only), deploy 0AfjV00000749FBSAY
+2026-12-07T10:59:39Z | bcbcbefb | push | adefa38 feature/cra-routing-context; PR #8 comment
+2026-12-07T11:21:40Z | bcbcbefb | docs | D07 L6a/L6b/L6c/R5/F2 expected values updated; D08 + runbook committed 16176d1; PR #8 title/body updated for v21 (open, not merged); v16 Active / v21 Inactive verified
+2026-12-07T12:55Z | bcbcbefb | diagnose | cra.uat.restricted panel search at ~12:41Z inside trace 7tfjV000001OC7VQAW produced 0 ApexLogs; admin v21 search produced 07LjV0000040UILUA2 (/support/functions -> FLOW_START_INTERVIEW SUB_Contact_Search)
+2026-12-07T12:55Z | bcbcbefb | validate-checkonly | 0AfjV0000074EbRSAU: 7 Flows override ON + throwaway CRA_FlowAccessProbeTest; agent user OK, no-grant refused, admin w/o APP refused (NoAccessException x7), admin with APP OK, Case tests 4/4; nothing deployed
