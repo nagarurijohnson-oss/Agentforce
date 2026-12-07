@@ -1,6 +1,8 @@
 # Contact_Read_Agent: permissions every agent user needs
 
-Status: required permission identified and checked in MAX. Lightning panel confirmation as `cra.uat.restricted` is **pending** (2026-12-07).
+Status: **confirmed in the Lightning panel** as `cra.uat.restricted` on 2026-12-07 (13:09–13:11 UTC), after the Flow access fix. Results: context/routing/2026-12-07-restricted-user-panel-results.md.
+
+Note: the panel failure itself was caused by Flow access (context/routing/2026-12-07-flow-access-fix.md). Prompt Template User was already assigned when the panel was confirmed, so it wasn't tested on its own. Keep it: the agent shows results through prompt templates.
 
 ## Why
 The agent shows every Contact search result and every Knowledge answer through a prompt template

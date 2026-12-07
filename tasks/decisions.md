@@ -54,3 +54,8 @@
 - Every agent user, System Administrators included, needs `APP_Contact_Read_Agent`.
 - SUB_Contact_Search stores its carriage-return constants as `&#13;`; never let a raw CR into that file.
 - Details: context/routing/2026-12-07-flow-access-fix.md.
+
+## 2026-12-07 — Restricted-user panel confirmed; agent user baseline
+- Confirmed in Lightning as `cra.uat.restricted`: Contact and Account found; Opportunity and Case return the NO_ACCESS refusal with no rows. No writes.
+- Baseline for every agent user: `APP_Contact_Read_Agent_Panel_Access`, `APP_Contact_Read_Agent`, `DATA_Contact_Read_Only`, `EinsteinGPTPromptTemplateUser` (with the Einstein Prompt Templates licence). Case and Knowledge permission sets only by role.
+- Details: context/routing/2026-12-07-restricted-user-panel-results.md.
