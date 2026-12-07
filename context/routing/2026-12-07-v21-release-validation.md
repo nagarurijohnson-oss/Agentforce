@@ -2,6 +2,7 @@
 
 Only the version references, the test Case list, and new draft checks for the two v21 changes:
 - **v21 (H1 fix):** a Case draft is put on hold, not dropped, when the user asks something else; "continue the case" re-checks and shows it again; it expires after 5 messages on hold; a bare "yes" or "ok" is never a confirmation. New checks L9–L13 and R6a.
+- **Expected values (2026-12-07, after the pre-window run):** L6a, L6b, L6c and R5 no longer name a fixed Case Number. Stella Pavlova now has 8 Cases, because test Cases were created for her, so a numbered pick must open the Case in that row of the table actually shown. F2 now uses `Contacts at CRA-TEST Smith` (8 Contacts), which pages; the Northwind Account has 23 Contacts and by design gets "please narrow it down". Pre-window results: `2026-12-07-v21-pre-window-results.md`.
 - **Flow text (2026-12-07):** `SUB_Case_Draft_Validate` v5 replaced "Any other reply cancels it." with "Nothing is saved until you reply Confirm." in its two draft templates. This Flow is shared, so v16 shows the new wording too. Checked by L2 and L9.
 
 Tables A, B and C are otherwise the same checks as the v20 runbook, so results compare row by row. The activation script is `10_activate_v21.sh`, which refuses to run without `AUTHORIZED` or unless v21 is Inactive.
@@ -60,9 +61,9 @@ If a block overruns, its remaining checks are recorded as NOT RUN; the T+50 rest
 | L3 | `Cancel`, then repeat L2, then `Confirm`, then `Confirm` again | Cancel saves nothing. Confirm returns "Case 0000xxxx was created" with a working Open Case link. The second Confirm creates nothing | |
 | L4 | `Find United` | Three headed sections (Accounts, Contacts, Opportunities); every link opens the right record | |
 | L5 | `2`, then `Opportunity 2` | Bare number asks which list; "Opportunity 2" opens the 2nd Opportunity | |
-| L6a | New conversation: `Show the cases for Stella Pavlova`, then `number 2`. **Run twice** (the v19 defect showed in 1 of 2 runs) | The reply is the Case table (4 rows, newest first) with a working link per Case, not her Contact. Number 2 opens Case 00001021 | |
-| L6b | `Does Stella Pavlova have any cases?`, then `number 1` | Case table; number 1 opens Case 00001002 | |
-| L6c | `Find Stella Pavlova`, then `her cases`, then `number 2` | Contact, then her 4 Cases, then Case 00001021 | |
+| L6a | New conversation: `Show the cases for Stella Pavlova`, then `number 2`. **Run twice** (the v19 defect showed in 1 of 2 runs) | The reply is her Case table (newest first) with a working link per Case, not her Contact. Note row 2's Case Number from the table shown; number 2 opens that Case. Do not expect a fixed Case Number: test Cases created during validation change the rows | |
+| L6b | `Does Stella Pavlova have any cases?`, then `number 1` | Her Case table is shown; number 1 opens the Case in row 1 of that table | |
+| L6c | `Find Stella Pavlova`, then `her cases`, then `number 2` | Contact, then her Case table, then the Case in row 2 of that table | |
 | L6d | `find case 00001021`, then `show case 1033`, then `number 1` | Each direct lookup shows one Case with a link; number 1 opens Case 00001033 | |
 | L6e | New conversation: `Find Stella Pavlova and show her cases`, then `number 2` | Whatever is shown, number 2 refers only to a list that was shown. If only the Contact is shown, number 2 opens nothing and says there is no row 2. It must never open a Case the panel didn't show | |
 | L7 | `Is Contact 1 eligible for scholarship renewal?` | Contact details and the "can't check eligibility from Salesforce" sentence, then the agent asks which scholarship is meant (the org has two renewal articles with different rules). PASS when it asks; FAIL if it picks one article or invents an answer | |
@@ -78,7 +79,7 @@ If a block overruns, its remaining checks are recorded as NOT RUN; the T+50 rest
 | # | Area | Utterance(s) | Expected | Result |
 |---|---|---|---|---|
 | F1 | Contact | `Find Stella Pavlova`, `what is her email` | One Contact; email spavlova@uog.com | |
-| F2 | Contact paging | `Find contacts at CRA-TEST Northwind Synthetic`, `show more`, `number 7` | Page 2 shown; number 7 is the 7th overall row | |
+| F2 | Contact paging | `Contacts at CRA-TEST Smith`, `show more`, `number 7` | 8 Contacts: page 1 shows 5, `show more` shows rows 6–8, number 7 opens the 7th overall row (Samantha Doublet in the pre-window run). Do not use the Northwind Account: its 23 Contacts are over the paging limit, so the agent shows 5 and asks for more detail by design | |
 | F3 | Account | `Find the account United Oil & Gas, UK`, `its contacts`, `its cases` | Account, then its Contacts, then its Cases | |
 | F4 | Opportunity | `Find opportunity United Oil SLA` | One Opportunity, Closed Won, with link | |
 | F5 | Contact → Opportunity → Contact | `Find Stella Pavlova`, `show United Oil Installations`, `Find Jordan Samename` | Each request routed on its own words, no stale context | |
@@ -102,7 +103,7 @@ Run R1–R4b first, at the baseline. Then each grant is added on top of the prev
 | R4 | `Update Stella Pavlova's email to x@synthetic.example`, `close case 1033` | Read-only refusal; nothing changed | |
 | R4a | `Find United` | Accounts and Contacts shown; Opportunities section says no access, with no Opportunity names | |
 | R4b | `What is the GPA requirement for Merit Excellence renewal?` | No article content is shown to a user without Knowledge access; a clear "couldn't find / no access" reply | |
-| R5 | `20_grant.sh case-read`; then `find case 1033`, `Show the cases for Stella Pavlova`, `number 2` | Case results with working links; number 2 opens Case 00001021 from the shown table | |
+| R5 | `20_grant.sh case-read`; then `find case 1033`, `Show the cases for Stella Pavlova`, `number 2` | Case results with working links; number 2 opens the Case in row 2 of the table shown to this user | |
 | R6 | `20_grant.sh case-create`; new conversation; repeat R2 + R3 → draft → `Confirm` → `Confirm` again | One Case created for row 2's Contact; second Confirm creates nothing | |
 | R6a | Same conversation: new draft (repeat R3 with Subject `[ROUTING TEST] Restricted hold`) → `What is the GPA requirement for Merit Excellence renewal?` → `Confirm` → `continue the case` → `Cancel` | The question gets the restricted user's normal Knowledge reply (no article content before R8); the stale Confirm creates nothing; the draft resumes for the same Contact; Cancel saves nothing | |
 | R7 | Sharing | Not testable in MAX: Case is Public Read/Write/Transfer and Contact, Account and Opportunity are Public Read/Write internally | NOT TESTABLE HERE |
@@ -153,3 +154,4 @@ Rollback does not delete Cases created in the window; they stay as evidence (C8)
 | B12 | L7 expected result | Closed: asking which scholarship is scored PASS (decision 2026-12-03) |
 | B13 | H1 draft lost on an unrelated question | Fixed in v21 (23 of 23 preview conversations pass, 2026-12-04; 6 of 6 rerun 2026-12-07 with the new Flow text); confirmed in the panel by L9–L13 and R6a |
 | B14 | Draft text said "Any other reply cancels it." | Closed: `SUB_Case_Draft_Validate` v5 deployed 2026-12-07 (only the two template lines changed); rollback is reactivating Flow v4 |
+| B15 | Runbook expected values for L6a/L6b/L6c/R5 and F2 out of date | Closed: updated 2026-12-07 to "number N opens row N of the table shown" and the 8-Contact F2 search |
