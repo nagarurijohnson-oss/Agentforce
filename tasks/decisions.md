@@ -48,3 +48,9 @@
 - Never fix this with Prompt Template Manager, System Administrator or extra object permissions.
 - Keep Lightning Experience User in `APP_Contact_Read_Agent` (added in the org on 2026-12-07, now in source).
 - Details: context/routing/2026-12-07-agent-user-permissions.md.
+
+## 2026-12-07 — CRA Flows require their per-Flow grant, approved by Nagaruri Johnson
+- The 7 CRA read Flows the agent calls have "restrict access to enabled profiles or permission sets" on; only `APP_Contact_Read_Agent` holders can run them. Never fix agent Flow access with Run Flows.
+- Every agent user, System Administrators included, needs `APP_Contact_Read_Agent`.
+- SUB_Contact_Search stores its carriage-return constants as `&#13;`; never let a raw CR into that file.
+- Details: context/routing/2026-12-07-flow-access-fix.md.

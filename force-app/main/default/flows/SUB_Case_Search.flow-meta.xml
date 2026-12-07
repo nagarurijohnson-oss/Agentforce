@@ -1248,6 +1248,7 @@
         <expression>IF({!varN_Total} &gt; 50, &quot;more than 50&quot;, TEXT({!varN_Total}))</expression>
     </formulas>
     <interviewLabel>SUB – Case Search {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>SUB – Case Search</label>
     <loops>
         <name>Loop_Rows</name>

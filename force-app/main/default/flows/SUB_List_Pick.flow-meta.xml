@@ -527,6 +527,7 @@
         <expression>MID({!forT_Ids}, ({!forN_Position} - 1) * 19 + 1, 18)</expression>
     </formulas>
     <interviewLabel>SUB – List Pick {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>SUB – List Pick</label>
     <processType>AutoLaunchedFlow</processType>
     <runInMode>SystemModeWithSharing</runInMode>

@@ -253,6 +253,7 @@
         <expression>&quot;|&quot; &amp; TEXT({!Loop_Through_Readable_Fields.Field}) &amp; &quot;|&quot;</expression>
     </formulas>
     <interviewLabel>SUB – Case Read Access Check {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>SUB – Case Read Access Check</label>
     <loops>
         <name>Loop_Through_Assignments</name>
