@@ -39,4 +39,8 @@
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>APP – Contact Read Agent</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LightningExperienceUser</name>
+    </userPermissions>
 </PermissionSet>

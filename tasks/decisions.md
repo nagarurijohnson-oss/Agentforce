@@ -42,3 +42,9 @@
 - Both draft templates end "Reply Confirm to create this Case, or Cancel to stop. Nothing is saved until you reply Confirm." Never say "Any other reply cancels it" (false since v21's draft hold).
 - The Flow is shared by v16 and v21, so its text must be true for both; v21 explains the hold itself in its own replies.
 - Only the two template lines changed (Flow v5); v4 is the rollback.
+
+## 2026-12-07 — Agent users need Prompt Template User
+- Contact results and Knowledge answers are shown through prompt templates, so every Contact_Read_Agent user needs Prompt Template User (`EinsteinGPTPromptTemplateUser`) with the Einstein Prompt Templates licence. It grants Execute Prompt Templates only.
+- Never fix this with Prompt Template Manager, System Administrator or extra object permissions.
+- Keep Lightning Experience User in `APP_Contact_Read_Agent` (added in the org on 2026-12-07, now in source).
+- Details: context/routing/2026-12-07-agent-user-permissions.md.
