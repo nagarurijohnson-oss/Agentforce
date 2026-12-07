@@ -65,3 +65,10 @@
 - Retriever returns only Online article versions for admin (Draft 000001008 and archived versions are indexed but were never returned in 4 tests).
 - Proposed fix: route answer_from_knowledge through flow SUB_Knowledge_Answer (Knowledge__kav Read check, fail closed, restricted access via APP_Contact_Read_Agent) in a new agent version. Draft in context/routing/proposals/knowledge-gate/; check-only validated 0AfjV0000074EzfSAE. Needs approval.
 - Rollback to v16 is verified compatible with the deployed read Flows but does not close the Knowledge gap.
+
+## 2026-12-07 — Knowledge security correction design (prepared, not deployed)
+- A Knowledge object Read check alone is NOT sufficient: with Read, cra.uat.restricted sees 11 of 13 Online articles (Campus_Services hidden by default category visibility), and the retriever index holds Draft and Archived chunks.
+- Knowledge answers must go through SUB_Knowledge_Answer only: Read + Allow View Knowledge gate, Online versions fetched with sharing (platform applies category visibility), CRA_Knowledge_Answer_Gated drops passages outside that set, deterministic reply check, fail closed.
+- Keep CRA_Knowledge_Answer unchanged while v16/v21 may be active; v22 must have no direct Knowledge template target.
+- Native pattern kept (Flow + Prompt Template + retriever); no Apex beyond the security test class.
+- Deploy in two steps (template before Flow). v22 publish and activation each need separate approval. Preparation approved in session 2026-12-07; deployment not approved.
