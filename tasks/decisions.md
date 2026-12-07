@@ -72,3 +72,9 @@
 - Keep CRA_Knowledge_Answer unchanged while v16/v21 may be active; v22 must have no direct Knowledge template target.
 - Native pattern kept (Flow + Prompt Template + retriever); no Apex beyond the security test class.
 - Deploy in two steps (template before Flow). v22 publish and activation each need separate approval. Preparation approved in session 2026-12-07; deployment not approved.
+
+## 2026-12-07 — Website fallback (decided by Nagaruri Johnson)
+- A user without Knowledge access (NO_ACCESS) is refused and never gets a website answer.
+- v22 is one inactive version: the Knowledge gate plus the website fallback.
+- This round is draft and validate only: no org change; retriever not created.
+- Source on branch feature/cra-website-fallback, draft PR into feature/cra-routing-context; PR #8 unchanged.

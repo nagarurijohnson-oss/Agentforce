@@ -1,0 +1,51 @@
+{
+  "_comment": "DRAFT, not sent. Field names mirror the GET shape of the working KA_CRA_Scholarship_Knowledge retriever; confirm against the Data 360 Connect API Retrievers reference (POST /ssot/machine-learning/retrievers, review first via /actions/review) or build the same definition in Einstein Studio. Never use sfdc_ai__WebRetrievalAction (open web).",
+  "label": "Corvallen_Website_Retriever",
+  "description": "Public Corvallen University web pages only (Corvallen_Web_Index, sitemap stream). Used only by CRA_Website_Answer through SUB_Website_Answer.",
+  "dataSourceType": "SearchIndex",
+  "queryType": "ProCode",
+  "dataSpace": "default",
+  "configuration": {
+    "label": "Corvallen_Website_Retriever",
+    "searchIndexConfiguration": {
+      "name": "Corvallen_Web_Index",
+      "id": "18ljV000006gc8RQAQ"
+    },
+    "semanticSearchType": "Hybrid",
+    "retrievalMode": "Basic",
+    "numberOfResults": 8,
+    "isCitationEnabled": true,
+    "citationConfiguration": {
+      "type": "Default",
+      "mappedLabelField": {
+        "relatedDmo": "Corvallen_Website_Content__dlm",
+        "relatedDmoField": "Title__c"
+      }
+    },
+    "retrieverQueryTemplateDefinition": {
+      "queryTemplateVersionNumber": "V3PARAM",
+      "queryTemplate": "SELECT\n    \"v\".\"hybrid_score__c\" AS \"Score\",\n    \"c\".\"Chunk__c\" AS \"Chunk\",\n    \"c\".\"SourceRecordId__c\" AS \"SourceRecordId\",\n    \"c\".\"RecordId__c\" AS \"RecordId\",\n    \"p\".\"Title__c\" AS \"Title\",\n    \"p\".\"URL__c\" AS \"URL\"\nFROM\n    hybrid_search(\n        TABLE(\"Corvallen_Web_Index_index__dlm\"),\n            :\"_SEARCH_STRING\",\n            :\"_PREFILTER_EXPRESSION\",\n            30\n    ) AS \"v\"\n        INNER JOIN \"Corvallen_Web_Index_chunk__dlm\" AS \"c\" ON \"c\".\"RecordId__c\" = \"v\".\"RecordId__c\"\n        INNER JOIN \"Corvallen_Website_Content__dlm\" AS \"p\" ON \"c\".\"SourceRecordId__c\" = \"p\".\"ExternalSourceId__c\"\nORDER BY \"Score\" DESC\n    LIMIT {!$_NUM_OF_RESULTS}",
+      "queryTemplatePlaceholders": [
+        {
+          "placeholderName": ":\"_PREFILTER_EXPRESSION\"",
+          "placeholderType": "NamedParameter",
+          "placeholderDataType": "Text",
+          "placeholderValue": "URL__c LIKE 'https://nagarurijohnson-oss.github.io/corvallen-university-site/%'"
+        },
+        {
+          "placeholderName": ":\"_SEARCH_STRING\"",
+          "placeholderType": "NamedParameter",
+          "placeholderDataType": "Text"
+        }
+      ]
+    },
+    "outputFields": [
+      "Score",
+      "Chunk",
+      "Title",
+      "URL",
+      "SourceRecordId"
+    ],
+    "isActive": true
+  }
+}
