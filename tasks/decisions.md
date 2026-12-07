@@ -59,3 +59,9 @@
 - Confirmed in Lightning as `cra.uat.restricted`: Contact and Account found; Opportunity and Case return the NO_ACCESS refusal with no rows. No writes.
 - Baseline for every agent user: `APP_Contact_Read_Agent_Panel_Access`, `APP_Contact_Read_Agent`, `DATA_Contact_Read_Only`, `EinsteinGPTPromptTemplateUser` (with the Einstein Prompt Templates licence). Case and Knowledge permission sets only by role.
 - Details: context/routing/2026-12-07-restricted-user-panel-results.md.
+
+## 2026-12-07 — Knowledge answers need an access gate (proposed, not deployed)
+- Finding: v16 and v21 call CRA_Knowledge_Answer directly; its Einstein retriever reads Knowledge from Data Cloud and the agent checks no Knowledge permission first. Do NOT assume the retriever enforces Knowledge permissions.
+- Retriever returns only Online article versions for admin (Draft 000001008 and archived versions are indexed but were never returned in 4 tests).
+- Proposed fix: route answer_from_knowledge through flow SUB_Knowledge_Answer (Knowledge__kav Read check, fail closed, restricted access via APP_Contact_Read_Agent) in a new agent version. Draft in context/routing/proposals/knowledge-gate/; check-only validated 0AfjV0000074EzfSAE. Needs approval.
+- Rollback to v16 is verified compatible with the deployed read Flows but does not close the Knowledge gap.
