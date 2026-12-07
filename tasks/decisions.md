@@ -37,3 +37,8 @@
 - A draft is cleared only by explicit Cancel, a create step, expiry (fifth message on hold) or a new Case request.
 - A bare yes/ok is never a Case confirmation; only "Confirm" or words that clearly say to create the Case.
 - Knowledge questions are stored by the router before hand-over so the answer always comes from the articles.
+
+## 2026-12-07 — Draft text in SUB_Case_Draft_Validate, approved by Nagaruri Johnson
+- Both draft templates end "Reply Confirm to create this Case, or Cancel to stop. Nothing is saved until you reply Confirm." Never say "Any other reply cancels it" (false since v21's draft hold).
+- The Flow is shared by v16 and v21, so its text must be true for both; v21 explains the hold itself in its own replies.
+- Only the two template lines changed (Flow v5); v4 is the rollback.

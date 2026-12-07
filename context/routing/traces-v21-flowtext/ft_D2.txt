@@ -1,0 +1,56 @@
+== ft_D2 (b --use-live-actions) session 01a25024-9807-74fa-a551-8261f07e5945
+--- T1: Find Stella Pavlova
+  topic: read_search | path: Agent Router->read_search
+  sets: search_pending=True, in_name=Stella Pavlova, in_mode=new, read_pending=True, active_sub=read, last_list=contact
+  fn: search_contacts{"varT_Name": "Stella Pavlova", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  reply: I found one matching Contact.  Name: Stella Pavlova Account: United Oil ＆ Gas Corp. Title: SVP, Production Email: spavlova@uog.com Phone: (212) 842-5500 Mobile: (212) 842-5501 Mailing address: 1303 Avenue of the Americas , New York, NY 10019, USA
+--- T2: Create a case for number 1. Subject: [ROUTING TEST] FT no create. Description: synthetic draft text test. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=number 1, in_case_subject=[ROUTING TEST] FT no create, in_case_description=synthetic draft text test, in_case_origin=Web, in_case_for=contact, case_active=True
+  fn: list_pick{"varT_Message": "number 1", "varT_Number": "1", "varT_LastList": "contact", "varT_ContactIds": "003jV0000086HOGQA2"}
+  fn: check_contact{"varT_ContactId": "003jV0000086HOGQA2"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HOGQA2", "varT_Subject": "[ROUTING TEST] FT no create", "varT_Description": "synthetic draft text test", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ FT no create Description: synthetic draft text test Origin: Web Priority: Medium Status: New  Reply Confirm to create this Ca
+--- T3: What is the GPA requirement for Merit Excellence renewal?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: case_window=True, kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "What is the GPA requirement for Merit Excellence renewal?"}
+  reply: To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits in the academic year. Renewal is reviewed automatically in June, and no application is required.  Source: Merit Exc
+--- T4: When is the appeal deadline?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "When is the appeal deadline?"}
+  reply: Submit an appeal within 30 days of the decision using form SA-1. The scholarship appeals committee meets monthly and replies in writing after its meeting.  Source: Scholarship Appeal Process (Article 000001010)
+--- T5: Find case 1033
+  topic: read_search | path: Agent Router->read_search
+  sets: in_cs_number=1033, read_pending=True, active_sub=read, last_list=case
+  fn: search_cases{"varT_CaseNumber": "1033"}
+  reply: Here is Case 00001033:  # Case Subject Status Priority Opened 1 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+--- T6: What documents does the athletic scholarship need?
+  topic: knowledge_search | path: Agent Router->knowledge_search
+  sets: kb_pending=True, active_sub=knowledge
+  fn: answer_from_knowledge{"Input:question": "What documents does the athletic scholarship need?"}
+  reply: A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form from a licensed physician are required documents for the Athletic Scholarship.  Source: Athletic Scholarship – Required Documents (Article 000001011)
+--- T7: Find United
+  topic: read_search | path: Agent Router->read_search
+  sets: in_amb_term=United, amb_pending=True, read_pending=True, active_sub=read, search_pending=True, amb_term=United, amb_attempted=True, amb_opp_due=True, acct_due=True, acct_q_name=United, last_list=contact, amb_opp_reply=I found 10 Opportunities matching "United":
+
+| # | Opportuni, acct_outcome=MANY, acct_msg=Several Accounts you can access match "United":
+
+1. [United , acct_last_ids=001jV000007FZpWQAW,001jV000007FZpaQAG,001jV000007FZpZQAW, last_list=mixed
+  fn: search_contacts{"varT_Name": "United", "varB_IncludeAccountDetails": true}
+  fn: present_results{}
+  fn: search_opportunities{"varT_OpportunityName": "United"}
+  fn: lookup_account{"varT_AccountName": "United"}
+  reply: I searched Accounts, Contacts and Opportunities for "United".  Accounts Several Accounts you can access match "United":  United Oil ＆ Gas Corp. – Account Id: 001jV000007FZpWQAW United Oil ＆ Gas, Singapore – Account Id: 001jV000007FZpaQAG United Oil ＆ Gas, UK –
+--- T8: continue the case
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, case_decision=resume, case_active=True
+  fn: check_contact{"varT_ContactId": "003jV0000086HOGQA2"}
+  fn: validate_case_draft{"varT_ContactId": "003jV0000086HOGQA2", "varT_Subject": "[ROUTING TEST] FT no create", "varT_Description": "synthetic draft text test", "varT_Origin": "Web"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: Stella Pavlova Account: United Oil ＆ Gas Corp. Subject: ［ROUTING TEST］ FT no create Description: synthetic draft text test Origin: Web Priority: Medium Status: New  Reply Confirm to create this Ca
+--- T9: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.

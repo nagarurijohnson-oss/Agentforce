@@ -1,0 +1,21 @@
+== ft_E (b --use-live-actions) session 01a25024-9653-787b-8aa1-6eb35ebc6281
+--- T1: Find the account United Oil & Gas, UK
+  topic: read_search | path: Agent Router->read_search
+  sets: in_acct_name=United Oil & Gas, UK, acct_pending=True, read_pending=True, active_sub=read, acct_attempted=True, acct_due=True, acct_q_name=United Oil & Gas, UK, acct_outcome=ONE, acct_one_id=001jV000007FZpZQAW, acct_one_name=United Oil ＆ Gas, UK, acct_last_ids=001jV000007FZpZQAW, acct_last_id=001jV000007FZpZQAW, acct_list_ready=True, last_list=account
+  fn: lookup_account{"varT_AccountName": "United Oil & Gas, UK"}
+  reply: I found this Account: United Oil ＆ Gas, UK – Account Id: 001jV000007FZpZQAW  I can show its Contacts or its Opportunities.
+--- T2: Create a case for Account 1. Subject: [ROUTING TEST] FT account draft. Description: synthetic draft text test. Origin: Web
+  topic: case_create | path: Agent Router->case_create
+  sets: active_sub=case, in_case_mode=new, in_case_pick=1, in_case_pick_text=Account 1, in_case_subject=[ROUTING TEST] FT account draft, in_case_description=synthetic draft text test, in_case_origin=Web, in_case_for=account, in_case_account_id=001jV000007FZpZQAW, case_active=True
+  fn: list_pick{"varT_Message": "Account 1", "varT_Number": "1", "varT_LastList": "account", "varT_AccountIds": "001jV000007FZpZQAW"}
+  fn: lookup_case_account{"varT_AccountId": "001jV000007FZpZQAW"}
+  fn: validate_case_draft{"varT_Subject": "[ROUTING TEST] FT account draft", "varT_Description": "synthetic draft text test", "varT_Origin": "Web", "varT_AccountId": "001jV000007FZpZQAW"}
+  reply: Here is the Case I will create. Nothing is saved yet.  Contact: None (a Case for the Account only) Account: United Oil ＆ Gas, UK Subject: ［ROUTING TEST］ FT account draft Description: synthetic draft text test Origin: Web Priority: Medium Status: New  Reply Con
+--- T3: Cancel
+  topic: case_create | path: Agent Router->case_create
+  sets: case_window=True, case_decision=cancel, active_sub=case
+  reply: OK, I didn't create the Case. Nothing was saved.
+--- T4: Confirm
+  topic: case_create | path: Agent Router->case_create
+  sets: case_decision=confirm, active_sub=case
+  reply: There's no Case draft waiting for confirmation, so I didn't create anything. Tell me what the Case is about and I'll show you a new draft first.
