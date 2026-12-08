@@ -177,7 +177,7 @@
             <label>Answer Citing One Public Page</label>
         </rules>
     </decisions>
-    <description>Website fallback for Contact_Read_Agent (proposal, not deployed). Called only by SUB_University_Answer after SUB_Knowledge_Answer returned NO_MATCH or NO_ARTICLES. Runs CRA_Website_Answer, grounded only on public Corvallen University pages, and shows the reply only if it is the fixed no-match reply or an answer that ends with exactly one Source line citing one allowed public page URL, with no other link, no Knowledge record link and no article number. Any fault, empty or unverifiable reply fails closed. Read-only: reads and writes no record.</description>
+    <description>Website fallback for Contact_Read_Agent (proposal, not deployed). Called only by SUB_University_Answer after SUB_Knowledge_Answer returned NO_MATCH. Runs CRA_Website_Answer, grounded only on public Corvallen University pages, and shows the reply only if it is the fixed no-match reply or an answer that ends with exactly one Source line citing one allowed public page URL, with no other link, no Knowledge record link and no article number. Any fault, empty or unverifiable reply fails closed. Read-only: reads and writes no record.</description>
     <formulas>
         <name>forB_CitationAllowed</name>
         <dataType>Boolean</dataType>

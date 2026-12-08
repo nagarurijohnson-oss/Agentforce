@@ -199,6 +199,22 @@
         </assignmentItems>
     </assignments>
     <assignments>
+        <name>Set_Restricted</name>
+        <label>Set Restricted</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_Outcome</assignToReference>
+            <operator>Assign</operator>
+            <value><stringValue>RESTRICTED</stringValue></value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Answer</assignToReference>
+            <operator>Assign</operator>
+            <value><elementReference>varT_Reply</elementReference></value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>Set_Unverified</name>
         <label>Set Unverified</label>
         <locationX>0</locationX>
@@ -263,6 +279,19 @@
                 <targetReference>Set_Failed</targetReference>
             </connector>
             <label>Empty Reply</label>
+        </rules>
+        <rules>
+            <name>Restricted_Reply</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_IsRestrictedReply</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><booleanValue>true</booleanValue></rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Restricted</targetReference>
+            </connector>
+            <label>Top Article Not Readable</label>
         </rules>
         <rules>
             <name>Fixed_Reply</name>
@@ -350,7 +379,7 @@
             <label>Permission Sets Found</label>
         </rules>
     </decisions>
-    <description>Knowledge gate for Contact_Read_Agent (proposal, not deployed). The only route to Knowledge answers: (1) the running user must hold Read on Knowledge__kav and Allow View Knowledge through a permission set or profile; (2) the Online article versions the user can read are fetched with sharing, so data category visibility and object access are applied by the platform, and Draft and Archived versions are never in the list; (3) CRA_Knowledge_Answer_Gated receives only that list and drops every other retriever passage before the model sees it; (4) the reply is shown only if it is a fixed reply, a clarification, or an answer citing exactly one allowed article by number and link. Any fault, empty reply or unverifiable reply fails closed. Read-only: no record is created, changed or deleted. v2 (website fallback proposal): the two fixed replies return NO_MATCH instead of ANSWERED, so SUB_University_Answer can fall back to public Corvallen web pages; the reply text is unchanged.</description>
+    <description>Knowledge gate for Contact_Read_Agent (proposal, not deployed). The only route to Knowledge answers: (1) the running user must hold Read on Knowledge__kav and Allow View Knowledge through a permission set or profile; (2) the Online article versions the user can read are fetched with sharing, so data category visibility and object access are applied by the platform, and Draft and Archived versions are never in the list; (3) CRA_Knowledge_Answer_Gated receives only that list and drops every other retriever passage before the model sees it; (4) the reply is shown only if it is a fixed reply, a clarification, or an answer citing exactly one allowed article by number and link. Any fault, empty reply or unverifiable reply fails closed. Read-only: no record is created, changed or deleted. v2 (website fallback proposal): the two fixed replies return NO_MATCH instead of ANSWERED, so SUB_University_Answer can fall back to public Corvallen web pages; the reply text is unchanged. v3 (hidden-topic block): the gated template refuses when its top search result is an article the user cannot read; that reply returns RESTRICTED, which never falls back.</description>
     <environments>Default</environments>
     <formulas>
         <name>forB_CitationAllowed</name>
@@ -369,6 +398,12 @@
         <dataType>Boolean</dataType>
         <description>One of the two fixed template replies (unrelated question, no matching article).</description>
         <expression>OR({!varT_Reply} = "I can only answer scholarship questions from published Knowledge articles, and none covers that.", {!varT_Reply} = "No published Knowledge article covers that.")</expression>
+    </formulas>
+    <formulas>
+        <name>forB_IsRestrictedReply</name>
+        <dataType>Boolean</dataType>
+        <description>The fixed template reply when the top search result is a published article the user cannot read (hidden topic: no website fallback).</description>
+        <expression>{!varT_Reply} = "No published Knowledge article you can read covers that."</expression>
     </formulas>
     <formulas>
         <name>forN_CitationCount</name>
@@ -632,7 +667,7 @@
     <variables>
         <name>varT_Outcome</name>
         <dataType>String</dataType>
-        <description>ANSWERED, NO_MATCH (one of the two fixed replies: no relevant article the user can read), NO_ACCESS, NO_ARTICLES, UNVERIFIED or ERROR.</description>
+        <description>ANSWERED, NO_MATCH (one of the two fixed replies: no relevant article the user can read), RESTRICTED (the top search result is an article the user cannot read), NO_ACCESS, NO_ARTICLES, UNVERIFIED or ERROR.</description>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>true</isOutput>

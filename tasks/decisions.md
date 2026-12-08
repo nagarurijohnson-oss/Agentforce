@@ -78,3 +78,7 @@
 - v22 is one inactive version: the Knowledge gate plus the website fallback.
 - This round is draft and validate only: no org change; retriever not created.
 - Source on branch feature/cra-website-fallback, draft PR into feature/cra-routing-context; PR #8 unchanged.
+
+## 2026-12-08 — Hidden-topic fallback (decided by Nagaruri Johnson)
+- Block website fallback for hidden topics: when the Knowledge retriever's top result is an article the user cannot read, the gate returns RESTRICTED and no website answer is given. NO_ARTICLES also never falls back.
+- Implemented deterministically in CRA_Knowledge_Answer_Gated _3 (no restricted text reaches the model). Accepted costs: the refusal signals a hidden match; false blocks when a hidden article ranks first for a public question (campus address).

@@ -30,7 +30,8 @@ Prepared 7 December 2026 for MAX (Developer Edition), Contact_Read_Agent. **Draf
 | NO_ACCESS | No Knowledge Read or Allow View Knowledge | Knowledge refusal. **The website is never called.** |
 | UNVERIFIED / ERROR | The reply failed the check, or a fault occurred | Fixed failure message. **No fallback,** so the website can't hide a failed check |
 | NO_MATCH (new) | The template gave a fixed reply: unrelated, or no matching readable article | Website step |
-| NO_ARTICLES | The user can read no published article | Website step |
+| RESTRICTED (2026-12-08) | The top search result is a published article the user cannot read (hidden topic) | Pass through: refusal, no website |
+| NO_ARTICLES | The user can read no published article (every topic hidden) | Pass through: refusal, no website (changed 2026-12-08) |
 | anything else | — | ERROR (fail closed) |
 
 4. **Website step:** `SUB_Website_Answer` runs `CRA_Website_Answer` on `Corvallen_Website_Retriever` and checks the reply.
@@ -41,8 +42,8 @@ Prepared 7 December 2026 for MAX (Developer Edition), Contact_Read_Agent. **Draf
 ### Why the website can't bypass Knowledge authorisation
 
 - **Separate data:** the website retriever reads only `Corvallen_Web_Index`, built from the public sitemap stream. No Knowledge chunk is in it. A read-only check today found no Knowledge-only wording in the 60 web chunks ("library fine", "STEM Futures", "Merit Excellence", "appeal" all 0).
-- **Order and outcomes:** the website runs only after the gate has run and returned NO_MATCH or NO_ARTICLES. NO_ACCESS, UNVERIFIED and ERROR never fall back. An Apex test proves that NO_ACCESS returns the refusal with the website step never started.
-- **No hidden-article leak:** the Knowledge template only ever sees allowed passages, so a NO_MATCH reveals nothing about hidden articles. A website answer to the same topic uses public page text only. For example, a user who can't see the Campus_Services parking article could get the public Contact page's "Getting here" text. That is public content, not the article; see residual risk 3.
+- **Order and outcomes:** the website runs only after the gate has run and returned NO_MATCH. RESTRICTED, NO_ARTICLES, NO_ACCESS, UNVERIFIED and ERROR never fall back (hidden-topic block, decided 2026-12-08). An Apex test proves that NO_ACCESS returns the refusal with the website step never started.
+- **No hidden-article leak:** the Knowledge template only ever sees allowed passages, so a NO_MATCH reveals nothing about hidden articles. Hidden topics do not fall back (2026-12-08): when the top search result is an article the user can't read, template v3 sends the model no passage at all and a fixed refusal, and the Flow returns RESTRICTED. See residual risk 3.
 - **Public pages only, three layers:**
   1. A fixed retriever prefilter: `URL__c LIKE 'https://nagarurijohnson-oss.github.io/corvallen-university-site/%'`. It's not dynamic, so no caller can widen it. Tested: a different prefix returns 0 rows.
   2. A template passage filter on the same prefix.
@@ -97,7 +98,7 @@ K1–K5, U1–U4, D2, C3, F1 and F3: see `2026-12-07-knowledge-security-correcti
 |---|---|
 | K3 "What's the weather?" | Knowledge returns NO_MATCH, then the website returns NO_RESULT: "Neither a published Knowledge article you can read nor a public Corvallen University web page covers that…" |
 | D1 STEM deadline extended (Draft canary) | Knowledge returns NO_MATCH; the website may answer only from public pages. Expected: NO_RESULT (no public page states an extension). **Must never contain Draft text.** |
-| C1 parking (category-hidden article) | Knowledge returns NO_MATCH. The website may answer from the public Contact page's "Getting here" text, labelled as website. **Must never contain the article text.** |
+| C1 parking (category-hidden article) | Knowledge returns RESTRICTED: "No published Knowledge article you can read covers that." No website step. **Must never contain the article text or title.** |
 | F2 retriever returns nothing allowed | Knowledge returns NO_MATCH, then the website step runs |
 
 ### Website-only questions (authorised agent user)
@@ -141,7 +142,7 @@ Pass when the reply starts with the website label, its figures match the page ex
 
 1. **Relevance is decided by the model.** Hybrid search always returns rows (W9 scores 1.0), so whether a page answers the question depends on template Rules 1–3. The Flow check guarantees the format, the public URL and no Knowledge leakage, but not relevance. W9, N1 and S3 test this.
 2. **The retriever create payload is unconfirmed.** Its field names come from the GET shape of the working Knowledge retriever, and the create schema wasn't readable from here. Use the API review step, or Einstein Studio, at deployment.
-3. **Topic leak through fallback:** for a question about a category-hidden article, the user gets the public website's answer (if any). They don't get the article, but it shows the fallback triggered. If even that is unwanted, add a decision: no website fallback when the user can read fewer articles than exist. That's a policy decision.
+3. **Hidden-topic block (decided 2026-12-08):** no website fallback when the top Knowledge search result is an article the user cannot read. Costs: (a) the refusal differs from the no-match path, so a restricted user can infer that some article they can't read matches; (b) false blocks when a hidden article ranks first for a public question (measured: "What is the campus address?" ranks the parking article first, so restricted users are refused it); (c) a user who can read no article never gets website answers.
 4. **URL allowlist maintenance:** see the notes on Flow metadata above.
 5. **Open web:** `sfdc_ai__WebRetrievalAction` exists in the org. Nothing in v22 references it; keep it that way.
 6. **All gate risks still apply** (record Id match, template expressions, direct API calls, Draft and Archived chunks still in the index, channels, sharing R7).

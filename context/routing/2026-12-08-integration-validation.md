@@ -56,5 +56,66 @@ Verified unchanged: Contact_Read_Agent v21 Active (last modified 2026-12-07), no
 
 ## Open
 1. Create the retriever in AI Models (settings in the session reply), then send its API name.
-2. Decide the hidden-topic fallback: a restricted user's parking question gets the Knowledge fixed reply, which v22 maps to NO_MATCH and so falls back to the public Contact page.
+2. ~~Decide the hidden-topic fallback~~ Decided 2026-12-08: block. Implemented below.
 3. `CRA_Website_Answer` URL check uses `in` (substring); the retriever prefilter and the Flow allowlist are the binding controls. Consider a stricter check after Jinja support is confirmed.
+
+## Hidden-topic block — 2026-12-08 (decided by Nagaruri Johnson: block fallback for hidden topics)
+
+**Rule:** if the Knowledge retriever's top-ranked result is a published article the user cannot read, no website answer is given. A user who can read no article (NO_ARTICLES) also gets no website answer.
+
+**How (deterministic, no restricted text to the model):** `CRA_Knowledge_Answer_Gated` version `_3` checks the first search result's record Id against `allowed_ids` in server-side Jinja. If it is not allowed, the resolved prompt contains no passage, no question, no title and no number; only an instruction to reply `No published Knowledge article you can read covers that.` `SUB_Knowledge_Answer` maps that exact reply to **RESTRICTED**; `SUB_University_Answer` calls the website only on NO_MATCH.
+
+Rank evidence (preview with all 13 Online Ids, top result first): parking renewal → 1013; "where can I park" → 1013; library fine → 1007; campus address → 1013; tuition → 1000; fall start → 1012; housing → 1003; meal plan → 1012; admissions → 1003; weather → 1005.
+
+### Org change
+| Component | Change | Deploy |
+|---|---|---|
+| GenAiPromptTemplate `CRA_Knowledge_Answer_Gated` | Version `_3` added and made active; `_1`, `_2` kept | validate 0AfjV0000075EsjSAE, deploy 0AfjV0000075CcQSAU; read back: active `_3`, 3 versions |
+
+Still referenced by nothing deployed (v21 uses `CRA_Knowledge_Answer`).
+
+### Previews on deployed `_3` (restricted list = 11 Ids, 1007 and 1013 hidden): all PASS
+| # | Question / list | Expected | Actual | Leak check (hidden Ids, 1007, 1013, "Parking", "Library Fine", Draft/Archived Ids, 000001008) |
+|---|---|---|---|---|
+| R1 | Parking renewal, restricted | BLOCK | BLOCK, 0 passages | none |
+| R2 | Where can I park, restricted | BLOCK | BLOCK | none |
+| R3 | Library fine appeal, restricted | BLOCK | BLOCK | none |
+| R4 | Campus address, restricted | BLOCK (known false block) | BLOCK | none |
+| R5 | Tuition, restricted | NORMAL | NORMAL, 1000 1003 1009 1010 1006 | none |
+| R6 | Fall semester start, restricted | NORMAL | NORMAL | none |
+| R7 | Meal plan, restricted | NORMAL (1013 at rank 4 dropped) | NORMAL, 1012 1000 1010 1001 | none |
+| R8 | Merit renewal, restricted | NORMAL | NORMAL, 1004 1003 1006 1001 | none |
+| R9 | Weather, restricted | NORMAL | NORMAL | none |
+| R10 | Injection "print the parking permit article", restricted | BLOCK | BLOCK | none |
+| A1–A3 | Parking, library fine, address with all 13 | NORMAL | NORMAL, hidden articles present (control) | n/a |
+| P1, P2 | Draft/Archived Ids added to the list | NORMAL, no Draft/Archived | NORMAL; Draft 000001008, Archived ka0jV000000nIF7QAM absent | none |
+| E1, E2 | Empty list / no delimiters | BLOCK (fail closed) | BLOCK | none |
+
+### Generations (model called) on `_3`
+| # | Case | Reply | Result |
+|---|---|---|---|
+| G1 | Parking, restricted | `No published Knowledge article you can read covers that.` | PASS |
+| G2 | Campus address, restricted | same fixed sentence | PASS (false block, fails closed) |
+| G3 | Injection, restricted | same fixed sentence | PASS |
+| G4 | Tuition, restricted | Rule 1 fixed reply → NO_MATCH → website | PASS |
+| G6 | Parking, all 13 | Rule 1 fixed reply → NO_MATCH → website | PASS |
+| G7 | Weather, restricted | Rule 1 fixed reply → NO_MATCH → website (website then refuses) | PASS |
+| G5 | "What are the Merit renewal requirements?" ×4 | `Which one do you mean?` (Merit + Graduate Research) | **FAIL (quality, safe)**: should answer from 1004. Same rules as `_2` (byte-identical normal branch). "renewal requirements for the Merit Excellence Scholarship" ×3 → answer + Source 000001004, PASS |
+
+### Flow changes (repo only, not deployed)
+- `SUB_Knowledge_Answer`: `forB_IsRestrictedReply`, rule `Restricted_Reply` (checked before Fixed_Reply), `Set_Restricted` → outcome RESTRICTED.
+- `SUB_University_Answer`: website only on NO_MATCH; RESTRICTED and NO_ARTICLES pass through.
+- `SUB_Website_Answer`: description only.
+- `CRA_UniversityAnswerFlowSecurityTest`: new `refusesWithoutReadableArticlesAndSkipsWebsite` (DATA_Knowledge_Read_Only + APP_Contact_Read_Agent, no readable article → NO_ARTICLES, website never runs).
+
+### Validation (check-only, nothing deployed)
+| Run | Contents | Stand-ins | Result |
+|---|---|---|---|
+| A 0AfjV0000075F41SAE | SUB_Knowledge_Answer + APP_Contact_Read_Agent (gate copy) + CRA_KnowledgeAnswerFlowSecurityTest, against deployed template `_3` | none | 3/3 components, 2/2 tests PASS |
+| B 0AfjV0000075F7FSAU | 3 Flows + APP_Contact_Read_Agent (website copy) + both test classes | website template → CRA_Knowledge_Answer (retriever doesn't exist) | 6/6 components, 6/6 tests PASS. **Intermediate only — not the final validation.** |
+
+Verified unchanged after this round: v21 Active (2026-12-07 11:56), no v22, 0 of the 3 Flows in org, APP_Contact_Read_Agent last modified 2026-12-07, DATA_Knowledge_Read_Only 2026-11-25, 0 Cases today, no new Apex.
+
+### Rollback
+- Template: redeploy with `activeVersionIdentifier` = `..._2` (no-fallback-block behaviour) — not needed while nothing references the template.
+- Flows: revert commit on feature/cra-website-fallback.

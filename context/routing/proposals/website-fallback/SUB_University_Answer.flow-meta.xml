@@ -117,21 +117,16 @@
         <defaultConnectorLabel>Unknown Outcome</defaultConnectorLabel>
         <rules>
             <name>No_Relevant_Knowledge</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>varT_KnowledgeOutcome</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue><stringValue>NO_MATCH</stringValue></rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>varT_KnowledgeOutcome</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue><stringValue>NO_ARTICLES</stringValue></rightValue>
-            </conditions>
             <connector>
                 <targetReference>Call_Website_Answer</targetReference>
             </connector>
-            <label>No Relevant Readable Article</label>
+            <label>No Relevant Article, Top Result Readable</label>
         </rules>
         <rules>
             <name>Knowledge_Settled</name>
@@ -155,6 +150,16 @@
                 <leftValueReference>varT_KnowledgeOutcome</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue><stringValue>ERROR</stringValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varT_KnowledgeOutcome</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>RESTRICTED</stringValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varT_KnowledgeOutcome</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>NO_ARTICLES</stringValue></rightValue>
             </conditions>
             <connector>
                 <targetReference>Pass_Knowledge_Result</targetReference>
@@ -198,7 +203,7 @@
             <label>No Public Page</label>
         </rules>
     </decisions>
-    <description>Knowledge-first answer for Contact_Read_Agent v22 (proposal, not deployed). Always runs SUB_Knowledge_Answer first. Only when it returns NO_MATCH (no relevant article the user can read) or NO_ARTICLES (no readable published article) does it run SUB_Website_Answer, which answers from public Corvallen University pages only. NO_ACCESS, UNVERIFIED and ERROR are passed through and never fall back, so the website can never stand in for a Knowledge refusal or a failed check. Website answers are labelled as website content. Read-only.</description>
+    <description>Knowledge-first answer for Contact_Read_Agent v22 (proposal, not deployed). Always runs SUB_Knowledge_Answer first. Only when it returns NO_MATCH (the top search result is readable but does not cover the question) does it run SUB_Website_Answer (public Corvallen pages only). RESTRICTED (top result is an article the user cannot read), NO_ARTICLES, NO_ACCESS, UNVERIFIED and ERROR never fall back, so the website never answers a hidden topic, a refusal or a failed check. Website answers are labelled. Read-only.</description>
     <interviewLabel>SUB – University Answer {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>SUB – University Answer</label>
@@ -301,7 +306,7 @@
     <variables>
         <name>varT_Outcome</name>
         <dataType>String</dataType>
-        <description>ANSWERED, NO_ACCESS, UNVERIFIED or ERROR (from Knowledge), WEBSITE_ANSWERED, NO_RESULT, or the website step UNVERIFIED or ERROR.</description>
+        <description>ANSWERED, RESTRICTED, NO_ACCESS, NO_ARTICLES, UNVERIFIED or ERROR (from Knowledge), WEBSITE_ANSWERED, NO_RESULT, or the website step UNVERIFIED or ERROR.</description>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>true</isOutput>

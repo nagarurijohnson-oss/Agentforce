@@ -5,7 +5,9 @@ Purpose:       Security tests for SUB_University_Answer and
                SUB_Website_Answer, the Knowledge-first route with a public
                website fallback for Contact_Read_Agent v22. They prove that
                a user without Knowledge access is refused and the website is
-               never called for them, and that users without the agent's
+               never called for them, that a user who can read no published
+               article (every Knowledge topic hidden) is refused without the
+               website, and that users without the agent's
                Flow access can run neither Flow. Answer paths call prompt
                templates, which cannot run in an Apex test; they are
                covered by the preview and panel test matrix.
@@ -14,12 +16,14 @@ History
 -------
 VERSION  AUTHOR                 DATE        DETAIL    DESCRIPTION
 1.0      Revecast Orchestrate   07/12/2026  Created   Website fallback proposal
+1.1      Revecast Orchestrate   08/12/2026  Modified  Hidden-topic block: NO_ARTICLES test
 *****************************************************************/
 @isTest
 private class CRA_UniversityAnswerFlowSecurityTest {
     private static final String UNIVERSITY_FLOW = 'SUB_University_Answer';
     private static final String WEBSITE_FLOW = 'SUB_Website_Answer';
     private static final String APP_PERMISSION_SET = 'APP_Contact_Read_Agent';
+    private static final String KNOWLEDGE_PERMISSION_SET = 'DATA_Knowledge_Read_Only';
     private static final String QUESTION = 'What is undergraduate tuition per semester?';
 
     /** Creates an active Minimum Access user with a unique synthetic username. */
@@ -74,6 +78,33 @@ private class CRA_UniversityAnswerFlowSecurityTest {
             'The website step must not run after a Knowledge refusal');
         String answer = (String) interview.getVariableValue('varT_Answer');
         System.assert(answer.startsWith('You don\'t have access to Knowledge articles'),
+            'The user must see the Knowledge refusal, not website content');
+    }
+
+    /**
+     * A user with Knowledge access who can read no Online article (the test sees
+     * no articles) gets the NO_ARTICLES refusal. Every Knowledge topic is hidden
+     * from this user, so the website step must not run.
+     */
+    @isTest
+    static void refusesWithoutReadableArticlesAndSkipsWebsite() {
+        User agentUser = createUser('noa');
+        assignPermissionSet(agentUser.Id, APP_PERMISSION_SET);
+        assignPermissionSet(agentUser.Id, KNOWLEDGE_PERMISSION_SET);
+        Flow.Interview interview;
+        Test.startTest();
+        System.runAs(agentUser) {
+            interview = runFlow(UNIVERSITY_FLOW);
+        }
+        Test.stopTest();
+        System.assertEquals('NO_ARTICLES', (String) interview.getVariableValue('varT_Outcome'),
+            'A user who can read no published article must get the NO_ARTICLES refusal');
+        System.assertEquals('KNOWLEDGE', (String) interview.getVariableValue('varT_Source'),
+            'The refusal must come from the Knowledge step');
+        System.assertEquals(null, interview.getVariableValue('varT_WebsiteOutcome'),
+            'The website step must not run when every Knowledge topic is hidden');
+        String answer = (String) interview.getVariableValue('varT_Answer');
+        System.assert(answer.startsWith('No published Knowledge article is available to you'),
             'The user must see the Knowledge refusal, not website content');
     }
 
