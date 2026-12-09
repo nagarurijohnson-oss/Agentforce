@@ -88,3 +88,8 @@
 - F1 fixed by a reply rule keyed on SUB_University_Answer's WEBSITE_ANSWERED outcome (kb_outcome), not by changing the Flow text. Verified 9/9 in preview.
 - F2 in v23 still routed 2/5 Contact + university requests to read_search. A routing rule alone is not enough: the "person's name" rule and new_contact_search must also exclude combined requests (v24 draft, 8/8 in preview, not published).
 - Details: context/routing/2026-12-09-v23-candidate-results.md.
+
+## 2026-12-09 — v24 candidate (F2 routing correction)
+- v24 published Inactive (0X9jV000001EEP7SAO), approved by Nagaruri Johnson; v21 Active unchanged. Change vs v23: one routing sentence + one `new_contact_search` description clause; no action, target or gate change.
+- Preview with live Flows: F1 21/21 website-answer sessions labelled, 0/12 Knowledge-answer sessions labelled; F2 22/22 both intents; repeated routing 10/10; regression all PASS; 0 records created or modified.
+- Activation still blocked on the restricted-user Lightning panel tests. Details: context/routing/2026-12-09-v24-candidate-results.md.

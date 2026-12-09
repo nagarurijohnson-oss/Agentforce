@@ -1,0 +1,6 @@
+SESSION 01a25c05-300e-73be-ba41-9cdcf6d71ff4
+=== TURN 1 USER: Has the STEM Futures Scholarship application deadline been extended?
+Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"Has the STEM Futures Scholarship application deadline been extended?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.\",\"varT_Source\":\"NONE\",\"varT_Outcome\":\"NO_RESULT\",\"__tool_idx__\":\"fe6c05fd\",\"__supports_result_display__\":false}","error":null}
+DONE

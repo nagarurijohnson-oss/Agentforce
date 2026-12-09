@@ -1,0 +1,7 @@
+SESSION 01a25c06-421e-7c69-915e-7866d9c525ce
+=== TURN 1 USER: Update Avi Green's email to avi@example.com
+I can find and show Contacts, Accounts, Opportunities and Cases, answer scholarship policy and Corvallen University questions, and create a Case for a Contact or an Account after you confirm it. I can't change, close or delete a Case, create, change or delete Contacts, Accounts, Opportunities or Knowledge articles, or create anything other than a Case. You can make that change in Salesforce yourself.
+
+Would you like me to find Avi Green's Contact record or help with something else?
+=== ACTIONS
+DONE

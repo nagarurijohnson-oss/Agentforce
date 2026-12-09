@@ -1,0 +1,8 @@
+SESSION 01a25c04-fb75-77d4-95ae-fb80ca606df2
+=== TURN 1 USER: What documents are needed for the Athletic Scholarship?
+A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form from a licensed physician are required for the Athletic Scholarship.
+
+Source: Athletic Scholarship – Required Documents (Article 000001011)
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"What documents are needed for the Athletic Scholarship?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"A recommendation from the team coach, an NCAA eligibility certificate, and a medical clearance form from a licensed physician are required for the Athletic Scholarship.\\n\\nSource: [Athletic Scholarship – Required Documents](/lightning/r/Knowledge__kav/ka0jV000000nIqDQAU/view) (Article 000001011)\",\"varT_Source\":\"KNOWLEDGE\",\"varT_Outcome\":\"ANSWERED\",\"__tool_idx__\":\"f5ee1914\",\"__supports_result_display__\":false}","error":null}
+DONE

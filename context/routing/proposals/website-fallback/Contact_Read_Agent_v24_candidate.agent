@@ -1,4 +1,4 @@
-# v24 (2026-12-09, DRAFT, not published): F2 follow-up. A first and last name plus a scholarship or Corvallen University
+# v24 (2026-12-09, candidate, published Inactive): F2 follow-up. A first and last name plus a scholarship or Corvallen University
 # question is never a plain Contact search (new_contact_search excludes it, as it already excludes Case and Opportunity requests).
 # v23 (2026-12-09, candidate): two prompt fixes on v22, no Flow, template or permission change.
 # F1: when SUB_University_Answer returns WEBSITE_ANSWERED (stored in kb_outcome), the reply must keep the Flow's first line
