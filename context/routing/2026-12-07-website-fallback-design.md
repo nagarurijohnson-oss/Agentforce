@@ -34,7 +34,7 @@ Prepared 7 December 2026 for MAX (Developer Edition), Contact_Read_Agent. **Draf
 | NO_ARTICLES | The user can read no published article (every topic hidden) | Pass through: refusal, no website (changed 2026-12-08) |
 | anything else | — | ERROR (fail closed) |
 
-4. **Website step:** `SUB_Website_Answer` runs `CRA_Website_Answer` on `Corvallen_Website_Retriever` and checks the reply.
+4. **Website step:** `SUB_Website_Answer` runs `CRA_Website_Answer` on the Corvallen Website Retriever (`Corvallen_Web_Index_Retriever_1Cx_VbR6ed57bd3`) and checks the reply.
    - WEBSITE_ANSWERED: the reply is shown as "No published Knowledge article covers that. From the public Corvallen University website:" followed by the answer and its `Source: [Page title](URL)` line.
    - NO_RESULT: "Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it."
    - The website step's UNVERIFIED or ERROR: a fixed website failure message.
@@ -54,8 +54,8 @@ Prepared 7 December 2026 for MAX (Developer Edition), Contact_Read_Agent. **Draf
 
 | File | Change | State |
 |---|---|---|
-| `retriever/Corvallen_Website_Retriever.query.sql` and `.create.draft.json` | New retriever on `Corvallen_Web_Index`, modelled on the working Knowledge retriever (ProCode, hybrid, V3PARAM placeholders). Outputs: Score, Chunk, Title, URL, SourceRecordId. 8 results. | Draft. Query tested in Data Cloud SQL with placeholders substituted. **Not created.** |
-| `CRA_Website_Answer.genAiPromptTemplate-meta.xml` | New template. Public-page passages only; judges relevance itself (search always returns rows); one fixed no-match sentence; ≤120 words; exact figures; one `Source: [Title](URL)` line copied from the passage; never mentions Knowledge or records. | Check-only validated with a stand-in retriever. The `__RETRIEVER_API_NAME__` token must be replaced with the generated name after the retriever is created. |
+| `retriever/Corvallen_Website_Retriever.query.sql` and `.create.draft.json` | Original drafts (outputs Score, Chunk, Title, URL, SourceRecordId). **Superseded (2026-12-09):** the retriever was built in Einstein Studio as "Corvallen Website Retriever", API name `Corvallen_Web_Index_Retriever_1Cx_VbR6ed57bd3`, active configuration `Corvallen_Website_Retriever_1Cy_VbR9a4d41b6` (version 7). Source Corvallen Web Index, hybrid, 5 results, citations on; fixed prefilter `URL__c LIKE 'https://nagarurijohnson-oss.github.io/corvallen-university-site/%'`; result fields `Passage`, `Page_Title`, `Source_URL`. | Live, verified 2026-12-09 with the Data 360 retriever tools and 3 playground queries |
+| `CRA_Website_Answer.genAiPromptTemplate-meta.xml` | New template. Public-page passages only; judges relevance itself (search always returns rows); one fixed no-match sentence; ≤120 words; exact figures; one `Source: [Title](URL)` line copied from the passage; never mentions Knowledge or records. | Bound to the live retriever and its field names `Source_URL`, `Page_Title`, `Passage` (2026-12-09, previously `URL`, `Title`, `Chunk`, which this retriever does not return). Check-only validated against the real retriever. **Not deployed; not previewed.** |
 | `SUB_Knowledge_Answer.flow-meta.xml` | The gate Flow, plus one change: the two fixed replies return **NO_MATCH** instead of ANSWERED (reply text unchanged). | Check-only validated (template stand-in) |
 | `SUB_Website_Answer.flow-meta.xml` | New. Calls the template and shows the reply only if it is the no-match sentence, or ends with exactly one Source line whose URL is in the allowlist, with exactly one `http`, no `/lightning/`, no `Knowledge__kav`, no `(Article ` and no clarification list. Otherwise UNVERIFIED; fault or empty reply gives ERROR. System mode with sharing; reads and writes no record. | Check-only validated (template stand-in). The check logic was also simulated on 13 replies: 13/13 correct |
 | `SUB_University_Answer.flow-meta.xml` | New. The Knowledge-first routing above. Website answers are labelled. | Check-only validated |
@@ -79,10 +79,30 @@ Prepared 7 December 2026 for MAX (Developer Edition), Contact_Read_Agent. **Draf
 | Website reply check (offline simulation of the Flow formulas) | 13/13: good answer, no-match, empty, missing source, two sources, foreign URL, prefix trick, extra link, Knowledge link, article number, trailing text, unknown page, Home page |
 | Org afterwards | No new Flow, class, template or retriever. v21 Active, v20 and earlier Inactive |
 
+## Validation 2026-12-09 (real retriever, no stand-ins; nothing saved)
+
+The template is bound to the live retriever and its real result fields. The Flows, the permission set and the test classes are unchanged from the previous commit, so the Knowledge authorisation, category visibility, published-only filtering, citation check and fail-closed paths are as before.
+
+| Run | Contents | Result |
+|---|---|---|
+| 0AfjV00000785WLSAY (dry run) | `CRA_Website_Answer` as committed | Succeeded, 1/1 |
+| 0AfjV00000785mTSAQ (validate) | v22 `SUB_Knowledge_Answer` + gate permission set + `CRA_KnowledgeAnswerFlowSecurityTest` | **Succeeded, 3/3, 2/2 tests** (real `CRA_Knowledge_Answer_Gated`) |
+| 0AfjV00000785XxSAI (validate) | Full v22 set: template, 3 Flows, website permission set, 2 test classes | Failed 6/7: `SUB_Website_Answer` "invalid reference to Generate_Website_Answer.promptResponse". A Flow can't reference a template deployed in the same run. Tests not run |
+| `sf agent validate authoring-bundle` | v22 script (corrected header) | Success, no version created |
+
+Check-only does not read the template's Jinja field keys, so the field-name fix is proven only by a template preview after deployment.
+
+**Dependency sequence for the remaining validation:**
+1. Deploy `CRA_Website_Answer` alone (nothing deployed references it). Preview W1–W9 as admin.
+2. Check-only validate the 3 Flows, the website `APP_Contact_Read_Agent` and both test classes with RunSpecifiedTests (5 tests). `SUB_Website_Answer` needs step 1; `SUB_University_Answer` needs `SUB_Website_Answer` and `SUB_Knowledge_Answer` in the same run or in the org; the permission set needs all 3 Flows.
+3. Deploy that set (permission change).
+4. Validate the v22 script, publish v22 **inactive**, run the matrix and the restricted-user panel tests.
+5. Activation is a separate decision.
+
 ## Deployment order (each step needs approval; none done)
 
-1. Create `Corvallen_Website_Retriever`: review it via the Connect API's `/actions/review`, then create it, or build the same definition in Einstein Studio. The prefilter must be fixed, not dynamic. Record the generated API name.
-2. Replace `__RETRIEVER_API_NAME__` in `CRA_Website_Answer` and deploy it, plus `CRA_Knowledge_Answer_Gated` (gate step 1).
+1. ~~Create the website retriever.~~ Done in Einstein Studio: `Corvallen_Web_Index_Retriever_1Cx_VbR6ed57bd3`, fixed prefilter (verified 2026-12-09).
+2. Deploy `CRA_Website_Answer` (already bound to that retriever), plus `CRA_Knowledge_Answer_Gated` (gate step 1).
 3. Preview both templates as admin: the gate's passage filter (gate step 2), and website answers W1–W9 below.
 4. Validate, then deploy the 3 Flows, `APP_Contact_Read_Agent` (3 Flow access entries; **permission change**) and both test classes, with RunSpecifiedTests.
 5. Publish v22 **inactive**. Run the test matrix in preview and the panel.

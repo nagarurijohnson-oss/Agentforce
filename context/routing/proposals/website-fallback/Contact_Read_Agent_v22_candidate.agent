@@ -1,9 +1,10 @@
 # v22 (2026-12-07, proposal, website fallback): Knowledge first, then public website. Both Knowledge answer actions
 # (knowledge_search and contact_and_knowledge) call flow://SUB_University_Answer. It always runs flow://SUB_Knowledge_Answer
 # first (Knowledge Read + Allow View Knowledge, only the Online articles the user can read, reply check). Only when that
-# finds no relevant readable article (NO_MATCH or NO_ARTICLES) does it run flow://SUB_Website_Answer, grounded only on
-# public Corvallen University pages and cited as Source: [Page title](URL). A user without Knowledge access is refused
-# and never gets a website answer. No route calls a template directly for Knowledge or the website. Routing scope now
+# returns NO_MATCH (the user is authorised and no readable article is relevant) does it run flow://SUB_Website_Answer,
+# grounded only on public Corvallen University pages, relevance-checked by the template and cited as
+# Source: [Page title](URL) from the 9-page allowlist. NO_ACCESS, NO_ARTICLES, RESTRICTED, UNVERIFIED and ERROR never fall
+# back to the website (hidden-topic block, 2026-12-08); a user without Knowledge access is refused and gets no website answer. No route calls a template directly for Knowledge or the website. Routing scope now
 # also covers public Corvallen University questions (admissions, tuition, calendar, housing, programmes, services).
 # Contact, Account, Opportunity and Case steps are unchanged from v21.
 # v22 (2026-12-07, proposal): Knowledge security. Both Knowledge answer actions (knowledge_search and
