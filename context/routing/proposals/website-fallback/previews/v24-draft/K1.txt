@@ -1,0 +1,8 @@
+SESSION 01a25bf8-f1e3-70b8-b00b-6aa3fd5d0b9b
+=== TURN 1 USER: What are the renewal requirements for the Merit Excellence Scholarship?
+To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits during the academic year. Renewal is reviewed automatically in June, and no application is required.
+
+Source: Merit Excellence Scholarship – Renewal Requirements (Article 000001004)
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"What are the renewal requirements for the Merit Excellence Scholarship?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"To renew the Merit Excellence Scholarship each year, recipients must maintain a cumulative GPA of 3.3 or higher and complete at least 24 credits during the academic year. Renewal is reviewed automatically in June, and no application is required.\\n\\nSource: [Merit Excellence Scholarship – Renewal Requirements](/lightning/r/Knowledge__kav/ka0jV000000nIDXQA2/view) (Article 000001004)\",\"varT_Source\":\"KNOWLEDGE\",\"varT_Outcome\":\"ANSWERED\",\"__tool_idx__\":\"118645cf\",\"__supports_result_display__\":false}","error":null}
+DONE

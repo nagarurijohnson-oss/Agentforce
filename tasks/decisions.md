@@ -82,3 +82,9 @@
 ## 2026-12-08 — Hidden-topic fallback (decided by Nagaruri Johnson)
 - Block website fallback for hidden topics: when the Knowledge retriever's top result is an article the user cannot read, the gate returns RESTRICTED and no website answer is given. NO_ARTICLES also never falls back.
 - Implemented deterministically in CRA_Knowledge_Answer_Gated _3 (no restricted text reaches the model). Accepted costs: the refusal signals a hidden match; false blocks when a hidden article ranks first for a public question (campus address).
+
+## 2026-12-09 — v23 candidate (F1 label, F2 combined routing)
+- v23 published Inactive (0X9jV000001EEKHSA4); v21 Active unchanged. Script-only change; Flows, templates, retriever and permissions unchanged.
+- F1 fixed by a reply rule keyed on SUB_University_Answer's WEBSITE_ANSWERED outcome (kb_outcome), not by changing the Flow text. Verified 9/9 in preview.
+- F2 in v23 still routed 2/5 Contact + university requests to read_search. A routing rule alone is not enough: the "person's name" rule and new_contact_search must also exclude combined requests (v24 draft, 8/8 in preview, not published).
+- Details: context/routing/2026-12-09-v23-candidate-results.md.
