@@ -93,3 +93,9 @@
 - v24 published Inactive (0X9jV000001EEP7SAO), approved by Nagaruri Johnson; v21 Active unchanged. Change vs v23: one routing sentence + one `new_contact_search` description clause; no action, target or gate change.
 - Preview with live Flows: F1 21/21 website-answer sessions labelled, 0/12 Knowledge-answer sessions labelled; F2 22/22 both intents; repeated routing 10/10; regression all PASS; 0 records created or modified.
 - Activation still blocked on the restricted-user Lightning panel tests. Details: context/routing/2026-12-09-v24-candidate-results.md.
+
+## 2026-12-09 — v24 supervised Lightning window (prepared, not started)
+- Runbook context/routing/2026-12-09-v24-lightning-window-runbook.md; scripts context/routing/window-v24/ (rollback target v21, not v16; `--version` always explicit; never `sf agent deactivate`).
+- cra.uat.restricted has no Knowledge__kav Read, so every Knowledge, website and hidden-topic question in Phase A must end in NO_ACCESS with no website answer. Website fallback, citations and Campus_Services blocking can only be tested in Phase B, a temporary DATA_Knowledge_Read_Only + Knowledge User grant that needs its own approval and is removed by 30_restore.sh.
+- Verified 2026-12-09 18:41 UTC by query: the user matches the 2026-12-07 baseline; Allow View Knowledge comes from the Minimum Access profile (since 2026-09-29) and does not open Knowledge without Read; Case-create Flows are not granted to APP_Contact_Read_Agent.
+- Window start, Phase B and permanent release each need separate approval. Default end state: v21 Active, permissions restored.
