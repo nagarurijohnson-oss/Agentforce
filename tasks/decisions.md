@@ -99,3 +99,9 @@
 - cra.uat.restricted has no Knowledge__kav Read, so every Knowledge, website and hidden-topic question in Phase A must end in NO_ACCESS with no website answer. Website fallback, citations and Campus_Services blocking can only be tested in Phase B, a temporary DATA_Knowledge_Read_Only + Knowledge User grant that needs its own approval and is removed by 30_restore.sh.
 - Verified 2026-12-09 18:41 UTC by query: the user matches the 2026-12-07 baseline; Allow View Knowledge comes from the Minimum Access profile (since 2026-09-29) and does not open Knowledge without Read; Case-create Flows are not granted to APP_Contact_Read_Agent.
 - Window start, Phase B and permanent release each need separate approval. Default end state: v21 Active, permissions restored.
+
+## 2026-12-11 — v24 Lightning window aborted before testing
+- Nagaruri Johnson aborted the authorized window after v24 activation and before any Phase A result was reported. No test is recorded as PASS or FAIL.
+- Rolled back: v21 re-activated with `--version 21`; v24 Inactive; window trace flag deleted. Verified by query.
+- Restricted user's permissions were never changed (Phase B not started); verified against the 2026-12-07 baseline. 0 records created or modified, 0 Setup Audit Trail entries.
+- v24 stays an Inactive candidate; restricted-user panel tests remain the release blocker. Run `sf agent activate` from the SFDX project root.
