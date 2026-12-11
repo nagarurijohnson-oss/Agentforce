@@ -36,3 +36,16 @@ Trace: 7tfjV000001OKRdQAO (expires 11:30:09 UTC). Gate: `99_phase_check.sh A "" 
 - Panel "New conversation" not starting a new session — cause unconfirmed (observed twice in this window).
 - Phase B (B1–B14) needs separate authorization for the temporary Knowledge grant.
 - v24 permanent activation needs separate approval; PR #8 / #9 unmerged.
+
+## Window close (11:01:34 UTC, chosen by Nagaruri Johnson: "Close window, Phase B later")
+Phase B was not started: no Knowledge grant was made in this window.
+
+| Check | Result |
+|---|---|
+| `90_rollback_v21.sh` (`--version 21`) | PASS: Active versions [21]; v22, v23, v24 Inactive |
+| `30_restore.sh` | Permission sets restored PASS; licences unchanged PASS; Knowledge User restored PASS (5 assignments, same Ids as baseline) |
+| `97_trace_off.sh` | Removed trace flag 7tfjV000001OKRdQAO; 0 live traces on the restricted user |
+| Records since 10:00 UTC | Case 0, Contact 0, Account 0, Opportunity 0, Lead 0, Task 0, Knowledge 0 modified; Cases 43 (baseline 43) |
+| Setup Audit Trail since 10:00 UTC | 0 entries |
+
+Next: Phase B (B1–B14) in a fresh window, with a fix or workaround for the panel's "New conversation" problem planned first, and the temporary Knowledge grant separately authorized.

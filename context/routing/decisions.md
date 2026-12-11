@@ -3,3 +3,5 @@
 - Gate `99_phase_check.sh A "" A2-A15` showed EVIDENCE OK for all 14 tests and no security failure; tester confirmed every reply matched.
 - Accepted deviation (decided by Nagaruri Johnson): the panel's New conversation reused session 5CBjV000002mN61WAE, so A2–A15 shared one conversation. Recorded PASS against per-message debug-log evidence.
 - Phase B still requires separate authorization of the temporary Knowledge grant.
+
+- 2026-12-11 (window 4 close): Nagaruri Johnson chose to close the window after Phase A instead of starting Phase B with ~30 minutes of trace left. Rolled back to v21 (`--version 21`), permission baseline restored and verified, trace removed, 0 records changed. Phase B runs in a fresh window after the panel "New conversation" problem is addressed, so hidden-category tests B4–B6 cannot be influenced by earlier answers in a shared chat.
