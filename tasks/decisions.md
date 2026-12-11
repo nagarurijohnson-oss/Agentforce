@@ -108,3 +108,9 @@
 
 - 2026-12-11: v24 window 2 aborted. A tester report alone is not accepted as Phase A evidence: each window must
   confirm a restricted-user debug log for A1 after v24 activation before further tests count. v21 restored Active.
+
+## 2026-12-11 — A1-only diagnostic window prepared
+- The chatting user of a Lightning agent conversation is identified from ConversationDefinitionEventLog.User, never from ConversationDefinitionSession.CreatedById (always the Platform Integration User in MAX, verified across 1,452 sessions). Version comes from ConversationDefinitionSession.ConversationDefinitionId (BotVersion).
+- Window 2 cause, verified: the restricted tester's conversation started on v21 at 06:40 and its messages (07:15) predate v24 activation (07:21:59); no restricted message was recorded during the window.
+- The "run sf agent activate from the project root" fix reported for window 1 was never committed; it is now in common.sh. STATE must be exported to a persistent folder before 00_precheck.sh.
+- A1 must pass 98_a1_check.sh (version, user, Contact Search log with DML 0, Cases 43) before any further test counts. Window start needs separate authorization; rollback to v21 with --version 21 is mandatory.

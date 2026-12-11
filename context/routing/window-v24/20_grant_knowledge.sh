@@ -9,4 +9,4 @@
 sf org assign permset --name DATA_Knowledge_Read_Only --on-behalf-of $RUSER --target-org $O --json | python3 -c "import json,sys;d=json.load(sys.stdin);print('assign', d.get('status'), d.get('message',''))"
 sf data update record --sobject User --record-id $RUSER_ID --values "UserPermissionsKnowledgeUser=true" --target-org $O --json | python3 -c "import json,sys;d=json.load(sys.stdin);print('Knowledge User:', d.get('status'), d.get('message',''))"
 now > "$STATE/phase_b_granted_utc"
-"$(dirname "$0")/stagecheck.sh" phase-b
+"$KIT/stagecheck.sh" phase-b
