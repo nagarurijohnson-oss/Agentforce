@@ -105,3 +105,6 @@
 - Rolled back: v21 re-activated with `--version 21`; v24 Inactive; window trace flag deleted. Verified by query.
 - Restricted user's permissions were never changed (Phase B not started); verified against the 2026-12-07 baseline. 0 records created or modified, 0 Setup Audit Trail entries.
 - v24 stays an Inactive candidate; restricted-user panel tests remain the release blocker. Run `sf agent activate` from the SFDX project root.
+
+- 2026-12-11: v24 window 2 aborted. A tester report alone is not accepted as Phase A evidence: each window must
+  confirm a restricted-user debug log for A1 after v24 activation before further tests count. v21 restored Active.
