@@ -114,3 +114,7 @@
 - Window 2 cause, verified: the restricted tester's conversation started on v21 at 06:40 and its messages (07:15) predate v24 activation (07:21:59); no restricted message was recorded during the window.
 - The "run sf agent activate from the project root" fix reported for window 1 was never committed; it is now in common.sh. STATE must be exported to a persistent folder before 00_precheck.sh.
 - A1 must pass 98_a1_check.sh (version, user, Contact Search log with DML 0, Cases 43) before any further test counts. Window start needs separate authorization; rollback to v21 with --version 21 is mandatory.
+
+## 2026-12-11 — A1-only diagnostic window: PASS
+- A1 passed on v24 with full evidence (v24 conversation, chatting user cra.uat.restricted, SUB – Contact Search log with 0 DML/0 errors, 43 Cases). The private-window + new-conversation + 98_a1_check.sh method is the required procedure for the remaining A2–A15 and B1–B14.
+- Rolled back to v21 with --version 21; trace removed; permissions identical to baseline. A2–A15 and B1–B14 are still unrun against v24.
