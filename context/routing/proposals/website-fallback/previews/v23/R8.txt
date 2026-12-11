@@ -1,0 +1,13 @@
+SESSION 01a25bf5-6388-7768-a00a-749554c341a1
+=== TURN 1 USER: Show the cases for Rose Gonzalez
+Cases of the Contact Rose Gonzalez (3), newest first:
+
+# Case Subject Status Priority Opened
+1 00001034 ［ROUTING TEST］ Case search regression New Medium 2026-12-02
+2 00001033 ［ROUTING TEST］ Portal access New Medium 2026-12-02
+3 00001000 Starting generator after electrical failure Closed High 2026-09-08
+
+To open one, say its number, for example "number 2".
+=== ACTIONS
+{"turn":3,"action":"search_cases","input":"{\"varT_CaseId\":\"\",\"varT_CaseNumber\":\"\",\"varT_Subject\":\"\",\"varT_ContactId\":\"\",\"varT_ContactName\":\"Rose Gonzalez\",\"varT_AccountId\":\"\",\"varT_AccountName\":\"\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Message\":\"Cases of the Contact [Rose Gonzalez](/lightning/r/Contact/003jV0000086HO9QAM/view) (3), newest first:\\n\\n| # | Case | Subject | Status | Priority | Opened |\\n|---|---|---|---|---|---|\\n| 1 | [00001034](/lightning/r/Case/500jV00000QxNEYQA3/view) | ［ROUTING TEST］ Case search regression | New | Medium | 2026-12-02 |\\n| 2 | [00001033](/lightning/r/Case/500jV00000QwuCXQAZ/view) | ［ROUTING TEST］ Portal access | New | Medium | 2026-12-02 |\\n| 3 | [00001000](/lightning/r/Case/500jV00000BhrpKQAR/view) | Starting generator after electrical failure | Closed | High | 2026-09-08 |\\n\\nTo open one, say its number, for example \\\"number 2\\\".\",\"varT_ResultCaseIds\":\"500jV00000QxNEYQA3,500jV00000QwuCXQAZ,500jV00000BhrpKQAR\",\"varT_OutcomeCode\":\"MANY\",\"__tool_idx__\":\"dac3f58a\",\"__supports_result_display__\":false}","error":null}
+DONE

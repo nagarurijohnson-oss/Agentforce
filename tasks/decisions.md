@@ -72,3 +72,51 @@
 - Keep CRA_Knowledge_Answer unchanged while v16/v21 may be active; v22 must have no direct Knowledge template target.
 - Native pattern kept (Flow + Prompt Template + retriever); no Apex beyond the security test class.
 - Deploy in two steps (template before Flow). v22 publish and activation each need separate approval. Preparation approved in session 2026-12-07; deployment not approved.
+
+## 2026-12-07 — Website fallback (decided by Nagaruri Johnson)
+- A user without Knowledge access (NO_ACCESS) is refused and never gets a website answer.
+- v22 is one inactive version: the Knowledge gate plus the website fallback.
+- This round is draft and validate only: no org change; retriever not created.
+- Source on branch feature/cra-website-fallback, draft PR into feature/cra-routing-context; PR #8 unchanged.
+
+## 2026-12-08 — Hidden-topic fallback (decided by Nagaruri Johnson)
+- Block website fallback for hidden topics: when the Knowledge retriever's top result is an article the user cannot read, the gate returns RESTRICTED and no website answer is given. NO_ARTICLES also never falls back.
+- Implemented deterministically in CRA_Knowledge_Answer_Gated _3 (no restricted text reaches the model). Accepted costs: the refusal signals a hidden match; false blocks when a hidden article ranks first for a public question (campus address).
+
+## 2026-12-09 — v23 candidate (F1 label, F2 combined routing)
+- v23 published Inactive (0X9jV000001EEKHSA4); v21 Active unchanged. Script-only change; Flows, templates, retriever and permissions unchanged.
+- F1 fixed by a reply rule keyed on SUB_University_Answer's WEBSITE_ANSWERED outcome (kb_outcome), not by changing the Flow text. Verified 9/9 in preview.
+- F2 in v23 still routed 2/5 Contact + university requests to read_search. A routing rule alone is not enough: the "person's name" rule and new_contact_search must also exclude combined requests (v24 draft, 8/8 in preview, not published).
+- Details: context/routing/2026-12-09-v23-candidate-results.md.
+
+## 2026-12-09 — v24 candidate (F2 routing correction)
+- v24 published Inactive (0X9jV000001EEP7SAO), approved by Nagaruri Johnson; v21 Active unchanged. Change vs v23: one routing sentence + one `new_contact_search` description clause; no action, target or gate change.
+- Preview with live Flows: F1 21/21 website-answer sessions labelled, 0/12 Knowledge-answer sessions labelled; F2 22/22 both intents; repeated routing 10/10; regression all PASS; 0 records created or modified.
+- Activation still blocked on the restricted-user Lightning panel tests. Details: context/routing/2026-12-09-v24-candidate-results.md.
+
+## 2026-12-09 — v24 supervised Lightning window (prepared, not started)
+- Runbook context/routing/2026-12-09-v24-lightning-window-runbook.md; scripts context/routing/window-v24/ (rollback target v21, not v16; `--version` always explicit; never `sf agent deactivate`).
+- cra.uat.restricted has no Knowledge__kav Read, so every Knowledge, website and hidden-topic question in Phase A must end in NO_ACCESS with no website answer. Website fallback, citations and Campus_Services blocking can only be tested in Phase B, a temporary DATA_Knowledge_Read_Only + Knowledge User grant that needs its own approval and is removed by 30_restore.sh.
+- Verified 2026-12-09 18:41 UTC by query: the user matches the 2026-12-07 baseline; Allow View Knowledge comes from the Minimum Access profile (since 2026-09-29) and does not open Knowledge without Read; Case-create Flows are not granted to APP_Contact_Read_Agent.
+- Window start, Phase B and permanent release each need separate approval. Default end state: v21 Active, permissions restored.
+
+## 2026-12-11 — v24 Lightning window aborted before testing
+- Nagaruri Johnson aborted the authorized window after v24 activation and before any Phase A result was reported. No test is recorded as PASS or FAIL.
+- Rolled back: v21 re-activated with `--version 21`; v24 Inactive; window trace flag deleted. Verified by query.
+- Restricted user's permissions were never changed (Phase B not started); verified against the 2026-12-07 baseline. 0 records created or modified, 0 Setup Audit Trail entries.
+- v24 stays an Inactive candidate; restricted-user panel tests remain the release blocker. Run `sf agent activate` from the SFDX project root.
+
+- 2026-12-11: v24 window 2 aborted. A tester report alone is not accepted as Phase A evidence: each window must
+  confirm a restricted-user debug log for A1 after v24 activation before further tests count. v21 restored Active.
+
+## 2026-12-11 — A1-only diagnostic window prepared
+- The chatting user of a Lightning agent conversation is identified from ConversationDefinitionEventLog.User, never from ConversationDefinitionSession.CreatedById (always the Platform Integration User in MAX, verified across 1,452 sessions). Version comes from ConversationDefinitionSession.ConversationDefinitionId (BotVersion).
+- Window 2 cause, verified: the restricted tester's conversation started on v21 at 06:40 and its messages (07:15) predate v24 activation (07:21:59); no restricted message was recorded during the window.
+- The "run sf agent activate from the project root" fix reported for window 1 was never committed; it is now in common.sh. STATE must be exported to a persistent folder before 00_precheck.sh.
+- A1 must pass 98_a1_check.sh (version, user, Contact Search log with DML 0, Cases 43) before any further test counts. Window start needs separate authorization; rollback to v21 with --version 21 is mandatory.
+
+## 2026-12-11 — A1-only diagnostic window: PASS
+- A1 passed on v24 with full evidence (v24 conversation, chatting user cra.uat.restricted, SUB – Contact Search log with 0 DML/0 errors, 43 Cases). The private-window + new-conversation + 98_a1_check.sh method is the required procedure for the remaining A2–A15 and B1–B14.
+- Rolled back to v21 with --version 21; trace removed; permissions identical to baseline. A2–A15 and B1–B14 are still unrun against v24.
+
+- 2026-12-11 (window 4 plan): Phase A/B evidence is graded by `99_phase_check.sh` per test, from the conversation's version, its only chatting user (event log), the typed prompt, and the restricted user's debug logs after that prompt. A test is PASS only when the tester's reply matches AND the gate shows EVIDENCE OK. Checkpoints after A2 and after B1 before running the rest. Another user's conversation during the window stops the run for review. Phase B starts only after `25_phase_b_gate.sh` passes. A1 (commit b23bda4) is not repeated.

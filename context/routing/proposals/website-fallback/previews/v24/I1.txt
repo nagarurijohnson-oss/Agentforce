@@ -1,0 +1,6 @@
+SESSION 01a25c05-70d5-7d99-a792-e68f111af8a4
+=== TURN 1 USER: What is the weather in Corvallis today?
+Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"What is the weather in Corvallis today?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.\",\"varT_Source\":\"NONE\",\"varT_Outcome\":\"NO_RESULT\",\"__tool_idx__\":\"97c31180\",\"__supports_result_display__\":false}","error":null}
+DONE

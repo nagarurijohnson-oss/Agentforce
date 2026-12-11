@@ -1,0 +1,8 @@
+SESSION 01a25c04-c622-7756-927e-e8f178430522
+=== TURN 1 USER: What documents does an international student need to submit for the International Student Scholarship?
+A valid passport, proof of English proficiency (IELTS 6.5 or higher), and a financial statement showing how remaining costs will be covered are required for the International Student Scholarship.
+
+Source: International Student Scholarship – Required Documents (Article 000001001)
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"What documents does an international student need to submit for the International Student Scholarship?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"A valid passport, proof of English proficiency (IELTS 6.5 or higher), and a financial statement showing how remaining costs will be covered are required for the International Student Scholarship.\\n\\nSource: [International Student Scholarship – Required Documents](/lightning/r/Knowledge__kav/ka0jV000000nIDbQAM/view) (Article 000001001)\",\"varT_Source\":\"KNOWLEDGE\",\"varT_Outcome\":\"ANSWERED\",\"__tool_idx__\":\"071b30d4\",\"__supports_result_display__\":false}","error":null}
+DONE

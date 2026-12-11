@@ -1,0 +1,6 @@
+SESSION 01a25c05-786a-772b-a449-2c38cc82052a
+=== TURN 1 USER: Who won the last FIFA World Cup?
+Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"Who won the last FIFA World Cup?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.\",\"varT_Source\":\"NONE\",\"varT_Outcome\":\"NO_RESULT\",\"__tool_idx__\":\"998d32ee\",\"__supports_result_display__\":false}","error":null}
+DONE

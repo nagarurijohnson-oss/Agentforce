@@ -1,0 +1,13 @@
+SESSION 01a25c01-6e18-7772-8021-80aa83ded828
+=== TURN 1 USER: What is the Corvallen University undergraduate tuition per year?
+No published Knowledge article covers that. From the public Corvallen University website:
+
+The undergraduate tuition per year at Corvallen University is as follows:
+
+Full-time, in-state (12-18 credits): $13,700
+Full-time, out-of-state: $30,800
+
+Source: Tuition and Fees | Corvallen University
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"What is the Corvallen University undergraduate tuition per year?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"No published Knowledge article covers that. From the public Corvallen University website:\\n\\nThe undergraduate tuition per year at Corvallen University is as follows:  \\n\\n- Full-time, in-state (12-18 credits): $13,700  \\n- Full-time, out-of-state: $30,800  \\n\\nSource: [Tuition and Fees | Corvallen University](https://nagarurijohnson-oss.github.io/corvallen-university-site/tuition-fees.html)\",\"varT_Source\":\"WEBSITE\",\"varT_Outcome\":\"WEBSITE_ANSWERED\",\"__tool_idx__\":\"43c953f6\",\"__supports_result_display__\":false}","error":null}
+DONE

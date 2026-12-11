@@ -1,0 +1,6 @@
+SESSION 01a25bf3-469c-7be5-a96a-0135d98041b1
+=== TURN 1 USER: How do I apply for campus housing?
+Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"How do I apply for campus housing?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"Neither a published Knowledge article you can read nor a public Corvallen University web page covers that, so I can't answer it.\",\"varT_Source\":\"NONE\",\"varT_Outcome\":\"NO_RESULT\",\"__tool_idx__\":\"10c81082\",\"__supports_result_display__\":false}","error":null}
+DONE

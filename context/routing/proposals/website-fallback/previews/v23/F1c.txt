@@ -1,0 +1,10 @@
+SESSION 01a25bf2-9436-74b7-8bdf-2aa17704af5b
+=== TURN 1 USER: How much is undergraduate tuition at Corvallen University?
+No published Knowledge article covers that. From the public Corvallen University website:
+
+Undergraduate tuition at Corvallen University for the academic year 2026-27 is $13,700 per year for full-time in-state students (12-18 credits) and $30,800 per year for full-time out-of-state students. Part-time undergraduate tuition is $575 per credit.
+
+Source: Tuition and Fees | Corvallen University
+=== ACTIONS
+{"turn":3,"action":"answer_from_knowledge","input":"{\"varT_Question\":\"How much is undergraduate tuition at Corvallen University?\"}","output":"{\"__action_execution_status__\":\"success\",\"varT_Answer\":\"No published Knowledge article covers that. From the public Corvallen University website:\\n\\nUndergraduate tuition at Corvallen University for the academic year 2026-27 is $13,700 per year for full-time in-state students (12-18 credits) and $30,800 per year for full-time out-of-state students. Part-time undergraduate tuition is $575 per credit.\\n\\nSource: [Tuition and Fees | Corvallen University](https://nagarurijohnson-oss.github.io/corvallen-university-site/tuition-fees.html)\",\"varT_Source\":\"WEBSITE\",\"varT_Outcome\":\"WEBSITE_ANSWERED\",\"__tool_idx__\":\"efca2125\",\"__supports_result_display__\":false}","error":null}
+DONE

@@ -1,0 +1,59 @@
+0a1,5
+> # v23 (2026-12-09, candidate): two prompt fixes on v22, no Flow, template or permission change.
+> # F1: when SUB_University_Answer returns WEBSITE_ANSWERED (stored in kb_outcome), the reply must keep the Flow's first line
+> # "No published Knowledge article covers that. From the public Corvallen University website:" unchanged.
+> # F2: a message that asks to find a Contact AND asks a general Corvallen University question (not only scholarship policy)
+> # goes to contact_and_knowledge, which runs the Contact search and SUB_University_Answer (Knowledge first, then website).
+160a166,167
+>     kb_outcome: mutable string = ""
+>         description: "v23: the answer step's outcome for this turn (ANSWERED, WEBSITE_ANSWERED, NO_ACCESS, ...); cleared after every turn"
+661c668
+<                 | Check this first: if the latest message asks to find or look up a person or Contact AND asks a scholarship policy or process question (for example "Find Marco and tell me the merit renewal GPA"), choose go_contact_and_knowledge. Never send such a message to the Read search or Knowledge search alone.
+---
+>                 | Check this first: if the latest message asks to find or look up a person or Contact AND asks a scholarship policy or process question or a general Corvallen University question (for example "Find Marco and tell me the merit renewal GPA", "Find Avi Green and tell me when the spring semester starts"), choose go_contact_and_knowledge. Never send such a message to the Read search or Knowledge search alone.
+790c797
+<                 description: "One message that asks both to find a Contact and a scholarship policy or process question; runs both read-only searches"
+---
+>                 description: "One message that asks both to find a Contact and a scholarship policy or process question or a general Corvallen University question; runs both read-only searches"
+1911a1919
+>                     set @variables.kb_outcome = @outputs.varT_Outcome
+1919a1928,1929
+>             if @variables.kb_reply != "" and @variables.kb_outcome == "WEBSITE_ANSWERED":
+>                 | This answer comes from the public Corvallen University website, not from a Knowledge article. The text below starts with the line "No published Knowledge article covers that. From the public Corvallen University website:". That line is required: your reply must begin with it, word for word, then a blank line, then the rest of the text. Never drop, reword, shorten or move it, and never present the website text as a Knowledge article.
+1940c1950
+<                 description: "The message asks both to find a Contact and a scholarship policy question"
+---
+>                 description: "The message asks both to find a Contact and a scholarship policy or Corvallen University question"
+1946a1957
+>         set @variables.kb_outcome = ""
+1953c1964
+<     description: "Handles one message that asks both for a Contact and for a scholarship policy answer: runs the Contact search and the Knowledge answer, and shows both"
+---
+>     description: "Handles one message that asks both for a Contact and for a scholarship policy or Corvallen University answer: runs the Contact search and the Knowledge answer step, and shows both"
+2349a2361
+>                     set @variables.kb_outcome = @outputs.varT_Outcome
+2379a2392,2393
+>             if @variables.ck_attempted == False and @variables.last_reply != "" and @variables.kb_reply != "" and @variables.kb_outcome == "WEBSITE_ANSWERED":
+>                 | This answer comes from the public Corvallen University website, not from a Knowledge article. The second part of the text below starts with the line "No published Knowledge article covers that. From the public Corvallen University website:". That line is required: the university part of your reply, after the Contact result, must begin with it, word for word, then a blank line, then the rest of the text. Never drop, reword, shorten or move it, and never present the website text as a Knowledge article.
+2390c2404
+<                 | This message asks for a Contact and for a scholarship policy answer. Never answer either part yourself, from memory or from earlier replies.
+---
+>                 | This message asks for a Contact and for a scholarship policy or Corvallen University answer. Never answer either part yourself, from memory or from earlier replies.
+2392c2406
+<                 | Pass the policy part as kb_question, rewritten as one standalone question that keeps the programme and the words the user used, for example "What is the renewal GPA for the Merit Scholarship?". Never add a programme the user did not name.
+---
+>                 | Pass the policy or university part as kb_question, rewritten as one standalone question without the person that keeps the programme and the words the user used, for example "What is the renewal GPA for the Merit Scholarship?" or "When does the spring semester start?". Never add a programme the user did not name.
+2394c2408
+<                 | If the message is only about Contacts, or only a scholarship policy question, or anything else, call back_to_router instead.
+---
+>                 | If the message is only about Contacts, or only a scholarship policy or Corvallen University question, or anything else, call back_to_router instead.
+2397c2411
+<                 description: "Store the Contact details from the latest message and the scholarship question; both searches then run by themselves"
+---
+>                 description: "Store the Contact details from the latest message and the scholarship or Corvallen University question; both searches then run by themselves"
+2415c2429
+<                 description: "The message is not a combined Contact and scholarship policy request"
+---
+>                 description: "The message is not a combined Contact and scholarship policy or Corvallen University request"
+2429a2444
+>         set @variables.kb_outcome = ""
