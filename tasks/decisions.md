@@ -118,3 +118,5 @@
 ## 2026-12-11 — A1-only diagnostic window: PASS
 - A1 passed on v24 with full evidence (v24 conversation, chatting user cra.uat.restricted, SUB – Contact Search log with 0 DML/0 errors, 43 Cases). The private-window + new-conversation + 98_a1_check.sh method is the required procedure for the remaining A2–A15 and B1–B14.
 - Rolled back to v21 with --version 21; trace removed; permissions identical to baseline. A2–A15 and B1–B14 are still unrun against v24.
+
+- 2026-12-11 (window 4 plan): Phase A/B evidence is graded by `99_phase_check.sh` per test, from the conversation's version, its only chatting user (event log), the typed prompt, and the restricted user's debug logs after that prompt. A test is PASS only when the tester's reply matches AND the gate shows EVIDENCE OK. Checkpoints after A2 and after B1 before running the rest. Another user's conversation during the window stops the run for review. Phase B starts only after `25_phase_b_gate.sh` passes. A1 (commit b23bda4) is not repeated.
