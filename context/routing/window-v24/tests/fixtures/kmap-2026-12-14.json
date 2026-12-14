@@ -1,0 +1,128 @@
+{
+ "online": [
+  {
+   "Id": "ka0jV000000nIqDQAU",
+   "ArticleNumber": "000001011",
+   "VersionNumber": 2,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwTSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIFBQA2",
+   "ArticleNumber": "000001013",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwVSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIFAQA2",
+   "ArticleNumber": "000001009",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwRSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDYQA2",
+   "ArticleNumber": "000001006",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WButSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDbQAM",
+   "ArticleNumber": "000001001",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBuoSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIFCQA2",
+   "ArticleNumber": "000001007",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwPSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDZQA2",
+   "ArticleNumber": "000001005",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBusSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDaQAM",
+   "ArticleNumber": "000001002",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBupSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDXQA2",
+   "ArticleNumber": "000001004",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBurSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDWQA2",
+   "ArticleNumber": "000001000",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBunSAG",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIF9QAM",
+   "ArticleNumber": "000001010",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwSSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIF8QAM",
+   "ArticleNumber": "000001012",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwUSAW",
+   "PublishStatus": "Online"
+  },
+  {
+   "Id": "ka0jV000000nIDVQA2",
+   "ArticleNumber": "000001003",
+   "VersionNumber": 1,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBuqSAG",
+   "PublishStatus": "Online"
+  }
+ ],
+ "draft": [
+  {
+   "Id": "ka0jV000000nIFDQA2",
+   "ArticleNumber": "000001008",
+   "VersionNumber": 0,
+   "IsLatestVersion": true,
+   "KnowledgeArticleId": "kA0jV000000WBwQSAW",
+   "PublishStatus": "Draft"
+  }
+ ],
+ "archived": [
+  {
+   "Id": "ka0jV000000nIF7QAM",
+   "ArticleNumber": "000001011",
+   "VersionNumber": 1,
+   "IsLatestVersion": false,
+   "KnowledgeArticleId": "kA0jV000000WBwTSAW",
+   "PublishStatus": "Archived"
+  }
+ ]
+}

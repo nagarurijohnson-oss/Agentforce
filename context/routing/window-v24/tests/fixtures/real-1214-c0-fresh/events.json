@@ -1,0 +1,112 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7fUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125535",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [], Description = , Type = , Include In Prompt = false",
+        "EventUuid": "6cab3298-19a0-4c96-a6cd-bb22e885915f",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7gUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125536",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.EndUserLanguage, Value  = en_US, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "bf4234d0-d2e9-49c7-8ffc-f0e7dcca0924",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7hUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125537",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.timezone, Value  = America/Los_Angeles, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "8a464d70-481a-4e92-87d2-9e83516527c5",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7iUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125538",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.ChannelType, Value  = LightningExperienceDesktop, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "c3c9396b-8659-48f7-ba63-92fc2ec5a374",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7jUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125540",
+        "LogType": "Step",
+        "User": null,
+        "EventLabel": "Message sent: Hi! I can find Contacts for you by name, email, phone, Account, job title or location, and answer questions about them. I can also answer scholarship policy and process questions from published Knowledge articles, and general Corvallen University question",
+        "EventUuid": "67aaf0f2-a6e4-4b7f-a534-00d88eeb6fd0",
+        "PreviousEventLogUuid": "d87b1719-9fe2-4052-b410-a997475a66c7",
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": "Message"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007fb7kUAA"
+        },
+        "ParentId": "5CBjV000002plWnWAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T07:58:45.000+0000",
+        "EventTimestamp": "1797235125543",
+        "LogType": "CancelDialog",
+        "User": null,
+        "EventLabel": "Welcome",
+        "EventUuid": "c67b50ff-49a6-4fdd-8984-ff67c3b2bbb3",
+        "PreviousEventLogUuid": "67aaf0f2-a6e4-4b7f-a534-00d88eeb6fd0",
+        "ConversationTurn": "19ca282aaf31470894d357379575edc0",
+        "StepType": "CancelDialog"
+      }
+    ],
+    "totalSize": 6,
+    "done": true
+  },
+  "warnings": []
+}

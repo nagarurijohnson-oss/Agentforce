@@ -1,0 +1,20 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "LoginHistory",
+          "url": "/services/data/v68.0/sobjects/LoginHistory/0YajV00000CE37WSAT"
+        },
+        "LoginTime": "2026-12-14T07:58:11.000+0000",
+        "LoginType": "Application",
+        "Application": "Browser",
+        "Status": "Success"
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

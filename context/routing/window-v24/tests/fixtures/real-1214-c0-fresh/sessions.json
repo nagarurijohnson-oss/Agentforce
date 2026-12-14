@@ -1,0 +1,19 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002plWnWAI"
+        },
+        "Id": "5CBjV000002plWnWAI",
+        "SessionStartTime": "2026-12-14T07:58:45.000+0000",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO"
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

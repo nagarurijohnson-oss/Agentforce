@@ -1,34 +1,26 @@
 #!/bin/bash
-# READ-ONLY. C0 and per-test session check for the Phase B window (added 2026-12-14).
-# Usage: ./27_session_check.sh <since UTC, e.g. 2026-12-14T09:00:00Z> [version, default CANDIDATE]
-# Prints: restricted-user sign-ins since <since>, agent sessions on the version since <since> with their
-# chatting user(s), and a verdict. The tester types a prompt only after the operator reports NEW SESSION.
+# READ-ONLY. C0 and per-test session check for the Phase B window (added 2026-12-14, message-level rewrite same day).
+# Usage:
+#   ./27_session_check.sh <since UTC> [version]          before typing (C0, or after each New conversation click):
+#        the newest conversation on the version opened since <since> must be FRESH: Welcome shown, no message,
+#        not engaged. Verdict NEW SESSION (exit 0) / SESSION ALREADY USED, NO NEW CONVERSATION, NOT READY (exit 3).
+#   ./27_session_check.sh <click UTC> [version] <test>   after the tester typed <test> (e.g. B4): proves from the agent
+#        event log that the prompt is the FIRST message of its own conversation, chained to that conversation's own
+#        EngagedSession event, after its own Welcome, in a conversation opened at/after the click.
+#        Verdict INDEPENDENT SESSION (exit 0) / REUSED SESSION (exit 4) / PROMPT NOT FOUND (exit 3).
+#   Any verdict: another user on the version = STOP AND REVIEW (exit 3). Session existence alone never passes.
+# Past window: UNTIL=<UTC> bounds conversations and events. Offline re-grade of a saved evidence folder (no org queries): EVIDENCE_DIR=<folder> ./27_session_check.sh ...
+# Evidence is written to $STATE/session_check/ (sessions.json, events.json, logins.json, meta.json).
 . "$(dirname "$0")/common.sh"
-SINCE=${1:?pass the click or sign-in time in UTC}; VER=${2:-$CANDIDATE}
-VID=$(q "SELECT Id FROM BotVersion WHERE BotDefinition.DeveloperName='$AGENT' AND VersionNumber=$VER" | python3 -c "import json,sys;print(json.load(sys.stdin)['result']['records'][0]['Id'])")
-echo "Active versions now: $(active_versions)   (checking v$VER $VID since $SINCE)"
-q "SELECT LoginTime,LoginType,Application,Status FROM LoginHistory WHERE UserId='$RUSER_ID' AND LoginTime>=$SINCE ORDER BY LoginTime" > "$STATE/c0_login.json"
-q "SELECT Id,SessionStartTime,WasSessionEngaged FROM ConversationDefinitionSession WHERE ConversationDefinitionId='$VID' AND SessionStartTime>=$SINCE ORDER BY SessionStartTime" > "$STATE/c0_sess.json"
-q "SELECT ParentId,EventDateTime,LogType,User FROM ConversationDefinitionEventLog WHERE EventDateTime>=$SINCE ORDER BY EventDateTime" > "$STATE/c0_ev.json"
-python3 - "$STATE" "$RUSER_ID" <<'PY'
-import json,sys,os
-S,U=sys.argv[1],sys.argv[2]; U15=U[:15]
-L=json.load(open(os.path.join(S,'c0_login.json')))['result']['records']
-X=json.load(open(os.path.join(S,'c0_sess.json')))['result']['records']
-E=json.load(open(os.path.join(S,'c0_ev.json')))['result']['records']
-print("Restricted-user sign-ins:", len(L))
-for r in L: print("  ",r['LoginTime'],r['LoginType'],r['Application'],r['Status'])
-users={}
-for e in E:
-    if e.get('User'): users.setdefault(e['ParentId'],set()).add(e['User'][:15])
-print("Sessions on this version:", len(X))
-bad=0
-for s in X:
-    u=users.get(s['Id'],set()); who=','.join(sorted(u)) or '(no user yet)'
-    flag='' if u<= {U15} else '  <-- OTHER USER'
-    bad+= bool(flag); print("  ",s['Id'],s['SessionStartTime'],'engaged' if s['WasSessionEngaged'] else 'not engaged',who,flag)
-direct=[r for r in L if r['Status']=='Success' and 'Login As' not in (r['LoginType'] or '')]
-if bad: print("VERDICT: STOP AND REVIEW - another user chatted on this version"); sys.exit(3)
-if not X: print("VERDICT: SAME SESSION / NO NEW SESSION - escalate (reload, then fresh private window)"); sys.exit(3)
-print("VERDICT: NEW SESSION", X[-1]['Id'], "(direct sign-in seen)" if direct else "(no new sign-in in this interval)")
-PY
+SINCE=${1:?pass the click or sign-in time in UTC}; VER=${2:-$CANDIDATE}; TEST=${3:-}
+case "$VER" in [AB]*) TEST=$VER; VER=$CANDIDATE;; esac   # allow: 27_session_check.sh <since> B4
+if [ -n "${EVIDENCE_DIR:-}" ]; then D=$EVIDENCE_DIR; echo "OFFLINE: grading saved evidence in $D (no org queries)"
+else
+  D="$STATE/session_check"; mkdir -p "$D"
+  VID=$(vid "$VER"); [ -n "$VID" ] || { echo "STOP: v$VER not found"; exit 2; }
+  echo "Active versions now: $(active_versions)   (checking v$VER $VID since $SINCE${TEST:+, test $TEST})"
+  q "SELECT LoginTime,LoginType,Application,Status FROM LoginHistory WHERE UserId='$RUSER_ID' AND LoginTime>=$SINCE${UNTIL:+ AND LoginTime<=$UNTIL} ORDER BY LoginTime" > "$D/logins.json"
+  collect_conv "$D" "$SINCE"
+  printf '{"vc":"%s","candidate":"%s","ruser15":"%s"}\n' "$VID" "$VER" "${RUSER_ID:0:15}" > "$D/meta.json"
+fi
+python3 "$KIT/evidence_lib.py" session "$D" "$SINCE" "$TEST"
