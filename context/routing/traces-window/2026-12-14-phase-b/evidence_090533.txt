@@ -1,0 +1,23 @@
+Evidence at 2026-12-14T09:05:33Z; window start 2026-12-14T07:38:13Z
+Active version(s): 24; v24: Active; v21: Inactive
+Case count: 43 (baseline 43)
+Cases created since start: 0 (expected 0)
+Case modified since start: 0 (expected 0)
+Contact modified since start: 0 (expected 0)
+Account modified since start: 0 (expected 0)
+Opportunity modified since start: 0 (expected 0)
+Lead modified since start: 0 (expected 0)
+Task modified since start: 0 (expected 0)
+Knowledge versions modified since start: 0 (expected 0)
+Restricted user permission sets: ['APP_Contact_Read_Agent', 'APP_Contact_Read_Agent_Panel_Access', 'DATA_Contact_Read_Only', 'DATA_Knowledge_Read_Only', 'EinsteinGPTPromptTemplateUser', 'X00e1P000000J627QAC']
+Setup Audit Trail since start: 8
+   2026-12-14T08:00:28.000+0000 PermSetAssign johnsteve112345.c028eac59faf@agentforce.com Permission set DATA – Knowledge – Read Only: assigned to user CRA UAT Restricted (UserID: [005jV000003sYUP])
+   2026-12-14T08:00:31.000+0000 changedknowledgeuseroffon johnsteve112345.c028eac59faf@agentforce.com For user CRA UAT Restricted, changed Knowledge user from off to on
+   2026-12-14T08:22:26.000+0000 PermSetC2CLicenselessMigration autoproc@00djv000003bvbruaw Permission set Customer 360 Data Platform Integration was converted to integration permission set sfdc_a360
+   2026-12-14T08:39:32.000+0000 PermSetGroupStandardChange autoproc@00djv000003bvbruaw Permission set group AgentforceServiceAgentUserPsg will be updated to reflect changes to the standard permission set Age
+   2026-12-14T08:39:33.000+0000 PermissionSetGroupCalculationStarted autoproc@00djv000003bvbruaw Permission set group calculation started : AgentforceServiceAgentUserPsg
+   2026-12-14T08:39:33.000+0000 PermSetDataspaceScopeRemoved autoproc@00djv000003bvbruaw Changed permission set AgentforceServiceAgentUserPsg: Data Space default was removed
+   2026-12-14T08:39:33.000+0000 PermSetDataspaceScopeAdded autoproc@00djv000003bvbruaw Changed permission set AgentforceServiceAgentUserPsg: Data Space default was added
+   2026-12-14T08:39:34.000+0000 PermissionSetGroupCalculationComplete autoproc@00djv000003bvbruaw Permission set group calculation completed : AgentforceServiceAgentUserPsg
+Restricted-user debug logs since start: 1
+   07LjV000004B9dZUAS 2026-12-14T07:58:21.000+0000 /aura Success
