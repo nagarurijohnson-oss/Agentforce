@@ -1,0 +1,62 @@
+# Window closure read-back, MAX (orgfarm-232477b490-dev-ed), 2026-12-14T11:34:19Z (read-only, session b51a6ffe)
+
+## BotVersion
+SELECT VersionNumber, Status, LastModifiedDate FROM BotVersion WHERE BotDefinition.DeveloperName='Contact_Read_Agent' AND VersionNumber IN (21,24)
+totalSize: 2
+{"VersionNumber": 24, "Status": "Inactive", "LastModifiedDate": "2026-12-14T11:21:21.000+0000"}
+{"VersionNumber": 21, "Status": "Active", "LastModifiedDate": "2026-12-14T11:21:21.000+0000"}
+
+## User
+SELECT Id, UserPermissionsKnowledgeUser, LastModifiedDate FROM User WHERE Id='005jV000003sYUPQA2'
+totalSize: 1
+{"Id": "005jV000003sYUPQA2", "UserPermissionsKnowledgeUser": false, "LastModifiedDate": "2026-12-14T11:21:10.000+0000"}
+
+## PSA restricted user
+SELECT Id, PermissionSet.Name FROM PermissionSetAssignment WHERE AssigneeId='005jV000003sYUPQA2' ORDER BY Id
+totalSize: 5
+{"Id": "0PajV000008tK7ySAE", "PermissionSet": "DATA_Contact_Read_Only"}
+{"Id": "0PajV000008tRgTSAU", "PermissionSet": "APP_Contact_Read_Agent_Panel_Access"}
+{"Id": "0PajV000008tVBSSA2", "PermissionSet": "X00e1P000000J627QAC"}
+{"Id": "0PajV000008tWNiSAM", "PermissionSet": "APP_Contact_Read_Agent"}
+{"Id": "0PajV00000A7xaISAR", "PermissionSet": "EinsteinGPTPromptTemplateUser"}
+
+## PSA DATA_Knowledge_Read_Only org-wide
+SELECT Id FROM PermissionSetAssignment WHERE PermissionSet.Name='DATA_Knowledge_Read_Only'
+totalSize: 0
+
+## Case count
+SELECT COUNT() FROM Case
+totalSize: 43
+
+## Cases modified since window start
+SELECT Id FROM Case WHERE LastModifiedDate >= 2026-12-14T07:38:13Z
+totalSize: 0
+
+## Knowledge modified since window start
+SELECT Id FROM Knowledge__kav WHERE LastModifiedDate >= 2026-12-14T07:38:13Z
+totalSize: 0
+
+## TraceFlag org-wide (tooling)
+SELECT Id, TracedEntityId, ExpirationDate FROM TraceFlag
+totalSize: 2
+{"Id": "7tfjV000000dm81QAA", "TracedEntityId": "005jV000001T05hQAC", "ExpirationDate": "2022-04-07T13:29:02.000+0000"}
+{"Id": "7tfjV000000pEovQAE", "TracedEntityId": "005jV000001p8m9QAA", "ExpirationDate": "2026-09-21T15:57:20.000+0000"}
+
+## TraceFlag 7tfjV000001OCNdQAO (tooling)
+SELECT Id FROM TraceFlag WHERE Id='7tfjV000001OCNdQAO'
+totalSize: 0
+
+## SetupAuditTrail since 09:00
+SELECT CreatedDate, Action, Display FROM SetupAuditTrail WHERE CreatedDate > 2026-12-14T09:00:00Z ORDER BY CreatedDate
+totalSize: 2
+{"CreatedDate": "2026-12-14T09:06:35.000+0000", "Action": "PermSetUnassign", "Display": "Permission set DATA \u2013 Knowledge \u2013 Read Only: unassigned from user CRA UAT Restricted (UserID: [005jV000003sYUP])"}
+{"CreatedDate": "2026-12-14T09:06:38.000+0000", "Action": "changedknowledgeuseronoff", "Display": "For user CRA UAT Restricted, changed Knowledge user from on to off"}
+
+## Activity between rollback (09:07) and this read-back
+BotVersion v21 + v24 LastModifiedBy johnsteve112345 (admin) at 11:21:21; User 005jV000003sYUPQA2 LastModifiedBy same at 11:21:10.
+LoginHistory since 09:07: 2 rows, both admin 005jV000001p8m9QAA (Remote Access 2.0) at 09:29:49 and 11:33:02; restricted user: 0.
+ConversationDefinitionSession created since 09:07: 0.
+ApexLog since 09:07: 0.
+Restricted-user PermissionSetAssignment SystemModstamp since 09:07: 0.
+SetupAuditTrail since 09:06:38: 0 entries.
+Reading: the 11:21 writes are consistent with a re-run of the restore/rollback scripts from the admin account (unconfirmed which session ran them). End state is baseline either way.

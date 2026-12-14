@@ -2,7 +2,7 @@
 
 **Org:** MAX (`orgfarm-232477b490-dev-ed`) · **Result: Phase B NOT EXECUTED** · B1–B14: 0 of 14 run · Window closed and rolled back 2026-12-14 09:06 UTC.
 
-All facts below come from read-only queries of MAX on 2026-12-14 (08:39–09:07 UTC) unless marked otherwise. Raw evidence: `traces-window/2026-12-14-phase-b/`.
+All facts below come from read-only queries of MAX on 2026-12-14 (08:39–09:07 UTC) unless marked otherwise. Raw evidence: `traces-window/2026-12-14-phase-b/` (final read-back: `closure_readback.txt`).
 
 ## 1. What the 14 Dec window did
 
@@ -46,7 +46,7 @@ Run because temporary access and v24 remained and the window showed no tester ac
 | Restricted-user assignments | 5 baseline Ids | `0PajV000008tK7ySAE`, `0PajV000008tRgTSAU`, `0PajV000008tVBSSA2`, `0PajV000008tWNiSAM`, `0PajV00000A7xaISAR` | PASS |
 | `DATA_Knowledge_Read_Only` assignees (org-wide) | 0 | 0 | PASS |
 | Knowledge User | false | false | PASS |
-| Live trace flags (org-wide) | 0 | 0 (expired 7 Dec `7tfjV000001OCNdQAO` remains, as in the baseline) | PASS |
+| Live trace flags (org-wide) | 0 | 0 (expired 7 Dec `7tfjV000001OCNdQAO` remained at 09:07; deleted later, see section 6) | PASS |
 | Cases | 43 | 43; 0 created or modified since 07:38:13 | PASS |
 | Contact, Account, Opportunity, Lead, Task, Knowledge__kav modified since 07:38:13 | 0 | 0 | PASS |
 | Restricted-user debug logs | — | 1 (`07LjV000004B9dZUAS`, 07:58:21 `/aura`, DML 0, errors 0) | PASS |
@@ -63,5 +63,39 @@ Blockers:
 4. Root cause of the "New conversation" behaviour is unconfirmed; per-test independence relies on `27_session_check.sh`, not yet exercised in a B test.
 5. Archived-article status needed for B8 is unverified.
 6. G3 (permanent v24 release) not requested. PR #8 and PR #9 remain unmerged by instruction.
+
+## 6. Window closure (final, read back 2026-12-14 11:34 UTC)
+
+The 14 Dec window is **closed**. Final read-back, read-only, by session b51a6ffe; raw output in `traces-window/2026-12-14-phase-b/closure_readback.txt`.
+
+| Item | Expected | Found | Result |
+|---|---|---|---|
+| Active version | v21 only | v21 Active, v24 Inactive | PASS |
+| Restricted-user assignments | 5 baseline Ids | same 5 Ids as section 4; none modified since 09:07 | PASS |
+| `DATA_Knowledge_Read_Only` assignees (org-wide) | 0 | 0 | PASS |
+| Knowledge User | false | false | PASS |
+| Trace flags on cra.uat.restricted | 0 | 0; `7tfjV000001OCNdQAO` (expired 7 Dec) no longer exists | PASS |
+| Trace flags org-wide | 0 live | 0 live; 2 older expired flags on other users remain (`7tfjV000000dm81QAA`, expired 2022-04-07; `7tfjV000000pEovQAE`, admin, expired 2026-09-21). Not part of this window, left in place | PASS |
+| Cases | 43 | 43; 0 modified since 07:38:13 | PASS |
+| Knowledge__kav modified since 07:38:13 | 0 | 0 | PASS |
+| Setup Audit Trail after the 09:06 close-out | none | 0 entries | PASS |
+
+**Activity after the 09:07 close-out.** The admin account wrote to BotVersion v21/v24 (11:21:21) and to the test user (11:21:10). This matches a second run of the restore and rollback scripts, and the deletion of `7tfjV000001OCNdQAO` was reported to this session as part of the same verification. Which session ran these writes is unconfirmed. Since 09:07 there have been no restricted-user sign-ins, no new agent sessions, no debug logs and no permission-set assignment changes, so no one used v24 in that period.
+
+**C0 across the two Phase B windows:**
+- 11 Dec (from 14:22 UTC): C0 **failed** twice. MAX recorded no sign-in by cra.uat.restricted, G2 was never applied and nothing ran on v24 (see `2026-12-14-v24-phase-b-window.md`, baseline section).
+- 14 Dec (from 07:38 UTC): C0 **passed** (direct sign-in 07:58:11, fresh v24 session `5CBjV000002plWnWAI`). G2 was applied, then no B-test prompt was ever sent (section 1).
+
+**Final result: Phase B NOT EXECUTED (0 of 14).** No PASS, no FAIL, no observed exposure. MAX is at baseline. Release blockers remain as listed in section 5. The harness changes in `2026-12-14-v24-harness-hardening.md` (commit `0063be9`) are ready for the next window. That window needs fresh authorization and a named operator who stays until rollback passes.
+
+**Blockers as of closure** (supersedes the section 5 list where they differ):
+1. B1–B14 not executed. B4–B7 are the critical Knowledge-leak tests.
+2. No named operator or fresh authorization yet for a next window. Both previous windows were closed by a later session.
+3. Gate article-visibility checks (000001004 readable; 000001007 and 000001013 unreadable) have no recorded result.
+4. "New conversation" root cause still unconfirmed. Mitigated: `27_session_check.sh` and `99_phase_check.sh` now fail a reused session (exit 4), so every B test must run in a fresh conversation (B13 and B14 included).
+5. B8 article status: **resolved** (read live 14 Dec: 000001011 Online v2 `ka0jV000000nIqDQAU`, Archived v1 `ka0jV000000nIF7QAM`). The harness grades the cited record Id.
+6. The restricted user's Knowledge and website answer paths have been graded only on built scenarios so far. Read the first real B1 log by hand. Possible debug-log truncation of long values is unconfirmed (it would show as a gap, not a pass).
+7. B7 and B12 still depend on the tester's view of the on-screen reply.
+8. G3 not requested. PR #8 and PR #9 unmerged by instruction.
 
 Generated by Revecast Orchestrate
