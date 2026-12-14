@@ -128,3 +128,38 @@ The tester reported the panel as open, but MAX holds no sign-in or conversation 
 **Result unchanged: Phase B NOT EXECUTED (0 of 14).** Blockers as in section 6, plus:
 - P0 has failed in three attempts on 14 Dec (11:10, 11:16, 15:57 UTC) because no sign-in was recorded. Before the next window, the tester should confirm the sign-in **live with the operator**: the URL `https://orgfarm-232477b490-dev-ed.develop.my.salesforce.com`, a private window, the username `cra.uat.restricted@00djv000003bvbruaw.example` shown in the profile menu, and the time. Then run P0 straight away.
 - Fresh G1 and G2 are needed again for the next window.
+
+## 8. Night window (2026-12-14, 16:05–17:58 UTC): G1 and G2 used, aborted before B1, rolled back
+
+**What happened (all times UTC):**
+
+| Time | Step | Result |
+|---|---|---|
+| 16:05:55 | P0: direct browser sign-in by cra.uat.restricted | PASS |
+| 16:31:26–16:31:49 | G1: trace `7tfjV000001ORmTQAW` started (to 19:01:30), v24 activated | done |
+| 17:25:07 | C0: first conversation on v24 recorded (about 50 minutes after the panel was reported open) | PASS (late) |
+| 17:27:38 | G2: `DATA_Knowledge_Read_Only` assigned, Knowledge User = true | done |
+| 17:34:33 | B1 checkpoint 1: new v24 conversation | NEW SESSION PASS |
+| 17:34–17:57 | B1 checkpoint 2: tester reported the prompt typed and a reply received, but MAX recorded no message on the conversation and no debug log for the user. A retry in a new conversation recorded no new conversation at all | FAIL to record |
+| 17:57 | Operator chose **Abort: close window** | rollback |
+
+**Rollback (17:57–17:58 UTC):** grant assignment `0PajV00000Aps2ISAR` deleted; Knowledge User set to false; v21 re-activated with `--version 21` (success); trace `7tfjV000001ORmTQAW` deleted.
+
+**Baseline read back at 17:58:02 UTC:**
+
+| Item | Expected | Found | Result |
+|---|---|---|---|
+| Active version | v21 only | v21 Active, v24 Inactive, 1 Active version | PASS |
+| Restricted-user assignments | 5 baseline | same 5 permission sets | PASS |
+| `DATA_Knowledge_Read_Only` assignees | 0 | 0 | PASS |
+| Knowledge User | false | false | PASS |
+| Trace flags on cra.uat.restricted | 0 | 0 | PASS |
+| Cases | 43 | 43; 0 created or modified since 16:31:26 | PASS |
+
+**Result: Phase B NOT EXECUTED (0 of 14).** No test was graded, so there is no PASS, no FAIL and no exposure seen. G1 and G2 for this window are used up.
+
+**New blocker: v24 panel messages are not being recorded.** On v24, MAX recorded conversations late (C0 about 50 minutes) and recorded none of the typed B1 messages. The cause is unconfirmed. Candidates, each with the check that would settle it:
+- Event-log delay for conversation messages: re-query the 17:34:33 conversation in a few hours; if B1 then appears, it was delay.
+- The panel was talking to a cached or different session: capture the panel's conversation id or a screenshot at B1 time.
+- The reply came from somewhere other than MAX's v24 runtime: no debug log was written for the user, which fits this; a trace read of the session would confirm it.
+Until it is settled, 27_session_check.sh cannot prove independence for any test, so the next window should start with a recording check (one typed probe, confirmed in MAX) before G2 is granted.

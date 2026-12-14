@@ -5,3 +5,5 @@ Mon Dec 14 08:01:01 UTC 2026 | e4a294a9 | phase-b | C0 PASS session 5CBjV000002p
 2026-12-14T11:16:38Z | e4a294a9 | C0 recheck | FAIL: still 0 restricted-user sign-ins (0 sign-ins by any user since 10:30Z) and 0 v24 conversations; polled to 11:16:35Z; no grant
 2026-12-14T15:57:01Z | e4a294a9 | P0 check | v21 Active; 27_session_check since 15:00Z: 0 ruser sign-ins, 0 v21 conversations; ruser last sign-in 07:58:11Z; no org change; G1/G2 held
 2026-12-14T16:00:30Z | e4a294a9 | stop for today | P0 failed (no ruser sign-in since 07:58:11Z); G1/G2 unused; baseline read-back PASS 15:59:43Z; Phase B NOT EXECUTED 0/14
+2026-12-14T17:57:30Z | e4a294a9 | abort window | operator chose Abort after B1 recording failure; grant 0PajV00000Aps2ISAR deleted, Knowledge User false, v21 re-activated --version 21, trace 7tfjV000001ORmTQAW deleted
+2026-12-14T17:58:02Z | e4a294a9 | baseline read-back | PASS: v21 only Active, v24 Inactive, 5 assignments, 0 Knowledge assignees, Knowledge User false, 0 traces, Cases 43 (0 changed since 16:31:26Z); Phase B NOT EXECUTED 0/14
