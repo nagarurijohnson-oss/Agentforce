@@ -10,7 +10,10 @@
 #              conversation's own EngagedSession event, own Welcome, opened after the previous test's prompt.
 #              A reused conversation is "FAIL (REUSED SESSION)" and the gate exits 4: the test does not count.
 #   version  - v24 is the only Active version and the conversation is recorded against v24
-#   identity - the conversation's only chatting user is cra.uat.restricted (ConversationDefinitionEventLog.User)
+#   identity - no other user is named on the conversation. ConversationDefinitionEventLog.User is NOT required (MAX fills
+#              it on at most one row); attribution rests on the pre-grant checkpoint (27 PROBE: fresh sign-in + message)
+#   trace    - a trace flag on cra.uat.restricted covered the window (else "no-trace-flag" evidence gap, exit 3);
+#              debug logs are secondary evidence: they show the Flows run, never whether a test counted
 #   prompt   - the typed message matches the checklist prompt
 #   actions  - Flows run under cra.uat.restricted between that prompt and the next (debug logs): interviews, subflow
 #              elements (Call_Knowledge_Answer / Call_Website_Answer), outcome variables, DML and errors
@@ -38,6 +41,7 @@ else
   echo "Org $O | agent $AGENT | v$CANDIDATE=$VC | Phase $PH | since $T | Active now: [$A]"
   collect_conv "$D" "$T"
   [ "$PH" = B ] && collect_kmap "$D"
+  collect_trace "$D" "$T"
   q "SELECT Id,StartTime FROM ApexLog WHERE LogUserId='$RUSER_ID' AND StartTime>=$T${UNTIL:+ AND StartTime<=$UNTIL} ORDER BY StartTime" > "$D/apexlogs.json"
   for id in $(python3 -c "import json,sys;print(' '.join(r['Id'] for r in json.load(open(sys.argv[1]))['result']['records']))" "$D/apexlogs.json"); do
     [ -s "$D/logs/$id.log" ] || sf apex get log --log-id $id --target-org $O > "$D/logs/$id.log" 2>/dev/null

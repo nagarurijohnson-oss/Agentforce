@@ -1,0 +1,54 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002pzt7WAA"
+        },
+        "Id": "5CBjV000002pzt7WAA",
+        "SessionStartTime": "2026-12-14T16:06:17.000+0000",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "WasSessionEngaged": false,
+        "SessionStatus": "InProgress"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002q0R0WAI"
+        },
+        "Id": "5CBjV000002q0R0WAI",
+        "SessionStartTime": "2026-12-14T17:25:07.000+0000",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "WasSessionEngaged": false,
+        "SessionStatus": "InProgress"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002pxg4WAA"
+        },
+        "Id": "5CBjV000002pxg4WAA",
+        "SessionStartTime": "2026-12-14T17:33:57.000+0000",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "WasSessionEngaged": false,
+        "SessionStatus": "InProgress"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002q4pZWAQ"
+        },
+        "Id": "5CBjV000002q4pZWAQ",
+        "SessionStartTime": "2026-12-14T17:34:33.000+0000",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "WasSessionEngaged": false,
+        "SessionStatus": "InProgress"
+      }
+    ],
+    "totalSize": 4,
+    "done": true
+  },
+  "warnings": []
+}

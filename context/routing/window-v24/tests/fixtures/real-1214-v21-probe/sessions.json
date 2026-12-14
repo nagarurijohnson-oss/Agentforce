@@ -1,0 +1,21 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ConversationDefinitionSession",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionSession/5CBjV000002pzt7WAA"
+        },
+        "Id": "5CBjV000002pzt7WAA",
+        "SessionStartTime": "2026-12-14T16:06:17.000+0000",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "WasSessionEngaged": false,
+        "SessionStatus": "InProgress"
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

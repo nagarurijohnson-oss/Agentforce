@@ -21,10 +21,12 @@ active_versions(){ q "SELECT VersionNumber FROM BotVersion WHERE BotDefinition.D
 version_status(){ q "SELECT Status FROM BotVersion WHERE BotDefinition.DeveloperName='$AGENT' AND VersionNumber=$1" | python3 -c "import json,sys;r=json.load(sys.stdin)['result']['records'];print(r[0]['Status'] if r else 'missing')"; }
 # --- Evidence collection for evidence_lib.py (read-only SOQL; added 2026-12-14). Each writes into folder $1.
 EVF="ParentId,ConversationDefinitionId,EventDateTime,EventTimestamp,LogType,User,EventLabel,EventUuid,PreviousEventLogUuid,ConversationTurn,StepType"
+# Session fields: WasSessionEngaged/SessionStatus are read by the pre-grant checkpoint (27 PROBE).
+SVF="Id,SessionStartTime,ConversationDefinitionId,WasSessionEngaged,SessionStatus"
 vid(){ q "SELECT Id FROM BotVersion WHERE BotDefinition.DeveloperName='$AGENT' AND VersionNumber=$1" | python3 -c "import json,sys;r=json.load(sys.stdin)['result']['records'];print(r[0]['Id'] if r else '')"; }
 collect_conv(){ # $1 dir, $2 since: conversations opened since, and every event since. Optional UNTIL=<UTC> bounds a past window.
   local U1="" U2=""; [ -n "${UNTIL:-}" ] && { U1=" AND SessionStartTime<=$UNTIL"; U2=" AND EventDateTime<=$UNTIL"; }
-  q "SELECT Id,SessionStartTime,ConversationDefinitionId FROM ConversationDefinitionSession WHERE SessionStartTime>=$2$U1 ORDER BY SessionStartTime" > "$1/sessions.json"
+  q "SELECT $SVF FROM ConversationDefinitionSession WHERE SessionStartTime>=$2$U1 ORDER BY SessionStartTime" > "$1/sessions.json"
   q "SELECT $EVF FROM ConversationDefinitionEventLog WHERE EventDateTime>=$2$U2 ORDER BY EventDateTime" > "$1/events.json"
   python3 -c "import json,sys;[json.load(open(sys.argv[1]+'/'+f))['result'] for f in ('sessions.json','events.json')]" "$1" \
     || { echo "STOP: conversation query failed (see $1/sessions.json, events.json)"; exit 2; }
@@ -32,7 +34,7 @@ collect_conv(){ # $1 dir, $2 since: conversations opened since, and every event 
   # conversation and its full event history too.
   local P=$(python3 -c "import json,sys;S={r['Id'] for r in json.load(open(sys.argv[1]+'/sessions.json'))['result']['records']};print(','.join(sorted({\"'\"+r['ParentId']+\"'\" for r in json.load(open(sys.argv[1]+'/events.json'))['result']['records'] if r['ParentId'] not in S})))" "$1")
   if [ -n "$P" ]; then
-    q "SELECT Id,SessionStartTime,ConversationDefinitionId FROM ConversationDefinitionSession WHERE Id IN ($P)" > "$1/sessions_parent.json"
+    q "SELECT $SVF FROM ConversationDefinitionSession WHERE Id IN ($P)" > "$1/sessions_parent.json"
     q "SELECT $EVF FROM ConversationDefinitionEventLog WHERE ParentId IN ($P)${UNTIL:+ AND EventDateTime<=$UNTIL} ORDER BY EventDateTime" > "$1/events_parent.json"
     python3 - "$1" <<'PY2' || { echo "STOP: parent conversation query failed"; exit 2; }
 import json,sys
@@ -55,4 +57,11 @@ import json,sys
 d=sys.argv[1]; g=lambda n:[{k:v for k,v in r.items() if k!='attributes'} for r in json.load(open(f"{d}/k_{n}.json"))['result']['records']]
 json.dump({'online':g('online'),'draft':g('draft'),'archived':g('archived')},open(f"{d}/kmap.json",'w'),indent=1)
 PY
+}
+collect_trace(){ # $1 dir, $2 since: trace flags on the restricted user that were live at or after $2 (Tooling API).
+  qt "SELECT Id,StartDate,ExpirationDate,LogType,DebugLevel.DeveloperName FROM TraceFlag WHERE TracedEntityId='$RUSER_ID' AND ExpirationDate>=$2" > "$1/trace.json"
+  python3 -c "import json,sys;json.load(open(sys.argv[1]))['result']['records']" "$1/trace.json" || { echo "STOP: TraceFlag query failed (see $1/trace.json)"; exit 2; }
+}
+loginas_count(){ # $1 since: Setup Audit Trail "Login As" entries (a test must run from a direct sign-in)
+  q "SELECT COUNT() FROM SetupAuditTrail WHERE CreatedDate>=$1 AND Action LIKE '%suOrg%'" | python3 -c "import json,sys;print(json.load(sys.stdin)['result']['totalSize'])"
 }

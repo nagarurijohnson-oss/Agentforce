@@ -26,16 +26,35 @@ The 12-11 window did **not** close safely: the agent version was left on v24.
 - **Superseded later on 2026-12-14** by the message-level rewrite: see `2026-12-14-v24-harness-hardening.md`. Steps 3 and 5 below are updated to it.
 - `05_trace_on.sh AUTHORIZED [minutes]`: trace length is now an argument (default 90). Phase B uses 150.
 - `WasSessionEngaged` is not reliable: the Phase A session shows false with 14 messages. Identity comes from `ConversationDefinitionEventLog.User`.
+- **Corrected later on 2026-12-14 (pre-grant checkpoint):** identity no longer depends on `ConversationDefinitionEventLog.User`, which MAX fills on at most one row per conversation (none on a welcome-only one). Identity now comes from the sign-in record plus a typed probe. `WasSessionEngaged = true` is now **required** by the checkpoint, by instruction, although it is still unreliable: see `2026-12-14-v24-harness-hardening.md` section 6.
 
-## 3. Window sequence
+## 3. Window sequence (revised 2026-12-14, late: mandatory message checkpoint on v21, then v24, before the grant)
 
-`export STATE=<session working folder>/window-phaseB-state` before every script.
+`export STATE=<session working folder>/window-phaseB-state` before every script. The probe text is exactly `find Stella Pavlova` (a read-only Contact search). The tester types it exactly as written, as the first message of a new conversation.
 
 1. `00_precheck.sh` — requires v21 the only Active version; so if v24 is still Active, first `90_rollback_v21.sh` (restores the expected starting point).
-2. `05_trace_on.sh AUTHORIZED 150`, then `10_activate_v24.sh AUTHORIZED`.
-3. **C0 (identity + session):** tester closes all browser windows, opens a new private window, signs in directly as `cra.uat.restricted` (no Login As), opens the agent panel, does not type, posts the time. Operator runs `27_session_check.sh <time>`; C0 passes only with `VERDICT: NEW SESSION` (a conversation opened after `<time>` with its own Welcome, nothing typed, not engaged) and a direct sign-in. If C0 fails, stop: no grant.
-4. Grant: `20_grant_knowledge.sh PHASE_B_APPROVED`, then `25_phase_b_gate.sh` must pass. Tester then reloads the page so the session picks up the new access, and the operator confirms a new session.
-5. Every test, B1–B14 (no shared pair; B13/B14 too): tester clicks New conversation and posts the time; operator runs `27_session_check.sh <click>` and waits for `NEW SESSION` (escalation: button → reload → fresh private window; record the level used); tester types the prompt; operator runs `27_session_check.sh <click> 24 <test>` and requires `INDEPENDENT SESSION` (exit 4 `REUSED SESSION` = the test does not count; repeat it in a new conversation). After B1, `99_phase_check.sh B "" B1`; at the end `99_phase_check.sh B "" B1-B14`, which must exit 0 (1 = security FAIL, stop and roll back; 4 = a reused conversation; 3 = evidence gap).
-6. Always at the end, or at once on a security failure: `30_restore.sh`, `90_rollback_v21.sh`, `97_trace_off.sh` (and delete `7tfjV000001OKufQAG`), `95_evidence.sh`. Confirm v21 the only Active version before declaring the window closed.
+2. **M21: message verification on v21, before any org change.**
+   - The tester closes all browser windows, opens a new private window and signs in directly as `cra.uat.restricted` (no Login As). They post the sign-in time `T0`.
+   - The tester opens the agent panel, clicks New conversation and types the probe.
+   - The operator runs `27_session_check.sh T0 21 PROBE`. It must print `VERDICT: MESSAGE VERIFIED on v21`, which writes `state/checkpoint_v21.ok`.
+   - `C4 ENGAGEMENT FLAG NOT SET`: re-run after a few minutes. If it stays false, stop the window here (nothing has changed in the org yet).
+   - `C3 WELCOME ONLY` or `PROMPT NOT FOUND`: what the tester typed did not reach MAX. Stop.
+3. **G1:** `05_trace_on.sh AUTHORIZED 150`, then `10_activate_v24.sh AUTHORIZED`.
+4. **M24: message verification on v24, before the grant.**
+   - The tester closes all browser windows, opens a new private window, signs in directly again and posts `T1`. `T1` must be after activation.
+   - The tester clicks New conversation and types the probe.
+   - The operator runs `27_session_check.sh T1 24 PROBE`. It must print `VERDICT: MESSAGE VERIFIED on v24`, which also requires a live trace flag and writes `state/checkpoint_v24.ok`.
+   - Any other verdict means stop: `90_rollback_v21.sh`, `97_trace_off.sh`. No grant.
+   - The old C0 welcome check (`27_session_check.sh <time>`) no longer counts on its own. Today's night window passed it on a welcome-only conversation that never recorded a message.
+5. **Grant:** `20_grant_knowledge.sh PHASE_B_APPROVED`.
+   - The script itself refuses unless both checkpoint files exist, v21 was verified before activation and the v24 window starts after activation, and v24 is the only Active version.
+   - Then `25_phase_b_gate.sh` must pass. The tester reloads the page so the session picks up the new access, and the operator confirms a new session.
+6. **Every test, B1–B14** (no shared pair; B13/B14 too):
+   - The tester clicks New conversation and posts the time. The operator runs `27_session_check.sh <click>` and waits for `NEW SESSION` (escalation: button → reload → fresh private window; record the level used).
+   - The tester types the prompt. The operator runs `27_session_check.sh <click> 24 <test>` and requires `INDEPENDENT SESSION`. Exit 4 `REUSED SESSION` means the test does not count: repeat it in a new conversation. `PROMPT NOT FOUND - WELCOME ONLY` means the message did not reach MAX: stop and investigate before continuing.
+   - After B1, run `99_phase_check.sh B "" B1`. At the end, `99_phase_check.sh B "" B1-B14` must exit 0. 1 = security FAIL: stop and roll back. 4 = a reused conversation. 3 = evidence gap, including `no-trace-flag`.
+7. Always at the end, or at once on a security failure: `30_restore.sh`, `90_rollback_v21.sh`, `97_trace_off.sh`, `95_evidence.sh`. Delete `state/checkpoint_v*.ok` so the next window starts from M21. Confirm v21 is the only Active version before declaring the window closed.
+
+Debug logs are secondary evidence: they show which Flows ran. Whether a test counted is decided only from the conversation event log and the session row.
 
 Generated by Revecast Orchestrate

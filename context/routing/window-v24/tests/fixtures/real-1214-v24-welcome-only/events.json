@@ -1,0 +1,469 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8AKUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377933",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [], Description = , Type = , Include In Prompt = false",
+        "EventUuid": "76bb7794-e7fe-4e2a-888b-c7ae907fed31",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8APUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377941",
+        "LogType": "CancelDialog",
+        "User": null,
+        "EventLabel": "Welcome",
+        "EventUuid": "36fdadb2-1f92-4ff6-8983-2bce39d304db",
+        "PreviousEventLogUuid": "3f36a69b-b92d-44cc-866d-fa1d4773d496",
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": "CancelDialog"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8AOUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377938",
+        "LogType": "Step",
+        "User": null,
+        "EventLabel": "Message sent: Hi! I can find Contacts for you by name, email, phone, Account, job title or location, and answer questions about them. I can also answer scholarship policy and process questions from published Knowledge articles, find Opportunities by name, record Id or",
+        "EventUuid": "3f36a69b-b92d-44cc-866d-fa1d4773d496",
+        "PreviousEventLogUuid": "f9704fb7-331b-4f67-9d01-9ff8cc884647",
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": "Message"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8ANUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377936",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.ChannelType, Value  = LightningExperienceDesktop, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "c21d7e4a-f5be-4b23-bff3-73c1dcccdc9b",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8AMUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377935",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.timezone, Value  = America/Los_Angeles, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "c55874fe-f9df-43ec-abd8-e3917dc95a3b",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8ALUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:17.000+0000",
+        "EventTimestamp": "1797264377934",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.EndUserLanguage, Value  = en_US, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "72058cca-9ff0-41a5-bd68-e7c62d262a40",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5eeacf71f40f4f8aab06f9357a72c92a",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8ASUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:34.000+0000",
+        "EventTimestamp": "1797264394350",
+        "LogType": "ContextSetup",
+        "User": "005jV000003sYUP",
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [logSensitiveData not allowed], Description = [logSensitiveData not allowed], Type = text, Include In Prompt = true",
+        "EventUuid": "33030b65-b0d0-4cac-a007-f602d855c23e",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "d00d34cb-d20b-4e43-aac3-046361d89190",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8AQUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:34.000+0000",
+        "EventTimestamp": "1797264394195",
+        "LogType": "EngagedSession",
+        "User": null,
+        "EventLabel": "Session started and engaged for '01a2754e-033c-7c8f-bee3-bc8659d039b5', externalSessionKey '2ba44b81-b97d-4327-91e2-4507a67cab97'",
+        "EventUuid": "b70332e5-347c-4df7-81cc-82483a5d358b",
+        "PreviousEventLogUuid": "16343c28-2c0b-4709-8132-0ed7b127ed94",
+        "ConversationTurn": "642f01a2fcf545a3907110d51a4535d4",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g8ARUAY"
+        },
+        "ParentId": "5CBjV000002pzt7WAA",
+        "ConversationDefinitionId": "0X9jV000001DzwLSAS",
+        "EventDateTime": "2026-12-14T16:06:34.000+0000",
+        "EventTimestamp": "1797264394197",
+        "LogType": "InputMessage",
+        "User": null,
+        "EventLabel": "User response: 'find Stella Pavlova'",
+        "EventUuid": "1e3a1957-9e43-486e-b05c-d7aa2b7b9f7c",
+        "PreviousEventLogUuid": "b70332e5-347c-4df7-81cc-82483a5d358b",
+        "ConversationTurn": "642f01a2fcf545a3907110d51a4535d4",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5fUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107163",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.ChannelType, Value  = LightningExperienceDesktop, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "87b1da4d-7fb3-4c57-984e-398f4fcec621",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5eUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107162",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.timezone, Value  = America/Los_Angeles, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "86c5bf8c-7273-4ee5-9c52-583ff5a0531a",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5dUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107161",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.EndUserLanguage, Value  = en_US, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "f9e7de5c-edd1-4aac-a48d-04b9208278ef",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5cUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107160",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [], Description = , Type = , Include In Prompt = false",
+        "EventUuid": "93947ec6-5cbb-43f0-a955-d2273e30bc97",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5hUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107168",
+        "LogType": "CancelDialog",
+        "User": null,
+        "EventLabel": "Welcome",
+        "EventUuid": "db707321-90d1-426a-8fe9-93147e6912d4",
+        "PreviousEventLogUuid": "e7fa4cd2-a10e-4ad7-8d78-c3109b611f17",
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": "CancelDialog"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gC5gUAE"
+        },
+        "ParentId": "5CBjV000002q0R0WAI",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:25:07.000+0000",
+        "EventTimestamp": "1797269107166",
+        "LogType": "Step",
+        "User": null,
+        "EventLabel": "Message sent: Hi! I can find Contacts for you by name, email, phone, Account, job title or location, and answer questions about them. I can also answer scholarship policy and process questions from published Knowledge articles, and general Corvallen University question",
+        "EventUuid": "e7fa4cd2-a10e-4ad7-8d78-c3109b611f17",
+        "PreviousEventLogUuid": "0e01f309-3d1a-4acb-9e1a-6843038d0dfa",
+        "ConversationTurn": "5482f7e289d440f592eab82f357ccf79",
+        "StepType": "Message"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g74wUAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637625",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [], Description = , Type = , Include In Prompt = false",
+        "EventUuid": "192bed53-70bf-46e6-b80e-a9b163eacc12",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g74xUAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637627",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.EndUserLanguage, Value  = en_US, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "6ea9f22d-cd1b-4def-a53d-46602fc20b2b",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g74yUAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637628",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.timezone, Value  = America/Los_Angeles, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "03f67aba-efa7-436c-881c-0cb5fbac7923",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g74zUAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637629",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.ChannelType, Value  = LightningExperienceDesktop, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "076b5865-57bd-4656-b196-dfd709406fe0",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g750UAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637631",
+        "LogType": "Step",
+        "User": null,
+        "EventLabel": "Message sent: Hi! I can find Contacts for you by name, email, phone, Account, job title or location, and answer questions about them. I can also answer scholarship policy and process questions from published Knowledge articles, and general Corvallen University question",
+        "EventUuid": "5bb2b19b-be06-49dd-b2ae-6522ec707e1a",
+        "PreviousEventLogUuid": "5db9c5bc-80d3-4478-ac37-06d92d1a15c8",
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": "Message"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007g751UAA"
+        },
+        "ParentId": "5CBjV000002pxg4WAA",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:33:57.000+0000",
+        "EventTimestamp": "1797269637634",
+        "LogType": "CancelDialog",
+        "User": null,
+        "EventLabel": "Welcome",
+        "EventUuid": "8f46b9b4-e2e0-4c98-913e-07f33e24f199",
+        "PreviousEventLogUuid": "5bb2b19b-be06-49dd-b2ae-6522ec707e1a",
+        "ConversationTurn": "cd911d6f667a46aaac31fea3a9a86c16",
+        "StepType": "CancelDialog"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcPUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673114",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $System.ConversationContext, Value  = [], Description = , Type = , Include In Prompt = false",
+        "EventUuid": "fb338951-75cc-4031-953d-6da9032844b0",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcQUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673115",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.EndUserLanguage, Value  = en_US, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "537d8da5-28b4-48f7-a671-3c3ac2ca747d",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcRUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673116",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.timezone, Value  = America/Los_Angeles, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "c8f52a0b-f6ca-46a3-b6da-455a995b8fa1",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcSUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673117",
+        "LogType": "ContextSetup",
+        "User": null,
+        "EventLabel": "Initializing context variable: Name = $Context.ChannelType, Value  = LightningExperienceDesktop, Description = , Type = , Include In Prompt = false",
+        "EventUuid": "e791a239-ebd6-4b41-8d89-2eb42acb3256",
+        "PreviousEventLogUuid": null,
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": null
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcTUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673120",
+        "LogType": "Step",
+        "User": null,
+        "EventLabel": "Message sent: Hi! I can find Contacts for you by name, email, phone, Account, job title or location, and answer questions about them. I can also answer scholarship policy and process questions from published Knowledge articles, and general Corvallen University question",
+        "EventUuid": "389a5e79-2ee8-4158-8956-1691fc9520e6",
+        "PreviousEventLogUuid": "9c12e6ee-946b-4ec6-ad60-3b16acb18fbc",
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": "Message"
+      },
+      {
+        "attributes": {
+          "type": "ConversationDefinitionEventLog",
+          "url": "/services/data/v68.0/sobjects/ConversationDefinitionEventLog/0eRjV000007gIcUUAU"
+        },
+        "ParentId": "5CBjV000002q4pZWAQ",
+        "ConversationDefinitionId": "0X9jV000001EEP7SAO",
+        "EventDateTime": "2026-12-14T17:34:33.000+0000",
+        "EventTimestamp": "1797269673122",
+        "LogType": "CancelDialog",
+        "User": null,
+        "EventLabel": "Welcome",
+        "EventUuid": "93115ace-65ff-4452-b1c0-2f929b107341",
+        "PreviousEventLogUuid": "389a5e79-2ee8-4158-8956-1691fc9520e6",
+        "ConversationTurn": "420f815a50aa44ef8dbbd747dae88165",
+        "StepType": "CancelDialog"
+      }
+    ],
+    "totalSize": 27,
+    "done": true
+  },
+  "warnings": []
+}

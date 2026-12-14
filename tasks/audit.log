@@ -7,3 +7,4 @@ Mon Dec 14 08:01:01 UTC 2026 | e4a294a9 | phase-b | C0 PASS session 5CBjV000002p
 2026-12-14T16:00:30Z | e4a294a9 | stop for today | P0 failed (no ruser sign-in since 07:58:11Z); G1/G2 unused; baseline read-back PASS 15:59:43Z; Phase B NOT EXECUTED 0/14
 2026-12-14T17:57:30Z | e4a294a9 | abort window | operator chose Abort after B1 recording failure; grant 0PajV00000Aps2ISAR deleted, Knowledge User false, v21 re-activated --version 21, trace 7tfjV000001ORmTQAW deleted
 2026-12-14T17:58:02Z | e4a294a9 | baseline read-back | PASS: v21 only Active, v24 Inactive, 5 assignments, 0 Knowledge assignees, Knowledge User false, 0 traces, Cases 43 (0 changed since 16:31:26Z); Phase B NOT EXECUTED 0/14
+2026-12-14T18:36:38Z | b51a6ffe | harness | pre-grant PROBE checkpoint (27/evidence_lib), EventLog.User optional, trace evidence in 27/99, grant guard in 20, 29 regression cases, runbook M21/M24; suite 64/64; MAX unchanged

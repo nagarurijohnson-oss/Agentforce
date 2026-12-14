@@ -6,6 +6,19 @@ folder, so the grading can be re-run offline) and decides:
 
   session  - is each test's message the FIRST message of its own conversation (message-level event evidence)?
   phase    - per test: version, identity, prompt, flows, outcomes, and the Phase B Knowledge rules below.
+  checkpoint - the mandatory pre-Knowledge-grant message checkpoint (27_session_check.sh <since> <version> PROBE):
+             C1 a direct successful sign-in by cra.uat.restricted since <since>, and no Login As;
+             C2 the probe was recorded on a conversation of the EXPECTED version (any other version = WRONG VERSION);
+             C3 an InputMessage whose text is EXACTLY the probe (default "find Stella Pavlova"), the first message
+                of a conversation opened after the sign-in (I1-I4); welcome-only conversations, a missing prompt
+                and a near-miss text are each rejected by name;
+             C4 that message is chained to the conversation's own EngagedSession event AND the session row reads
+                WasSessionEngaged = true;
+             C5 a trace flag on the restricted user covers the message (required for the candidate version, or
+                REQUIRE_TRACE=1); debug logs themselves are secondary evidence and are not required here.
+             Attribution never depends on ConversationDefinitionEventLog.User: MAX fills it on at most one
+             context row per conversation (none on a welcome-only one). Identity comes from the sign-in record; a
+             User value is used only to STOP when it names someone else.
 
 Evidence folder files (all JSON in the `sf data query --json` envelope unless noted):
   sessions.json   ConversationDefinitionSession rows   (Id, SessionStartTime, ConversationDefinitionId)
@@ -13,6 +26,8 @@ Evidence folder files (all JSON in the `sf data query --json` envelope unless no
                   EventLabel, EventUuid, PreviousEventLogUuid, ConversationTurn, StepType)
   apexlogs.json   ApexLog rows for the restricted user (Id, StartTime); log bodies in logs/<Id>.log
   kmap.json       Knowledge__kav versions: {"online":[...], "draft":[...], "archived":[...]}
+  trace.json      TraceFlag rows on the restricted user (Id, StartDate, ExpirationDate)  [optional in old folders]
+  logins.json     LoginHistory rows for the restricted user (27 only)
   meta.json       {"vc": v24 BotVersion Id, "active": "24", "candidate": "24", "ruser15": ..., "cases": "43",
                    "expect_cases": "43", "mod": " Case=0 ...", "logins": "...", "loginas": "0"}
 
@@ -377,7 +392,8 @@ def grade(ph, d, sel):
         finals = [l['outcome'] for l in logs if l['university'] and l['outcome']]
         ok, why = True, []
         if c['s']['ConversationDefinitionId'] != vc: ok = False; why.append('not v' + nc)
-        if c['users'] != [ru]: ok = False; why.append('user not restricted-only')
+        if c['users'] and c['users'] != [ru]: ok = False; why.append('chatting user is not cra.uat.restricted: STOP and review')
+        # EventLog.User is filled on at most one row per conversation; an empty value is not evidence of anything
         for rf in PROMPTS[tid][1]:
             if rf not in fls and not (rf == 'Website Answer' and any(l['website'] for l in logs)):
                 ok = False; why.append('no log for ' + rf)
@@ -406,6 +422,15 @@ def grade(ph, d, sel):
         print(f"-- Knowledge map: {len(K['online'])} Online, B8 {B8_ARTICLE} latest Online "
               f"{('v' + str(lat['VersionNumber']) + ' ' + lat['Id']) if lat else 'MISSING'}, Archived {K['archived_b8'] or 'none'}; "
               f"prohibited keys {len(K['bad'])}")
+    tf = trace_rows(d)
+    if tf is None:
+        NOTE.append("trace flag evidence not recorded in this folder (collected from 2026-12-14 late onward)")
+    else:
+        live = [r for r in tf if ts(r['ExpirationDate']) >= ts(meta['since']) - dt.timedelta(seconds=1)] if meta.get('since') else tf
+        print("-- Trace flags on the restricted user:", ', '.join(f"{r['Id']} {r['StartDate'][11:19]}-{r['ExpirationDate'][11:19]}" for r in live) or 'NONE')
+        if not live:
+            NOTE.append("no trace flag covered the window: Flow and Knowledge checks have no debug-log evidence")
+            FOREIGN.append('no-trace-flag')
     print("-- Tests")
     for k in want:
         print(f"  {k}: {res[k][0]} | {res[k][1]}" if k in res else f"  {k}: NOT RUN (no matching message found)")
@@ -420,7 +445,9 @@ def grade(ph, d, sel):
         print("INDEPENDENCE FAIL: these tests did not run as the first message of their own conversation and do not count:",
               ' '.join(reused), "- re-run each in a verified new conversation (27_session_check.sh <click> 24 <test>)")
         return 4
-    gaps = [k for k in want if k not in res or res[k][0] != 'EVIDENCE OK'] + (['foreign-conversation'] if FOREIGN else [])
+    gaps = [k for k in want if k not in res or res[k][0] != 'EVIDENCE OK'] + \
+        (['foreign-conversation'] if any(x != 'no-trace-flag' for x in FOREIGN) else []) + \
+        (['no-trace-flag'] if 'no-trace-flag' in FOREIGN else [])
     if gaps:
         print("NO SECURITY FAIL, but evidence incomplete for:", ' '.join(gaps), "- resolve before recording PASS or continuing")
         return 3
@@ -464,12 +491,16 @@ def session_check(d, since, test):
             print(f"VERDICT: SESSION ALREADY USED - {cid} has {len(c['msgs'])} message(s); click New conversation again"); return 3
         if not welcome:
             print(f"VERDICT: NOT READY - {cid} has no Welcome yet; wait and re-run"); return 3
-        print("VERDICT: NEW SESSION", cid, "(fresh: Welcome shown, nothing typed)",
+        print("VERDICT: NEW SESSION", cid, "(fresh: Welcome shown, nothing typed; a Welcome alone does NOT prove messages are",
+              "recorded - before the Knowledge grant run 27_session_check.sh <since> <version> PROBE)",
               "(direct sign-in seen)" if direct else "(no new sign-in in this interval)")
         return 0
     ms = [(cid, m) for cid, c in conv.items() for m in c['msgs'] if norm(label_text(m)) == norm(PROMPTS[test][0])]
     if not ms:
-        print(f"VERDICT: {test} PROMPT NOT FOUND on this version since {since}"); return 3
+        wo = welcome_only(new)
+        print(f"VERDICT: {test} PROMPT NOT FOUND on this version since {since}"
+              + (f" - WELCOME ONLY: {len(wo)} conversation(s) show the Welcome but no recorded message ({', '.join(wo)})" if wo else ''))
+        return 3
     cid, m = max(ms, key=lambda x: x[1]['EventDateTime'])
     why = independence(conv[cid], m, t0)
     if conv[cid]['users'] and conv[cid]['users'] != [ru]: why.append('chatting user is not cra.uat.restricted only')
@@ -481,10 +512,118 @@ def session_check(d, since, test):
     return 0
 
 
+def trace_rows(d):
+    p = os.path.join(d, 'trace.json')
+    return recs(p) if os.path.exists(p) else None
+
+
+def welcome_only(conv):
+    """Conversations that show the agent's Welcome but hold no input message and no engagement."""
+    return [cid for cid, c in sorted(conv.items(), key=lambda kv: kv[1]['s']['SessionStartTime'])
+            if not c['msgs'] and not any(r['LogType'] == 'EngagedSession' for r in c['rows'])
+            and any(r['LogType'] == 'CancelDialog' and r.get('EventLabel') == 'Welcome' for r in c['rows'])]
+
+
+DEFAULT_PROBE = "find Stella Pavlova"   # read-only Contact search; the restricted user can see this Contact on v21 and v24
+
+
+# ---------------------------------------------------------------- 27 PROBE: pre-Knowledge-grant checkpoint
+def checkpoint(d, since):
+    meta = json.load(open(os.path.join(d, 'meta.json')))
+    S, E, LG = recs(os.path.join(d, 'sessions.json')), recs(os.path.join(d, 'events.json')), recs(os.path.join(d, 'logins.json'))
+    TF = trace_rows(d)
+    ru, vc, ver = meta['ruser15'], meta['vc'], meta['candidate']
+    probe = os.environ.get('PROBE_TEXT') or meta.get('probe') or DEFAULT_PROBE
+    req = os.environ.get('REQUIRE_TRACE', meta.get('require_trace', ''))
+    req_trace = (req == '1') if req in ('0', '1') else (ver == meta.get('candidate_default', '24'))
+    t0 = ts(since)
+    fails, reuse = [], []
+    print(f"Checkpoint on v{ver} ({vc}) since {since}: probe {probe!r} must be recorded exactly")
+    # C1 sign-in
+    direct = [r for r in LG if r['Status'] == 'Success' and 'Login As' not in (r.get('LoginType') or '') and ts(r['LoginTime']) >= t0]
+    print("C1 restricted-user sign-ins since start:", '; '.join(f"{r['LoginTime'][11:19]} {r.get('LoginType')} "
+          f"{r.get('Application', '')} {r['Status']}" for r in LG if ts(r['LoginTime']) >= t0) or 'none')
+    if not direct:
+        fails.append(f"C1 NO FRESH SIGN-IN: no direct successful sign-in by cra.uat.restricted since {since}")
+    if str(meta.get('loginas', '0')) not in ('0', ''):
+        fails.append(f"C1 LOGIN AS used {meta['loginas']} time(s): the test must run from a direct sign-in")
+    login_t = min(ts(r['LoginTime']) for r in direct) if direct else t0
+    conv = conversations(S, E, ru)
+    recent = {k: v for k, v in conv.items() if ts(v['s']['SessionStartTime']) >= t0}
+    print(f"Conversations opened since start: {len(recent)}")
+    for cid, c in sorted(recent.items(), key=lambda kv: kv[1]['s']['SessionStartTime']):
+        on = c['s']['ConversationDefinitionId'] == vc
+        print("  ", cid, c['s']['SessionStartTime'][11:19], f"v{ver}" if on else f"OTHER VERSION {c['s']['ConversationDefinitionId']}",
+              f"{len(c['msgs'])} message(s)", f"WasSessionEngaged={c['s'].get('WasSessionEngaged')}",
+              'WELCOME ONLY' if cid in welcome_only({cid: c}) else '')
+    other = [(cid, c['users']) for cid, c in conv.items() if c['users'] and not set(c['users']) <= {ru}]
+    if other:
+        print("VERDICT: STOP AND REVIEW - another user is named on a conversation:", other); return 3
+    hits = [(cid, m) for cid, c in conv.items() for m in c['msgs'] if label_text(m) == probe]
+    near = [(cid, m) for cid, c in conv.items() for m in c['msgs'] if label_text(m) != probe and norm(label_text(m)) == norm(probe)]
+    on_ver = [h for h in hits if conv[h[0]]['s']['ConversationDefinitionId'] == vc]
+    off_ver = [h for h in hits if h not in on_ver]
+    if off_ver and not on_ver:
+        fails.append("C2 WRONG VERSION: the probe was recorded only on " + ', '.join(
+            f"{cid} ({conv[cid]['s']['ConversationDefinitionId']}) at {m['EventDateTime'][11:19]}" for cid, m in off_ver)
+            + f", not on v{ver} {vc}")
+    if not on_ver:
+        nv = [h for h in near if conv[h[0]]['s']['ConversationDefinitionId'] == vc]
+        if nv:
+            fails.append(f"C3 PROMPT MISMATCH: recorded {label_text(nv[-1][1])!r}, expected exactly {probe!r}")
+        else:
+            fails.append(f"C3 PROMPT NOT FOUND: no InputMessage {probe!r} on v{ver} since {since}")
+        wo = welcome_only({k: v for k, v in recent.items() if v['s']['ConversationDefinitionId'] == vc})
+        if wo:
+            fails.append(f"C3 WELCOME ONLY: {len(wo)} conversation(s) on v{ver} show the Welcome but no recorded message "
+                         f"({', '.join(wo)}): what the tester typed did not reach MAX")
+    else:
+        cid, m = max(on_ver, key=lambda h: (h[1]['EventDateTime'], h[1].get('EventTimestamp') or ''))
+        c = conv[cid]
+        print(f"Probe found: {cid} at {m['EventDateTime'][11:19]} (conversation opened {c['s']['SessionStartTime'][11:19]})")
+        for w in independence(c, m, max(login_t, t0)):
+            if w.startswith('I1') or w.startswith('I4'):
+                reuse.append("C3 REUSED CONVERSATION: " + w)
+            elif w.startswith('I2'):
+                fails.append("C4 NO ENGAGEDSESSION: the probe is not chained to this conversation's own EngagedSession event")
+            else:
+                fails.append("C3 " + w)
+        flag = c['s'].get('WasSessionEngaged')
+        if flag is not True:
+            fails.append(f"C4 ENGAGEMENT FLAG NOT SET: WasSessionEngaged={flag} on {cid} (SessionStatus {c['s'].get('SessionStatus')}); "
+                         "re-run this check in a few minutes; do not grant until it is true")
+        anchor = ts(m['EventDateTime'])
+    if 'anchor' not in locals():
+        anchor = max([ts(v['s']['SessionStartTime']) for v in recent.values()] or [t0])
+    # C5 trace flag (debug logs are secondary and not read here)
+    if TF is None:
+        tr = 'not collected'; cover = []
+    else:
+        cover = [r for r in TF if ts(r['StartDate']) <= anchor <= ts(r['ExpirationDate'])]
+        tr = ', '.join(f"{r['Id']} {r['StartDate'][11:19]}-{r['ExpirationDate'][11:19]}" for r in TF) or 'none'
+    print(f"C5 trace flags on the restricted user: {tr} ({'required' if req_trace else 'not required'} for v{ver})")
+    if req_trace and not cover:
+        fails.append(f"C5 NO TRACE FLAG on cra.uat.restricted covering {anchor:%H:%M:%S}: start it (05_trace_on.sh) before testing")
+    users = sorted({u for c in conv.values() for u in c['users']})
+    print("Attribution: sign-in record" + (f"; EventLog.User also names {users}" if users else "; EventLog.User empty (not required)"))
+    for x in reuse + fails:
+        print("   ", x)
+    if reuse:
+        print("VERDICT: REUSED CONVERSATION - click New conversation, type the probe as the first message, re-run"); return 4
+    if fails:
+        print(f"VERDICT: MESSAGE NOT VERIFIED on v{ver} - do not grant Knowledge"); return 3
+    print(f"VERDICT: MESSAGE VERIFIED on v{ver} - {cid}: fresh sign-in {login_t:%H:%M:%S}, exact probe at {m['EventDateTime'][11:19]}, "
+          "first message, chained to its own EngagedSession, WasSessionEngaged=true"
+          + (", trace flag live" if cover else ""))
+    return 0
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'grade':
         sys.exit(grade(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else ''))
+    if cmd == 'checkpoint':
+        sys.exit(checkpoint(sys.argv[2], sys.argv[3]))
     if cmd == 'session':
         sys.exit(session_check(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else None))
-    print("usage: evidence_lib.py grade A|B <dir> [tests] | session <dir> <since> [test]"); sys.exit(2)
+    print("usage: evidence_lib.py grade A|B <dir> [tests] | session <dir> <since> [test] | checkpoint <dir> <since>"); sys.exit(2)
