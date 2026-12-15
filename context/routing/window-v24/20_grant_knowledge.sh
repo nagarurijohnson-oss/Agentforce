@@ -8,6 +8,7 @@
 [ -f "$STATE/baseline_psa.json" ] || { echo "Run 00_precheck.sh first"; exit 1; }
 # Mandatory pre-grant message checkpoint (added 2026-12-14): a typed probe must be recorded first on v21 (before
 # activation) and then on v24 (after activation), each by 27_session_check.sh <since> <version> PROBE.
+# The guard depends only on those checkpoint files. WasSessionEngaged is not a grant condition (diagnostic only, 2026-12-15).
 ACT=$(cat "$STATE/v24_activated_utc" 2>/dev/null)
 CK21=$(sed -n 's/^verified_utc=//p' "$STATE/checkpoint_v$RELEASED.ok" 2>/dev/null)
 CK24=$(sed -n 's/^verified_utc=//p' "$STATE/checkpoint_v$CANDIDATE.ok" 2>/dev/null)

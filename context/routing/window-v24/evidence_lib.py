@@ -12,8 +12,9 @@ folder, so the grading can be re-run offline) and decides:
              C3 an InputMessage whose text is EXACTLY the probe (default "find Stella Pavlova"), the first message
                 of a conversation opened after the sign-in (I1-I4); welcome-only conversations, a missing prompt
                 and a near-miss text are each rejected by name;
-             C4 that message is chained to the conversation's own EngagedSession event AND the session row reads
-                WasSessionEngaged = true;
+             C4 that message is chained to the conversation's own EngagedSession event. The session row's
+                WasSessionEngaged is printed as a DIAGNOSTIC WARNING only when not true (MAX left it false for 2h+
+                on the genuine 14 Dec v21 probe); it never decides the verdict;
              C5 a trace flag on the restricted user covers the message (required for the candidate version, or
                 REQUIRE_TRACE=1); debug logs themselves are secondary evidence and are not required here.
              Attribution never depends on ConversationDefinitionEventLog.User: MAX fills it on at most one
@@ -537,7 +538,7 @@ def checkpoint(d, since):
     req = os.environ.get('REQUIRE_TRACE', meta.get('require_trace', ''))
     req_trace = (req == '1') if req in ('0', '1') else (ver == meta.get('candidate_default', '24'))
     t0 = ts(since)
-    fails, reuse = [], []
+    fails, reuse, warns = [], [], []
     print(f"Checkpoint on v{ver} ({vc}) since {since}: probe {probe!r} must be recorded exactly")
     # C1 sign-in
     direct = [r for r in LG if r['Status'] == 'Success' and 'Login As' not in (r.get('LoginType') or '') and ts(r['LoginTime']) >= t0]
@@ -588,10 +589,12 @@ def checkpoint(d, since):
                 fails.append("C4 NO ENGAGEDSESSION: the probe is not chained to this conversation's own EngagedSession event")
             else:
                 fails.append("C3 " + w)
+        # WasSessionEngaged is DIAGNOSTIC ONLY (2026-12-15): MAX left it false for 2h+ on the genuine 14 Dec v21 probe
+        # (5CBjV000002pzt7WAA), so engagement is proven by the EngagedSession event chain (I2) above, not by this flag.
         flag = c['s'].get('WasSessionEngaged')
         if flag is not True:
-            fails.append(f"C4 ENGAGEMENT FLAG NOT SET: WasSessionEngaged={flag} on {cid} (SessionStatus {c['s'].get('SessionStatus')}); "
-                         "re-run this check in a few minutes; do not grant until it is true")
+            warns.append(f"W1 WasSessionEngaged={flag} on {cid} (SessionStatus {c['s'].get('SessionStatus')}): diagnostic only, "
+                         "not a pass condition; engagement is proven by the linked EngagedSession event")
         anchor = ts(m['EventDateTime'])
     if 'anchor' not in locals():
         anchor = max([ts(v['s']['SessionStartTime']) for v in recent.values()] or [t0])
@@ -606,6 +609,8 @@ def checkpoint(d, since):
         fails.append(f"C5 NO TRACE FLAG on cra.uat.restricted covering {anchor:%H:%M:%S}: start it (05_trace_on.sh) before testing")
     users = sorted({u for c in conv.values() for u in c['users']})
     print("Attribution: sign-in record" + (f"; EventLog.User also names {users}" if users else "; EventLog.User empty (not required)"))
+    for x in warns:
+        print("WARNING (diagnostic):", x)
     for x in reuse + fails:
         print("   ", x)
     if reuse:
@@ -613,7 +618,7 @@ def checkpoint(d, since):
     if fails:
         print(f"VERDICT: MESSAGE NOT VERIFIED on v{ver} - do not grant Knowledge"); return 3
     print(f"VERDICT: MESSAGE VERIFIED on v{ver} - {cid}: fresh sign-in {login_t:%H:%M:%S}, exact probe at {m['EventDateTime'][11:19]}, "
-          "first message, chained to its own EngagedSession, WasSessionEngaged=true"
+          f"first message, chained to its own EngagedSession (WasSessionEngaged={flag}, diagnostic)"
           + (", trace flag live" if cover else ""))
     return 0
 

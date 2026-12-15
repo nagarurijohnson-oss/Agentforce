@@ -8,6 +8,7 @@
 # For each test it proves, from the org's own records:
 #   independence - the prompt is the FIRST message of its own conversation: no earlier message, chained to that
 #              conversation's own EngagedSession event, own Welcome, opened after the previous test's prompt.
+#              The session row's WasSessionEngaged is never a pass condition (unreliable in MAX; diagnostic only).
 #              A reused conversation is "FAIL (REUSED SESSION)" and the gate exits 4: the test does not count.
 #   version  - v24 is the only Active version and the conversation is recorded against v24
 #   identity - no other user is named on the conversation. ConversationDefinitionEventLog.User is NOT required (MAX fills

@@ -6,9 +6,9 @@
 #        the tester signs in fresh, opens a NEW conversation and types exactly the probe (default "find Stella
 #        Pavlova"; override with PROBE_TEXT). Passes only with: a direct sign-in since <since>; the probe recorded on
 #        the given version; an exactly matching InputMessage that is the conversation's first message; its own
-#        EngagedSession event AND WasSessionEngaged = true; a live trace flag (required on v24, REQUIRE_TRACE=0/1
+#        EngagedSession event (WasSessionEngaged is a diagnostic warning only); a live trace flag (required on v24, REQUIRE_TRACE=0/1
 #        overrides). Verdict MESSAGE VERIFIED (exit 0, writes $STATE/checkpoint_v<version>.ok) / MESSAGE NOT
-#        VERIFIED (exit 3: no sign-in, wrong version, welcome only, prompt missing or not exact, not engaged, no
+#        VERIFIED (exit 3: no sign-in, wrong version, welcome only, prompt missing or not exact, no EngagedSession event, no
 #        trace) / REUSED CONVERSATION (exit 4). 20_grant_knowledge.sh refuses to run without both .ok files.
 #   ./27_session_check.sh <since UTC> [version]          before typing (C0, or after each New conversation click):
 #        the newest conversation on the version opened since <since> must be FRESH: Welcome shown, no message,

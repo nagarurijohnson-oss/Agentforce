@@ -26,7 +26,8 @@ The 12-11 window did **not** close safely: the agent version was left on v24.
 - **Superseded later on 2026-12-14** by the message-level rewrite: see `2026-12-14-v24-harness-hardening.md`. Steps 3 and 5 below are updated to it.
 - `05_trace_on.sh AUTHORIZED [minutes]`: trace length is now an argument (default 90). Phase B uses 150.
 - `WasSessionEngaged` is not reliable: the Phase A session shows false with 14 messages. Identity comes from `ConversationDefinitionEventLog.User`.
-- **Corrected later on 2026-12-14 (pre-grant checkpoint):** identity no longer depends on `ConversationDefinitionEventLog.User`, which MAX fills on at most one row per conversation (none on a welcome-only one). Identity now comes from the sign-in record plus a typed probe. `WasSessionEngaged = true` is now **required** by the checkpoint, by instruction, although it is still unreliable: see `2026-12-14-v24-harness-hardening.md` section 6.
+- **Corrected later on 2026-12-14 (pre-grant checkpoint):** identity no longer depends on `ConversationDefinitionEventLog.User`, which MAX fills on at most one row per conversation (none on a welcome-only one). Identity now comes from the sign-in record plus a typed probe. `WasSessionEngaged = true` was briefly required by the checkpoint.
+- **Corrected 2026-12-15:** `WasSessionEngaged` is a **diagnostic warning only** (`WARNING (diagnostic): W1 ...`), never a pass condition, in 27 PROBE, 99 and the grant guard. MAX left it false for 2h+ on the genuine 14 Dec v21 probe. Engagement is proven by the probe's linked EngagedSession event. See `2026-12-14-v24-harness-hardening.md` section 7.
 
 ## 3. Window sequence (revised 2026-12-14, late: mandatory message checkpoint on v21, then v24, before the grant)
 
@@ -37,7 +38,8 @@ The 12-11 window did **not** close safely: the agent version was left on v24.
    - The tester closes all browser windows, opens a new private window and signs in directly as `cra.uat.restricted` (no Login As). They post the sign-in time `T0`.
    - The tester opens the agent panel, clicks New conversation and types the probe.
    - The operator runs `27_session_check.sh T0 21 PROBE`. It must print `VERDICT: MESSAGE VERIFIED on v21`, which writes `state/checkpoint_v21.ok`.
-   - `C4 ENGAGEMENT FLAG NOT SET`: re-run after a few minutes. If it stays false, stop the window here (nothing has changed in the org yet).
+   - `WARNING (diagnostic): W1 WasSessionEngaged=False`: record it in the evidence and carry on. It does not block M21 or M24.
+   - `C4 NO ENGAGEDSESSION`: the probe is not linked to its conversation's EngagedSession event. Stop.
    - `C3 WELCOME ONLY` or `PROMPT NOT FOUND`: what the tester typed did not reach MAX. Stop.
 3. **G1:** `05_trace_on.sh AUTHORIZED 150`, then `10_activate_v24.sh AUTHORIZED`.
 4. **M24: message verification on v24, before the grant.**

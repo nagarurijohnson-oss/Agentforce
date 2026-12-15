@@ -70,7 +70,24 @@ check "real v24 night: trace deleted"      3 "C5 NO TRACE FLAG"                 
 check "real v24 night: B1 typed, unrecorded" 3 "WELCOME ONLY: 3 conversation(s)" env PROBE_TEXT="What are the renewal requirements for the Merit Excellence Scholarship?" EVIDENCE_DIR="$P24" "$K/27_session_check.sh" $S0 24 PROBE
 check "real B1 per-test check: not found"  3 "B1 PROMPT NOT FOUND on this version since 2026-12-14T17:34:00Z - WELCOME ONLY: 1" pr "$P24" 2026-12-14T17:34:00Z 24 B1
 check "real C0 17:34 still a NEW SESSION"  0 "a Welcome alone does NOT prove messages"         pr "$P24" 2026-12-14T17:34:00Z 24
-check "real v21 probe: flag false"         3 "C4 ENGAGEMENT FLAG NOT SET: WasSessionEngaged=False on 5CBjV000002pzt7WAA" pr "$P21" $S0 21 PROBE
+# 2026-12-15: WasSessionEngaged is diagnostic only. The genuine v21 probe (flag still false in MAX) must pass.
+check "real v21 probe, flag false: VERIFIED"  0 "VERDICT: MESSAGE VERIFIED on v21 - 5CBjV000002pzt7WAA" pr "$P21" $S0 21 PROBE
+check "real v21 probe, flag false: warned"    0 "WARNING (diagnostic): W1 WasSessionEngaged=False on 5CBjV000002pzt7WAA" pr "$P21" $S0 21 PROBE
+check "real v21 probe: no C4 flag failure"    0 "(WasSessionEngaged=False, diagnostic)" pr "$P21" $S0 21 PROBE
+$M "$P21" "$W/f21noeng" flag=false noengaged
+check "flag false + no EngagedSession: rejected" 3 "C4 NO ENGAGEDSESSION"                       pr "$W/f21noeng" $S0 21 PROBE
+$M "$P21" "$W/f21reuse" flag=false earlier
+check "flag false + reused: still exit 4"     4 "C3 REUSED CONVERSATION: I1 reused"             pr "$W/f21reuse" $S0 21 PROBE
+$M "$P21" "$W/f21nolog" flag=false nologin
+check "flag false + no sign-in: rejected"     3 "C1 NO FRESH SIGN-IN"                           pr "$W/f21nolog" $S0 21 PROBE
+$M "$P21" "$W/f21on24" flag=false version=$V24 expect=24:$V24
+check "flag false on v24, no trace: rejected" 3 "C5 NO TRACE FLAG"                              pr "$W/f21on24" $S0 24 PROBE
+$M "$P21" "$W/f21on24t" flag=false version=$V24 expect=24:$V24 "trace=7tfX,2026-12-14T16:00:00.000+0000,2026-12-14T19:00:00.000+0000"
+check "flag false on v24 with trace: VERIFIED" 0 "MESSAGE VERIFIED on v24"                      pr "$W/f21on24t" $S0 24 PROBE
+# welcome-only sessions still fail, even with the flag forced true
+$M "$P24" "$W/p24ft" flag=true "trace=$TR"
+check "welcome-only, flag true + trace: rejected" 3 "C3 WELCOME ONLY: 3 conversation(s) on v24"  pr "$W/p24ft" $S0 24 PROBE
+check "welcome-only, flag true: NOT VERIFIED"  3 "VERDICT: MESSAGE NOT VERIFIED on v24"          pr "$W/p24ft" $S0 24 PROBE
 # real night window with its (since deleted) trace restored from the results record: still rejected
 $M "$P24" "$W/p24t" trace=$TR
 check "v24 night + its trace: still rejected" 3 "C3 WELCOME ONLY"                              pr "$W/p24t" $S0 24 PROBE
