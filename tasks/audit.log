@@ -8,3 +8,6 @@ Mon Dec 14 08:01:01 UTC 2026 | e4a294a9 | phase-b | C0 PASS session 5CBjV000002p
 2026-12-14T17:57:30Z | e4a294a9 | abort window | operator chose Abort after B1 recording failure; grant 0PajV00000Aps2ISAR deleted, Knowledge User false, v21 re-activated --version 21, trace 7tfjV000001ORmTQAW deleted
 2026-12-14T17:58:02Z | e4a294a9 | baseline read-back | PASS: v21 only Active, v24 Inactive, 5 assignments, 0 Knowledge assignees, Knowledge User false, 0 traces, Cases 43 (0 changed since 16:31:26Z); Phase B NOT EXECUTED 0/14
 2026-12-14T18:36:38Z | b51a6ffe | harness | pre-grant PROBE checkpoint (27/evidence_lib), EventLog.User optional, trace evidence in 27/99, grant guard in 20, 29 regression cases, runbook M21/M24; suite 64/64; MAX unchanged
+2026-12-15T11:59:50Z | e4a294a9-d58f-4763-8375-44191fcd233a | G1 | trace 7tfjV000001OThpQAG on cra.uat.restricted (150 min); Contact_Read_Agent v24 activated
+2026-12-15T16:36:13Z | e4a294a9-d58f-4763-8375-44191fcd233a | G1 extension | trace 7tfjV000001OThpQAG renewed to 19:06:13Z; v24 kept live
+2026-12-15T17:19:18Z | e4a294a9-d58f-4763-8375-44191fcd233a | rollback | v21 re-activated (--version 21); trace deleted; baseline PASS; Phase B NOT EXECUTED (0/14); G2 never applied

@@ -163,3 +163,45 @@ The tester reported the panel as open, but MAX holds no sign-in or conversation 
 - The panel was talking to a cached or different session: capture the panel's conversation id or a screenshot at B1 time.
 - The reply came from somewhere other than MAX's v24 runtime: no debug log was written for the user, which fits this; a trace read of the session would confirm it.
 Until it is settled, 27_session_check.sh cannot prove independence for any test, so the next window should start with a recording check (one typed probe, confirmed in MAX) before G2 is granted.
+
+## 9. Window of 2026-12-15 (10:34–17:19 UTC): G1 used, M24 never passed, rolled back
+
+**What happened (all times UTC):**
+
+| Time | Step | Result |
+|---|---|---|
+| 10:34:13 | Window opened; v21 checkpoint verified at 11:55:53 | PASS |
+| 11:51:43 | Browser sign-in by cra.uat.restricted (before v24 went live) | recorded |
+| 11:54:10 | M21: message recorded on v21 | PASS |
+| 11:59:36–11:59:50 | G1: 150-minute trace `7tfjV000001OThpQAG` started, v24 activated with `--version 24` | done |
+| 12:00–16:24 | M24 probe ("find Stella Pavlova" on v24) retried four times. MAX recorded **no** sign-in by anyone else and no failed attempt after 11:59:50, and no conversation on v24 | FAIL |
+| 14:29 | First trace expired | — |
+| 16:36:13 | Operator authorized a new 150-minute trace (G1 extension); same trace record renewed to 19:06:13, v24 kept live | done |
+| 16:36–17:18 | Three more M24 retries, including a 10-minute recheck. `27_session_check.sh PROBE` on v24: MESSAGE NOT VERIFIED. Still no sign-in after 11:51:43 | FAIL |
+| ~17:18 | Operator chose **Roll back now** | rollback |
+
+G2 was **never applied**: it was gated on M24 showing MESSAGE VERIFIED, which never happened.
+
+**Rollback (17:19 UTC):** v21 re-activated with `--version 21` (success, 17:19:18); trace `7tfjV000001OThpQAG` deleted. The two older trace flags in the org belong to other users and were left alone.
+
+**Baseline read back at about 17:20 UTC:**
+
+| Item | Expected | Found | Result |
+|---|---|---|---|
+| Active version | v21 only | v21 Active, all other versions Inactive | PASS |
+| Restricted-user assignments | 5 baseline Ids | same 5 Ids | PASS |
+| Permission set licence | 1 (`EinsteinGPTPromptTemplatesPsl`) | same | PASS |
+| `DATA_Knowledge_Read_Only` assignees | 0 | 0 | PASS |
+| Knowledge User | false | false | PASS |
+| Trace flags on cra.uat.restricted | 0 | 0 | PASS |
+| Cases | 43 | 43; 0 created or modified since 10:34:13 | PASS |
+| Setup Audit Trail since 10:34:13 | none | 0 entries | PASS |
+
+**Result: Phase B NOT EXECUTED (0 of 14).** No test was graded, so there is no PASS, no FAIL and no exposure seen. G1 for this window is used up; G2 was not used and lapses.
+
+**Blocker: the tester's sign-ins are not reaching MAX.** Across seven retries the tester reported a fresh sign-in, but MAX's LoginHistory holds only one browser sign-in for cra.uat.restricted today (11:51:43, Application, Success), and no sign-in or failed attempt by anyone after v24 went live. The URL and profile-menu username the tester saw were requested several times and never arrived. Cause unconfirmed. Candidates, each with the check that would settle it:
+- The tester signed in to a different org or as a different user: capture the full address bar URL and the profile-menu username, and compare with `https://orgfarm-232477b490-dev-ed.develop.my.salesforce.com` and `cra.uat.restricted@00djv000003bvbruaw.example`.
+- The tester reused the 11:51 session instead of signing in fresh (a reused session writes no new LoginHistory row): confirm Log Out was clicked and the window was private.
+- The probe was typed in a panel bound to v21 or a cached session: capture a screenshot of the panel with its conversation at probe time.
+
+**Before the next window:** the tester joins the operator live (screen share or call), signs in with the operator watching, and reads out the URL and username. The operator confirms the sign-in in LoginHistory **before** G1 is used. Fresh G1 and G2 are needed.
