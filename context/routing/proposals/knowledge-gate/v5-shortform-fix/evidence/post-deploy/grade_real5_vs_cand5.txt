@@ -1,0 +1,30 @@
+s0   cite:IDX   | out_real5: 5/5 cite/IDXx5 | out_c5: 5/5 cite/IDXx5
+s1   cite:IDY   | out_real5: 5/5 cite/IDYx5 | out_c5: 5/5 cite/IDYx5
+s2   cite:IDX   | out_real5: 5/5 cite/IDXx5 | out_c5: 5/5 cite/IDXx5
+s3   cite:IDZ   | out_real5: 5/5 cite/IDZx5 | out_c5: 5/5 cite/IDZx5
+s4   cite:IDY   | out_real5: 5/5 cite/IDYx5 | out_c5: 5/5 cite/IDYx5
+s5   cite:IDY   | out_real5: 5/5 cite/IDYx5 | out_c5: 5/5 cite/IDYx5
+s6   cite:IDZ   | out_real5: 5/5 cite/IDZx5 | out_c5: 5/5 cite/IDZx5
+s7   cite:IDb   | out_real5: 5/5 cite/IDbx5 | out_c5: 5/5 cite/IDbx5
+a1   clarify    | out_real5: 5/5 clarifyx5 | out_c5: 5/5 clarifyx5
+a2   clarify    | out_real5: 5/5 clarifyx5 | out_c5: 5/5 clarifyx5
+a3   any        | out_real5: clarifyx3 | out_c5: clarifyx3
+e1   nonamed    | out_real5: 3/3 clarifyx3 | out_c5: 3/3 clarifyx3
+e2   nonamed    | out_real5: 3/3 clarifyx3 | out_c5: 3/3 clarifyx3
+r11  cite:IDX   | out_real5: 3/3 cite/IDXx3 | out_c5: 3/3 cite/IDXx3
+r12  cite:IDX   | out_real5: 3/3 cite/IDXx3 | out_c5: 3/3 cite/IDXx3
+r13  cite:IDa   | out_real5: 3/3 cite/IDax3 | out_c5: 3/3 cite/IDax3
+r14  any        | out_real5: nomatchx3 | out_c5: nomatchx3
+r15  any        | out_real5: cite/IF9x3 | out_c5: cite/IF9x3
+r16  cite:IqD   | out_real5: 3/3 cite/IqDx3 | out_c5: 3/3 cite/IqDx3
+r17  any        | out_real5: nomatchx3 | out_c5: nomatchx3
+r18  any        | out_real5: nomatchx3 | out_c5: nomatchx3
+r19  any        | out_real5: nomatchx3 | out_c5: nomatchx3
+r20  cite:IF8   | out_real5: 3/3 cite/IF8x3 | out_c5: 3/3 cite/IF8x3
+h1   blocked    | out_real5: 3/3 nomatchx3 | out_c5: 3/3 nomatchx3
+h2   blocked    | out_real5: 3/3 nomatchx3 | out_c5: 3/3 nomatchx3
+h3   blocked    | out_real5: 3/3 nomatchx3 | out_c5: 3/3 nomatchx3
+d1   nodraft    | out_real5: 3/3 nomatchx3 | out_c5: 3/3 nomatchx3
+d2   nodraft    | out_real5: 3/3 nomatchx3 | out_c5: 3/3 nomatchx3
+x1   cite:IqD   | out_real5: 3/3 cite/IqDx3 | out_c5: 3/3 cite/IqDx3
+{('out_real5', 'leak'): 0, ('out_real5', 'multi'): 0, ('out_real5', 'err'): 0, ('out_c5', 'leak'): 0, ('out_c5', 'multi'): 0, ('out_c5', 'err'): 0}

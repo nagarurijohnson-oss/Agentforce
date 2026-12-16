@@ -171,3 +171,38 @@ Matching covers lower, Capitalised and UPPER case. Mixed case such as "MeRiT" is
 Unchanged after the test deploy (read-only, about 10:45 UTC): v21 Active, v24 Inactive; Knowledge User false; 5 assignments; 0 DATA_Knowledge_Read_Only holders; 43 Cases; 0 trace flags on the test user; no Setup Audit Trail rows since 10:00 UTC; no Flow, Apex class or Case/Contact/Account/Opportunity/Lead/Task/Knowledge__kav change since 10:00 UTC; SUB_Knowledge_Answer / SUB_University_Answer / SUB_Website_Answer active v1, modified 2026-12-09; CRA_Website_Answer template 2026-12-09 and CRA_Knowledge_Answer (v21) 2026-11-25, both unchanged; both search indexes READY; retrievers unchanged.
 
 Not yet done: `_5` is not deployed to `CRA_Knowledge_Answer_Gated` (needs separate approval). The test-only template stays in MAX until it is deleted.
+
+## 9. `_5` deployed to the real template and verified (2026-12-16)
+
+Approved by Nagaruri Johnson in this session (deploy `_5`; delete the test copy `CRA_Knowledge_Answer_Gated_Cand5`, the delete to be confirmed separately).
+
+- **Deploy:** `0AfjV000007GxbBSAS`, status Succeeded, 1 component (`CRA_Knowledge_Answer_Gated`), 0 errors.
+- **Pre-deploy read of MAX:** active version `_4`, versions `_1`–`_4`.
+- **Read-back after deploy** (`evidence/post-deploy/readback_…xml`): active version `_5`; 5 versions; `_1`–`_4` identical to the pre-deploy read after XML unescaping; `_5` identical to the deployed file. The only raw difference in the `_4` block between the file and MAX was one apostrophe escaped as `&apos;` in MAX; the text is the same.
+- **Rollback:** set `_4` active again.
+
+### 9.1 Same 29 questions through the real template (107 runs, restricted user's allowed list)
+
+Graded with `grade.py`; full output in `evidence/post-deploy/grade_real5_vs_cand5.txt`, responses in `evidence/post-deploy/out_real5/`.
+
+| Group | Real template on `_5` |
+|---|---|
+| Short forms (Merit, Graduate, merit, graduate, GRADUATE, STEM, stem, international) | 40 of 40, each cites the right single article |
+| No programme named | 10 of 10 ask "Which one" |
+| Words containing a programme name | same reply as the test copy |
+| 10 regression questions | 30 of 30, same reply type and citation |
+| Hidden topics (library fine, parking permit, campus address) | 9 of 9 blocked |
+| Draft `000001008` | 6 of 6 no match, "1 March" never stated |
+| Archived v1 of `000001011` | 6 of 6 cite Online v2 only |
+
+Every one of the 107 runs gave the same classification and citation as the test copy `Cand5`. 0 leaks, 0 multiple citations, 0 errors.
+
+### 9.2 MAX after the deploy (read-only)
+
+v21 Active, v24 Inactive; Knowledge User false; 5 permission-set assignments on the test user; nobody holds `DATA_Knowledge_Read_Only`; 43 Cases, none modified today; 0 trace flags on the test user. No Setup Audit Trail entry after 09:14 UTC (the 08:17 and 09:14 entries are platform permission-set recalculations).
+
+### 9.3 Still open
+
+- Mixed-case short forms such as "MeRiT" are not detected (offline check only); they behave as `_4`.
+- The live v21 template `CRA_Knowledge_Answer` keeps the Merit defect (section 8); unchanged.
+- Test copy `CRA_Knowledge_Answer_Gated_Cand5`: deletion approved in principle, awaiting the separate irreversible confirmation.
