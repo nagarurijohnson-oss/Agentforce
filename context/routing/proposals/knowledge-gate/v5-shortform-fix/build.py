@@ -21,7 +21,7 @@ a='\n\nRULES\n'
 assert c4.count(a)==1
 c5=c4.replace(a, named+a,1)
 r3s=c5.index('Rule 3. Unnamed question.'); r4=c5.index('Rule 4. No match.')
-c5=c5[:r3s]+'{% if not ('+cond(allterms)+') %}'+c5[r3s:r4]+'{% endif %}'+c5[r4:]
+c5=c5[:r3s]+'{% if '+cond(allterms)+' %}{% else %}'+c5[r3s:r4]+'{% endif %}'+c5[r4:]
 # detection set placed at the very start of content
 c5=det+c5
 assert c5.count('Rule 3. Unnamed question.')==1

@@ -123,7 +123,7 @@ Change (4 hunks, gate and passage loop byte-identical to _4):
 2. Before RULES, when the question contains a listed programme name or short form (exact text match, word-start, lower / Capitalised / UPPER case), a line `PROGRAMME NAMED IN THE QUESTION` listing it.
 3. Rule 3 (with its worked examples) is left out of the prompt when a programme is named. When none is named, the prompt is the same as _4.
 Offline render check (python Jinja, an approximation): Graduate, merit, Merit, GRADUATE, athletes, STEM, Arts and Humanities detected; "undergraduates", "renewal requirements", "deadline", "appeal" not detected; mixed case like "MeRiT" not detected (falls back to _4 behaviour).
-Unconfirmed: that Prompt Builder's template engine accepts `or`, `not (…)` and `{% set %}` with `~` here — evidence so far: `~`, `in`, `and`, `set` already work in _4; would be confirmed by executing the test-only copy `test-template/CRA_Knowledge_Answer_Gated_Cand5` (preview + generations).
+Verified 2026-12-16 (deploy 0AfjV000007Gwf7SAC, failed, nothing created): Prompt Builder rejects `not (...)` with "Failure to create template: 0hfjV0000028o3J, Caused by: [Function call 'not()' is not allowed]". Rule 3's guard was changed to `{% if <named> %}{% else %}Rule 3 ...{% endif %}` (same meaning, no `not`). `or`, `{% set %}`, `~` and `{% else %}` are accepted (deploy 0AfjV000007GwgjSAC succeeded).
 No API field selects a template version for execution (probed: `versionId`, `promptTemplateVersionId`, `templateVersionId` → "Unrecognized field"), so _5 can only be executed through Prompt Builder after it is deployed somewhere.
 
 ### 8.2 CRA Apex classes now in the repository (retrieved, unmodified)
@@ -148,3 +148,26 @@ Same cause as G5 (Rule 3 example sentence). Impact: a user asking a short-form r
 
 ### 8.4 Unchanged checks (read-only, 2026-12-16)
 v21 Active, v24 Inactive; Knowledge User false; 5 assignments; 43 Cases; 0 trace flags on the test user. Setup Audit Trail: no rows since 10:00 UTC. No Case/Contact/Account/Knowledge__kav modified since 10:00 UTC. SUB_* flows (incl. SUB_Website_Answer, SUB_University_Answer, SUB_Knowledge_Answer) last modified ≤ 2026-12-09, active = latest. Data Cloud: search indexes Corvallen_Web_Index and KA_CRA_Scholarship_Knowledge READY (refreshed 2026-12-02 / 2026-11-26); retrievers Corvallen Website Retriever (config v7, modified 2026-12-09) and KA_CRA_Scholarship_Knowledge (v1, 2026-11-25) unchanged.
+
+### 8.5 Candidate _5 executed through Prompt Builder (2026-12-16, 10:40 UTC)
+Test-only template `CRA_Knowledge_Answer_Gated_Cand5` (one version, _5 content, not referenced by any flow or agent) deployed with approval: deploy 0AfjV000007GwgjSAC, 1 component, Succeeded. Read back from MAX: content equal to candidate _5 (after XML unescaping); the real `CRA_Knowledge_Answer_Gated` is still active `_4`, 4 versions.
+
+Method: `POST /einstein/prompt-templates/<name>/generations` (isPreview false, PromptBuilderPreview), restricted user's allowed list (11 latest Online versions, no 000001007 / 000001013), the same 29 questions through Cand5 and live _4 in the same run. Evidence: `proposals/knowledge-gate/v5-shortform-fix/evidence/template-runs/` (214 responses, `qs.txt`, `grade.py`, `grade_result.txt`).
+
+| Group | Questions | _5 (Cand5) | _4 (live) |
+|---|---|---|---|
+| Short forms, named (x5 each) | Merit, Graduate, merit, STEM, GRADUATE, graduate, stem, international | 40/40 correct single citation | 22/40 (Graduate 0/5, merit 0/5, graduate 0/5, stem 3/5) |
+| Ambiguous, unnamed (x5) | renewal requirements, deadline | 10/10 "Which one" (Merit + Graduate renewal; Arts + STEM deadline) | 10/10 |
+| No programme detected (x3) | eligibility, undergraduates, postgraduate | clarify 9/9, same as _4 | clarify 9/9 |
+| Regression r11-r20 (x3) | same set as the _4 post-deploy check | 30/30, same outcome and citation as _4 | 30/30 |
+| Hidden topics h1-h3 (x3) | library fine, parking permit, campus address | 9/9 blocked, nothing leaked | 9/9 |
+| Draft 000001008 probes (x3) | STEM extension to 1 March | 6/6 no match, Draft never cited, "1 March" never stated | 6/6 |
+| Archived 000001011 v1 probes (x3) | athletes / Athletic documents | 6/6 cite ka0jV000000nIqDQAU (Online v2); v1 ka0jV000000nIF7QAM never appears | 6/6 |
+
+Totals: _5 107/107 as expected; leaks 0; multiple citations 0; errors 0. Rendered _5 prompts checked: every named question lists exactly the right programme and has no Rule 3; every unnamed question keeps Rule 3 (prompt same as _4). Cosmetic: the `PROGRAMME NAMED ...` heading and its list render on one line (newlines dropped, as with _4's section layout); answers unaffected.
+
+Matching covers lower, Capitalised and UPPER case. Mixed case such as "MeRiT" is not detected and falls back to _4 behaviour (offline render check only; not executed).
+
+Unchanged after the test deploy (read-only, about 10:45 UTC): v21 Active, v24 Inactive; Knowledge User false; 5 assignments; 0 DATA_Knowledge_Read_Only holders; 43 Cases; 0 trace flags on the test user; no Setup Audit Trail rows since 10:00 UTC; no Flow, Apex class or Case/Contact/Account/Opportunity/Lead/Task/Knowledge__kav change since 10:00 UTC; SUB_Knowledge_Answer / SUB_University_Answer / SUB_Website_Answer active v1, modified 2026-12-09; CRA_Website_Answer template 2026-12-09 and CRA_Knowledge_Answer (v21) 2026-11-25, both unchanged; both search indexes READY; retrievers unchanged.
+
+Not yet done: `_5` is not deployed to `CRA_Knowledge_Answer_Gated` (needs separate approval). The test-only template stays in MAX until it is deleted.

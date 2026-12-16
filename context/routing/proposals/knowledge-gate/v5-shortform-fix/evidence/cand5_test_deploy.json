@@ -1,0 +1,9 @@
+{
+  "id": "0AfjV000007GwgjSAC",
+  "status": "Succeeded",
+  "numberComponentsDeployed": 1,
+  "success": [
+    "CRA_Knowledge_Answer_Gated_Cand5",
+    "package.xml"
+  ]
+}
