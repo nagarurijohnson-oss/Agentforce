@@ -27,6 +27,10 @@
     </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
+        <flow>SUB_Knowledge_Answer</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
         <flow>SUB_List_Pick</flow>
     </flowAccesses>
     <flowAccesses>
@@ -36,6 +40,14 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>SUB_Opportunity_Search</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SUB_University_Answer</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SUB_Website_Answer</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>APP – Contact Read Agent</label>

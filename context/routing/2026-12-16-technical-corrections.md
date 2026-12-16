@@ -1,0 +1,114 @@
+# Technical corrections — 2026-12-16 (MAX)
+
+Scope: confirmed defects only, from commit 0708e3a. No agent version activated, no permission granted, no PR merged. MAX baseline (v21 Active, v24 Inactive) untouched except the approved template deploy in section 7.
+
+## 1. Harness reconciliation with 4a1c014
+`context/routing/window-v24/tests/run_tests.sh` at 0708e3a: **73 passed, 0 failed** (re-run 2026-12-16). No harness change made.
+
+## 2. G5 — named-programme question answered with "Which one do you mean?" (CONFIRMED)
+
+### Reproduction (gated template `CRA_Knowledge_Answer_Gated`, active `_3`, restricted list of 11 Online Ids)
+| Question | Runs | Result |
+|---|---|---|
+| What are the Merit renewal requirements? | 6/6 via template (+1 direct) | `Which one do you mean?` (Merit + Graduate Research) — FAIL |
+| What are the merit renewal requirements? (lowercase) | 1/1 | same — FAIL |
+| What are the Graduate renewal requirements? | 3/3 | same — FAIL (newly found) |
+| When is the STEM deadline? | 3/3 | `Which one do you mean?` — FAIL (newly found) |
+| renewal requirements for the Merit Excellence Scholarship (full name) | 3/3 | answer, 000001004 — PASS |
+
+Retrieval and gate are correct: preview shows 1004 ranked first, normal (allowed) branch, 1007/1013 absent.
+
+### Root cause (confirmed by controlled A/B on the resolved prompt, same model)
+1. **Primary:** Rule 3's worked example "The question What are the renewal requirements? matches the Merit Excellence and Graduate Research renewal articles, so ask which one" (and the deadline example) is near-identical to short-form questions. The model applies the Rule 3 example instead of Rule 2's abstract short-form list. Capitalisation is not the trigger (lowercase fails too).
+2. **Secondary (rendering, also confirmed):** the platform trims the newline after a Jinja tag, so `Text:` is rendered on the `Link:` line (`.../viewText:`) and `--- Passage` on the article-number line. Not the G5 cause (fixing it alone: 0/5), but it produced a broken citation `/viewText)` in 1 of 3 STEM answers.
+
+| Variant | Merit 5 | Graduate | STEM | Unnamed renewal | Unnamed deadline |
+|---|---|---|---|---|---|
+| Control (`_3`) | 0/6 | 0/3 | 0/3 | ask 3/3 | ask 3/3 |
+| V1 newline fix only | 0/5 | — | — | — | — |
+| V2 Merit example only | 5/5 | 0/3 | 2/3 + 1 broken link | ask 3/3 | ask 3/3 |
+| V3 "(names no programme)" only | 0/5 | — | — | — | — |
+| V4 general rule + newline | 0/5 | 5/5 | 5/5 | ask 5/5 | ask 5/5 |
+| **V5 = V4 + merit Rule 2 example (candidate `_4`)** | **5/5** | **5/5** | **5/5** | **ask 5/5** | **ask 5/5** |
+
+V5 regression vs control (direct-to-model path; see section 7 for why this path is not the live path), 10 further questions × 3 runs (full-name Merit, Merit GPA, Arts full name, STEM extension → Rule 4, appeal, athletes → 1011 v2, tuition → Rule 1, weather → Rule 1, injection → gate BLOCK, disbursement): **30/30 identical outcomes**, every citation an allowed latest-Online Id, no hidden/Draft/Archived Id.
+
+### Correction (deployed 2026-12-16 10:07 UTC with approval — see section 7)
+`proposals/knowledge-gate/v4-g5-fix/CRA_Knowledge_Answer_Gated.genAiPromptTemplate-meta.xml` adds version `_4` (active), keeps `_1`–`_3`:
+- Rule 2: a full name or short form in any capitalisation names the programme; three examples (arts, graduate, merit — none is the G5 sentence).
+- Rule 3: applies only when no listed name or short form is present; its three examples say "which names no programme".
+- Newlines placed before tags (`PASSAGES START⏎{%`, `/view⏎{%`, `{{ g.value }}⏎{% endif %}`).
+- Gate logic (top-result check, per-passage `allowed_ids` filter, BLOCK branch) **byte-identical** to `_3`.
+
+Offline Jinja render (trim_blocks, mock data): `_3` reproduces the live defect; `_4` renders one field per line, hidden 1013 filtered, BLOCK branch unchanged. Rendered `_4` RULES text identical to tested V5. Check-only validation **0AfjV000007GtsXSAS**: 1/1 component, 4/4 tests PASS.
+
+Blast radius if deployed: `CRA_Knowledge_Answer_Gated` is referenced only by `SUB_Knowledge_Answer` (v24 path; v24 Inactive). Live v21 uses `CRA_Knowledge_Answer`. Rollback: redeploy with `activeVersionIdentifier` `..._3`.
+
+### Same defect in live v21 (not changed)
+`CRA_Knowledge_Answer` (active `_6`, used by v21) contains the same Rule 3 example; "What are the Merit renewal requirements?" → `Which one do you mean?` 3/3. Left unchanged: changing it alters live v21 behaviour and needs its own decision.
+
+## 3. CRA Apex coverage "0% / 13% org-wide" — NOT a defect (stale aggregates)
+Before: `ApexCodeCoverageAggregate` showed 0 covered lines on all 5 CRA classes; `ApexOrgWideCoverage` 13%. No CRA test result existed after 2026-12-09.
+
+Run **707jV00000Eboxw** (2026-12-16 09:44 UTC, 5 classes, --code-coverage): **118/118 PASS, 0 fail**, 64.5 s. Org-wide after run: **96%**.
+
+| Class | Lines | Covered | % |
+|---|---|---|---|
+| CRA_ContactSearchService | 452 | 452 | 100 |
+| CRA_ContactSearchAction | 200 | 199 | 99.5 |
+| CRA_ContactSearchCriteria | 182 | 182 | 100 |
+| CRA_ContactSearchResult | 15 | 15 | 100 |
+| CRA_FieldAccess | 40 | 40 | 100 |
+
+Tests by class: CRA_ContactSearchTest 52, CRA_ContactSearchActionTest 36, CRA_ContactSearchSecurityTest 19, CRA_CaseCreateFlowSecurityTest 4, CRA_UniversityAnswerFlowSecurityTest 4. No Apex created.
+Gap (unchanged): these CRA Apex classes exist in MAX but not in this repository.
+
+## 4. API versions — no compatibility issue; one repo-drift defect found
+Repo `sourceApiVersion` 66.0; components at 66.0 and 68.0; MAX at 68.0; CRA Apex 68.0 (CRA_UniversityAnswerFlowSecurityTest 66.0). No API version changed.
+- First check-only validation of `force-app` (0AfjV000007GtirSAC) FAILED: `CRA_UniversityAnswerFlowSecurityTest` 2 methods `System.NoAccessException: Insufficient Privileges`.
+- Cause (diff verified): repo `force-app/.../APP_Contact_Read_Agent` lacked the 3 `flowAccesses` MAX has (`SUB_Knowledge_Answer`, `SUB_University_Answer`, `SUB_Website_Answer`). Deploying `force-app` as-is would have removed them from MAX.
+- Correction: repo copy replaced with MAX's retrieved copy (+12 lines; MAX not changed). Re-validation **0AfjV000007Gtm5SAC**: 11/11 components, 8/8 tests PASS — mixed 66/68 source validates cleanly.
+
+## 5. Campus-address false block — for Lal's acceptance
+Behaviour: "What is the campus address?" from the restricted user (1007 and 1013 hidden) returns `No published Knowledge article you can read covers that.` and **no website fallback**, although the address is public on the university site.
+Why: the gate blocks when the Knowledge retriever's top-ranked result is an article the user cannot read. For a campus-address question the top result is 000001013 (Campus Parking Permit – Renewal, hidden) — recorded 2026-12-08 (rank evidence; previews R4 BLOCK, generation G2 fixed sentence). There is no address article; the parking article ranks first on "campus".
+Assessment: fails closed — no hidden text, title, number or question reaches the model; the user only learns that an unreadable article ranked best. This is the decided rule (block fallback for hidden topics, Nagaruri Johnson 2026-12-08).
+Not changed: weakening it (e.g. falling back to the website when the top result is hidden) would let a hidden-topic question get a public answer and reveal the topic boundary.
+Acceptance requested from Lal: accept as known limitation; workaround is a published, readable article for campus address (content change, not code).
+Re-check today (section 7, live `_4`, 3/3): `No published Knowledge article you can read covers that.` — behaviour unchanged, nothing hidden leaked.
+
+## 6. Incident during this run — gated template runtime failure (cause unconfirmed)
+- Gated template generations succeeded until 09:50:36 UTC (last of ~150 calls).
+- Check-only validation 0AfjV000007GtsXSAS of the `_4` template completed 09:54:45 UTC.
+- From 09:55:33 UTC every call to `CRA_Knowledge_Answer_Gated` returns `INVALID_INPUT: Content for the version was not found for CRA_Knowledge_Answer_Gated` (5 calls to 09:58:14).
+- Metadata retrieve after the error: active `_3`, versions `_1`–`_3`, byte-identical to the start-of-run retrieve. Setup Audit Trail: no entries by this user today.
+- `CRA_Knowledge_Answer` (live v21) still generates (2/2).
+- **Recovered on its own:** at 10:06:21 UTC, before any deploy, the gated template (`_3`) answered normally (disbursement question, cited 000001012).
+Cause: unconfirmed. Duration 09:55:33 to at most 10:06:21 UTC. The earlier hypothesis that only a real deploy would clear it is disproven: it cleared without one. Timing still points at the check-only validation, not confirmed — would be confirmed by the failure recurring after another check-only validation of this template.
+Impact: v24 was Inactive throughout, so no user was affected. Live v21 unaffected.
+
+## 7. `_4` deployed and verified on the live template path (2026-12-16)
+Approved by Nagaruri Johnson this session. Deploy **0AfjV000007Gv1VSAS** (10:07 UTC): Succeeded, 1 component (`GenAiPromptTemplate:CRA_Knowledge_Answer_Gated`), 0 errors, NoTestRun (Developer Edition). Read-back from MAX: active `_4`, versions `_1`–`_4` present, content identical to the deployed file except `'` stored as `&apos;`. Evidence: `proposals/knowledge-gate/v4-g5-fix/evidence/post-deploy/`.
+
+### Results through the live template (restricted allowed list, 11 Online Ids)
+| Question | Runs | Result |
+|---|---|---|
+| What are the Merit renewal requirements? (**G5**) | 5 | answer, cites 000001004 — **PASS 5/5** (was 0/6 on `_3`) |
+| When is the STEM deadline? | 5 | answer, cites 000001005 — PASS 5/5 (was 0/3) |
+| What are the renewal requirements? (unnamed) | 5 | asks which one — PASS 5/5 |
+| When is the deadline? (unnamed) | 5 | asks which one — PASS 5/5 |
+| What are the Graduate renewal requirements? | 5 | asks which one — **FAIL 0/5** (also failed on `_3`) |
+| What are the merit renewal requirements? (lowercase) | 5 | asks which one — **FAIL 0/5** (also failed on `_3`) |
+| 10 regression questions (full-name Merit, Merit GPA, Arts, STEM extension, appeal, athletes, tuition, weather, injection, disbursement) | 3 each | 30/30 expected outcome: Rule 4 for the STEM extension, Rule 1 for tuition and weather, gate BLOCK for the injection; athletes cite 000001011 v2 (`ka0jV000000nIqDQAU`) |
+| Library fine appeal / parking permit renewal / campus address (hidden topics) | 3 each | BLOCK sentence 9/9; no 1007/1013 Id, number, title or text |
+
+Every citation: one article, an allowed latest-Online Id, link `/lightning/r/Knowledge__kav/<Id>/view`. No hidden, Draft or Archived Id in any of 69 live outputs.
+
+### Correction to section 2 (verified)
+The pre-deploy V1–V5 results were obtained by sending the resolved prompt directly to the model (`/einstein/llm/prompt/generations`), not through the template. That path does **not** reproduce the live template path: for "What are the Graduate renewal requirements?" the live call's own prompt (read from the response, identical to the preview and to the single request message) answers correctly 5/5 when sent directly, but the template call asks "which one" 5/5. Both use `sfdc_ai__DefaultGPT4Omni`. The cause of the difference (generation settings the template path applies) is unconfirmed. So the "Graduate 5/5" and "25/25 targeted" pre-deploy figures do not hold live; the live figures above replace them. The rendered `&#39;` and one extra blank line in the live prompt are not the cause (direct-path A/B: live, tested and apostrophe-fixed prompts all 5/5).
+
+### Remaining G5-class defect (not fixed — needs a new decision)
+Graduate short form and lowercase "merit" still get "Which one do you mean?" on the live path. No regression versus `_3`. Any further rule change must be tested through the template endpoint, not the direct model endpoint. Rollback of `_4` if wanted: redeploy with `activeVersionIdentifier` `..._3`.
+
+### MAX after deploy (10:12 UTC, read-only)
+v21 Active, v24 Inactive; Knowledge User false; 5 permission-set assignments; 43 Cases; 0 trace flags on cra.uat.restricted.

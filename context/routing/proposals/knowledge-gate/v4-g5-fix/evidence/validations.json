@@ -1,0 +1,27 @@
+{
+  "status": 1,
+  "id": null,
+  "success": null,
+  "components": null,
+  "tests": null,
+  "testErrors": null,
+  "message": "Failed to validate the deployment (0AfjV000007GtirSAC). Due To:\nCRA_UniversityAnswerFlowSecurityTest.refusesWithoutKnowledgeAccessAndSkipsWebsite - System.NoAccessException: Insufficient Privileges: You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary.,CRA_UniversityAnswerFlowSecurityTest.refusesWithoutReadableArticlesAndSkipsWebsite - System.NoAccessException: Insufficient Privileges: You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary."
+}
+{
+  "status": 0,
+  "id": "0AfjV000007Gtm5SAC",
+  "success": true,
+  "components": 11,
+  "tests": 8,
+  "testErrors": 0,
+  "message": null
+}
+{
+  "status": 0,
+  "id": "0AfjV000007GtsXSAS",
+  "success": true,
+  "components": 1,
+  "tests": 4,
+  "testErrors": 0,
+  "message": null
+}
