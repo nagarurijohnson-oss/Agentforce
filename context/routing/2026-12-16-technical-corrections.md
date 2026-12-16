@@ -112,3 +112,39 @@ Graduate short form and lowercase "merit" still get "Which one do you mean?" on 
 
 ### MAX after deploy (10:12 UTC, read-only)
 v21 Active, v24 Inactive; Knowledge User false; 5 permission-set assignments; 43 Cases; 0 trace flags on cra.uat.restricted.
+
+## 8. Follow-up (2026-12-16, after 609657b): short-form fix candidate _5, Apex in repo, v21 impact
+
+### 8.1 Candidate _5 for CRA_Knowledge_Answer_Gated — PREPARED, NOT DEPLOYED
+Files: `proposals/knowledge-gate/v5-shortform-fix/` (real file with _1–_5, _5 active; `content_v4_to_v5.diff`; `build.py`).
+Cause (from saved _4 live outputs, post/p1_*.json, p5_*.json): for "What are the Graduate renewal requirements?" and "What are the merit renewal requirements?" the model still copies Rule 3's worked example ("What are the renewal requirements? … ask which one") although Rule 2 applies.
+Change (4 hunks, gate and passage loop byte-identical to _4):
+1. `{% set qs = " " ~ Input.question %}` at the start.
+2. Before RULES, when the question contains a listed programme name or short form (exact text match, word-start, lower / Capitalised / UPPER case), a line `PROGRAMME NAMED IN THE QUESTION` listing it.
+3. Rule 3 (with its worked examples) is left out of the prompt when a programme is named. When none is named, the prompt is the same as _4.
+Offline render check (python Jinja, an approximation): Graduate, merit, Merit, GRADUATE, athletes, STEM, Arts and Humanities detected; "undergraduates", "renewal requirements", "deadline", "appeal" not detected; mixed case like "MeRiT" not detected (falls back to _4 behaviour).
+Unconfirmed: that Prompt Builder's template engine accepts `or`, `not (…)` and `{% set %}` with `~` here — evidence so far: `~`, `in`, `and`, `set` already work in _4; would be confirmed by executing the test-only copy `test-template/CRA_Knowledge_Answer_Gated_Cand5` (preview + generations).
+No API field selects a template version for execution (probed: `versionId`, `promptTemplateVersionId`, `templateVersionId` → "Unrecognized field"), so _5 can only be executed through Prompt Builder after it is deployed somewhere.
+
+### 8.2 CRA Apex classes now in the repository (retrieved, unmodified)
+Retrieved from MAX into `force-app/main/default/classes/` (22 files): 5 production classes (CRA_ContactSearchAction, CRA_ContactSearchService, CRA_ContactSearchCriteria, CRA_ContactSearchResult, CRA_FieldAccess) and 6 test/support classes (CRA_ContactSearchTest, CRA_ContactSearchActionTest, CRA_ContactSearchSecurityTest, CRA_CaseCreateFlowSecurityTest, CRA_UniversityAnswerFlowSecurityTest, CRA_TestDataFactory). Source equals MAX by construction (retrieve). API 68.0, except CRA_UniversityAnswerFlowSecurityTest 66.0.
+Review:
+- Security: every class `with sharing`; every query `Database.queryWithBinds` / `countQueryWithBinds` with `AccessLevel.USER_MODE`; user values only in binds (LIKE values escaped); field names in dynamic SOQL come from constants; no DML in the 5 production classes.
+- Dependencies: Action → Service → Criteria / Result / FieldAccess. Referenced by SUB_Contact_Search, the agent bundle and APP_Contact_Read_Agent (classAccesses).
+- Coverage (ApexCodeCoverageAggregate, read 2026-12-16): Service 452/452, Criteria 182/182, Result 15/15, FieldAccess 40/40, Action 199/200. Org-wide 96%.
+- Code Analyzer (Recommended, min severity 3): 0 sev1, 0 sev2, 35 sev3 (complexity, parameter lists, NCSS, 2 test methods without direct asserts). No security rule hit.
+- Design note: `searchAll` runs queries per request inside a loop, capped at MAX_REQUESTS_PER_CALL = 10 and by a remaining-query-budget check (over the cap → ERROR). Accepted as is; no class changed.
+
+### 8.3 v21 Merit defect (CRA_Knowledge_Answer, active _6) — documented, template NOT changed
+Live template executions 2026-12-16 (3 each, evidence `v5-shortform-fix/evidence/v21-live/`):
+| Question | v21 result |
+|---|---|
+| What are the Merit renewal requirements? | Which one do you mean? 0/3 answered |
+| What are the Graduate renewal requirements? | Which one do you mean? 0/3 |
+| What are the merit renewal requirements? | Which one do you mean? 0/3 |
+| When is the STEM deadline? | Answered, cites STEM deadline 3/3 |
+| What are the renewal requirements? / When is the deadline? | Which one (correct) 6/6 |
+Same cause as G5 (Rule 3 example sentence). Impact: a user asking a short-form renewal question in live v21 gets a clarifying list instead of the answer and must pick from it; no wrong answer, no wrong citation, no leak observed. Full programme names are unaffected. Fix would need a v21 template change and its own decision.
+
+### 8.4 Unchanged checks (read-only, 2026-12-16)
+v21 Active, v24 Inactive; Knowledge User false; 5 assignments; 43 Cases; 0 trace flags on the test user. Setup Audit Trail: no rows since 10:00 UTC. No Case/Contact/Account/Knowledge__kav modified since 10:00 UTC. SUB_* flows (incl. SUB_Website_Answer, SUB_University_Answer, SUB_Knowledge_Answer) last modified ≤ 2026-12-09, active = latest. Data Cloud: search indexes Corvallen_Web_Index and KA_CRA_Scholarship_Knowledge READY (refreshed 2026-12-02 / 2026-11-26); retrievers Corvallen Website Retriever (config v7, modified 2026-12-09) and KA_CRA_Scholarship_Knowledge (v1, 2026-11-25) unchanged.
